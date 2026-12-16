@@ -1,0 +1,299 @@
+{
+  "candidate": "c:\\Users\\xinxu\\research\\AffineDFL\\paper\\main.pdf",
+  "candidate_title": "main.pdf",
+  "venue": "ICML 2027",
+  "year": null,
+  "ref_year": 2025,
+  "pipeline": "v2.5",
+  "venue_noise_info": {
+    "noise_ratio_v": null,
+    "n_reviewers": null
+  },
+  "protocol_audit": {
+    "compliant": true,
+    "status_label": "STANDARD PROTOCOL VERIFIED",
+    "override_reason": null,
+    "deviations": [],
+    "k_refs": 10,
+    "permutations": 3,
+    "pipeline": "v2.5",
+    "ref_selection": "topic_matched",
+    "ref_source": "local:refs_ICML",
+    "ref_year": 2025,
+    "vision": true,
+    "independent_dims": true,
+    "pairwise": true,
+    "bidirectional_pairwise": true,
+    "noise_scaling": true,
+    "blinding_audit_passed": true,
+    "offline_isolated": true,
+    "mean_topic_similarity": 0.1058,
+    "min_topic_similarity": 0.0494,
+    "references": [
+      {
+        "paper_id": "icml25_comb_semibandits",
+        "title": "Adversarial Combinatorial Semi-bandits with Graph Feedback",
+        "pages": 18,
+        "topic_similarity": 0.1371,
+        "sha256_short": "1e221fcb61c4",
+        "source_path": "c:\\Users\\xinxu\\research\\AffineDFL\\refs_ICML\\icml25_comb_semibandits.pdf"
+      },
+      {
+        "paper_id": "icml25_confounded_offline_reward",
+        "title": "Automatic Reward Shaping from Confounded Offline Data",
+        "pages": 29,
+        "topic_similarity": 0.0738,
+        "sha256_short": "15e01249ad4c",
+        "source_path": "c:\\Users\\xinxu\\research\\AffineDFL\\refs_ICML\\icml25_confounded_offline_reward.pdf"
+      },
+      {
+        "paper_id": "icml25_generalized_metrics_surrogate",
+        "title": "Principled Algorithms for Optimizing Generalized Metrics in Binary Classification",
+        "pages": 22,
+        "topic_similarity": 0.0494,
+        "sha256_short": "5fa7f3a5f9a4",
+        "source_path": "c:\\Users\\xinxu\\research\\AffineDFL\\refs_ICML\\icml25_generalized_metrics_surrogate.pdf"
+      },
+      {
+        "paper_id": "icml25_h_consistency_routing",
+        "title": "Mastering Multiple-Expert Routing: Realizable $H$-Consistency and Strong Guarantees for Learning to Defer",
+        "pages": 32,
+        "topic_similarity": 0.0752,
+        "sha256_short": "c0c07ba4ca58",
+        "source_path": "c:\\Users\\xinxu\\research\\AffineDFL\\refs_ICML\\icml25_h_consistency_routing.pdf"
+      },
+      {
+        "paper_id": "icml25_lse_offpolicy_spotlight",
+        "title": "Log-Sum-Exponential Estimator for Off-Policy Evaluation and Learning",
+        "pages": 80,
+        "topic_similarity": 0.1372,
+        "sha256_short": "66e7a62a8437",
+        "source_path": "c:\\Users\\xinxu\\research\\AffineDFL\\refs_ICML\\icml25_lse_offpolicy_spotlight.pdf"
+      },
+      {
+        "paper_id": "icml25_twostage_defer_robust",
+        "title": "Adversarial Robustness in Two-Stage Learning-to-Defer: Algorithms and Guarantees",
+        "pages": 27,
+        "topic_similarity": 0.092,
+        "sha256_short": "a2f4384c61f1",
+        "source_path": "c:\\Users\\xinxu\\research\\AffineDFL\\refs_ICML\\icml25_twostage_defer_robust.pdf"
+      },
+      {
+        "paper_id": "icml26_dfl_sparse_tangent_portfolio",
+        "title": "Decision-focused Sparse Tangent Portfolio Optimization",
+        "pages": 18,
+        "topic_similarity": 0.0756,
+        "sha256_short": "192a474e81a1",
+        "source_path": "c:\\Users\\xinxu\\research\\AffineDFL\\refs_ICML\\icml26_dfl_sparse_tangent_portfolio.pdf"
+      },
+      {
+        "paper_id": "icml26_linear_core_surrogates",
+        "title": "Linear-Core Surrogates: Smooth Loss Functions with Linear Rates for Classification and Structured Prediction",
+        "pages": 36,
+        "topic_similarity": 0.1164,
+        "sha256_short": "d5f3ed17cd5d",
+        "source_path": "c:\\Users\\xinxu\\research\\AffineDFL\\refs_ICML\\icml26_linear_core_surrogates.pdf"
+      },
+      {
+        "paper_id": "icml26_online_dr_submodular",
+        "title": "Upper-Linearizability of Online Non-Monotone DR-Submodular Maximization over Down-Closed Convex Sets",
+        "pages": 16,
+        "topic_similarity": 0.1215,
+        "sha256_short": "b61944477794",
+        "source_path": "c:\\Users\\xinxu\\research\\AffineDFL\\refs_ICML\\icml26_online_dr_submodular.pdf"
+      },
+      {
+        "paper_id": "icml26_solver_free_pto",
+        "title": "A Solver-Free Training Method for Predict-then-Optimize",
+        "pages": 27,
+        "topic_similarity": 0.1802,
+        "sha256_short": "a1ed9c35ef4f",
+        "source_path": "c:\\Users\\xinxu\\research\\AffineDFL\\refs_ICML\\icml26_solver_free_pto.pdf"
+      }
+    ]
+  },
+  "calibration": {
+    "p_accept": 0.9231059708844549,
+    "ci_low": 0.8035097469325256,
+    "ci_high": 0.9797002921168553,
+    "p_oracle": 0.9231059708844549,
+    "oracle_ci_low": 0.8035097469325256,
+    "oracle_ci_high": 0.9797002921168553,
+    "p_single_shot": 0.7596213955766443,
+    "single_shot_ci_low": 0.6373669327048721,
+    "single_shot_ci_high": 0.8619667801121255,
+    "ci_level": 0.9,
+    "venue_accept_rate": 0.27,
+    "venue_noise_gamma": 1.0,
+    "recency_logit_offset": -0.25,
+    "p_listwise": 0.9641585571389826,
+    "p_pairwise": 0.7550379134334336,
+    "p_listwise_single_shot": 0.8255756231820596,
+    "p_pairwise_single_shot": 0.5987712078839358,
+    "alpha_pw": 0.35,
+    "positioning": {
+      "tier_key": "strong_accept",
+      "tier_index": 4,
+      "label": "Strong Accept",
+      "short_label": "Strong Accept",
+      "label_zh": "\u5f3a\u70c8\u63a8\u8350\u5f55\u7528",
+      "color": "#15803d",
+      "summary": "Top-tier standing well above accepted peers (competitive for Oral / Spotlight / Best Paper recognition).",
+      "llr_vs_prior": 3.4799,
+      "single_shot_llr_vs_prior": 2.1452,
+      "lift_vs_prior": 3.419,
+      "odds_ratio_vs_prior": 32.458,
+      "venue_cutoffs": {
+        "reject": 0.0,
+        "borderline_reject": 0.11112787029681698,
+        "borderline_accept": 0.22555203285385456,
+        "accept": 0.47495663850682185,
+        "strong_accept": 0.7566239775086842
+      },
+      "single_shot_cutoffs": {
+        "reject": 0.0,
+        "borderline_reject": 0.17586429286225458,
+        "borderline_accept": 0.26025905020265877,
+        "accept": 0.4146870371218349,
+        "strong_accept": 0.5999789558349571
+      },
+      "veto_capped": false
+    }
+  },
+  "ranking": {
+    "candidate_key": "CAND_main",
+    "model": "antigravity:gemini-4-neon",
+    "k_refs": 10,
+    "n_permutations": 3,
+    "dim_percentiles": {
+      "novelty": 0.9,
+      "methodology": 0.9,
+      "experiments": 1.0,
+      "clarity": 1.0,
+      "veto_resistance": 0.9,
+      "overall": 0.9
+    },
+    "dim_mean_ranks": {
+      "novelty": 2.0,
+      "methodology": 2.0,
+      "experiments": 1.0,
+      "clarity": 1.0,
+      "veto_resistance": 2.0,
+      "overall": 2.0
+    },
+    "pl_theta_candidate": 2.4676826856995255,
+    "pl_margin": 2.7144509542694784,
+    "rel_score_candidate": 6.3,
+    "rel_score_ref_mean": 3.68,
+    "rel_score_ref_std": 1.5523952571696291,
+    "rel_score_z": 1.6877145094973156,
+    "perm_std_overall": 0.0,
+    "per_perm_overall_pct": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "candidate_rationales": [
+      "Sits second in the top tier thanks to genuinely sharp, mathematically exact refutation and Bregman Rigidity theorems backed by striking IPW and DR-Biased convergence plots, but trails Paper_08 due to a formally false Theorem 4, 0/3 real-world DR-Est wins, and 0/3 full-bandit wins.",
+      "Top tier (#2, borderline accept) due to its genuinely sharp, mathematically exact theoretical refutation of plug-in offline DFL (Theorems 1\u20132) and strong IPW/misspecified-DR convergence evidence, held back from #1 by a formally false Theorem 4, losing 3/3 real-world DR-Est benchmarks and 3/3 full-bandit regimes, and incremental algorithmic novelty.",
+      "Ranks second as the only other solid-accept candidate thanks to exact, high-impact refutation and Bregman-rigidity theorems (Theorems 1\u20132) backed by striking IPW/DR-Biased plots, but loses top spot due to a formally false Theorem 4, 0/3 real-world DR-Est wins, and overstated algorithmic novelty."
+    ],
+    "ref_ordered_keys": [
+      "icml25_comb_semibandits",
+      "icml26_online_dr_submodular",
+      "icml26_solver_free_pto",
+      "icml25_h_consistency_routing",
+      "icml26_linear_core_surrogates",
+      "icml25_lse_offpolicy_spotlight",
+      "icml25_generalized_metrics_surrogate",
+      "icml25_confounded_offline_reward",
+      "icml25_twostage_defer_robust",
+      "icml26_dfl_sparse_tangent_portfolio"
+    ],
+    "champion_delta": 0.425,
+    "veto_delta": 0.23,
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "total_latency_s": 0.0
+  },
+  "dossier": {
+    "champion_reason": "A theory-oriented DFL or causal-ML PC member could plausibly support Accept based on the genuinely sharp theoretical diagnosis in Theorems 1\u20132 (exact refutation of Hu et al.'s plug-in recipe, h-invariant PGC failure, oracle-exact skewed-noise breakdown, and the Bregman Rigidity trilemma) plus striking IPW/misspecified-DR convergence curves in Figures 1\u20132. However, the formal error in Theorem 4, losing 3/3 real-world DR-Est benchmarks and 3/3 full-bandit regimes, overclaimed algorithmic novelty relative to existing differentiable-layer DFL, and unhelpful pessimism prevent this from being a strong champion.",
+    "champion_strength": "solid",
+    "fatal_flaw_reason": "Theorem 4 (Eq. 13) is formally false as stated because penalizing only the projected residual r_tilde ignores the O(n^{-1/2}) context-sampling generalization error of f_hat(X)^T pi_eps(f(X))\u2014implying zero excess population risk from finite samples whenever Y = f*(X) = f_hat(X) (so r_tilde = 0). Compounding this, in the primary realistic estimated-nuisance regime (DR-Est), AffineDFL loses on all 3/3 real-world datasets (to PFYL/PGC) and loses 3/3 full-bandit rows (to SPO+/ETO), while omitting existing affine-in-score differentiable-layer DFL baselines (e.g., QPTL, IntOpt, direct-regret perturbed optimizers).",
+    "fatal_flaw_severity": "major",
+    "full_evaluation_and_visual_audit": "Experiments span five small-scale combinatorial polytopes (5x5 shortest path d=40, 0-1 knapsack d=20, 5x5 bipartite matching d=25, 24h subset-8 energy dispatch, 11-ETF top-3 portfolio) over 5 seeds, with simulated unconfounded logging on two real public time-series datasets (OPSD GB/DK and US 11-ETF). Headline convergence plots (Figs. 1\u20132) convincingly confirm Theorem 1 under pure IPW and artificially half-scaled DR-Biased (0.5 f_hat): as n grows 500->8000 on 5x5 SP, plug-in SPO+ diverges upward on IPW (71.0%->77.2%) and flatlines on DR-Biased (31\u201332%) while Affine-Entropic drops to 18.96% (4.1x) and 13.29% (2.4x), with large DR-Biased/IPW wins also on 5x5 matching (IPW 24.88% vs. SPO+ 123.57%, 5.0x) and OPSD DK MLPs (DR-Biased 7.34% vs. SPO+ 22.32%, PGC 33.25%; IPW 13.86% vs. SPO+ 39.71%). Crucially, however, Tables 2\u20133 reveal that in the primary realistic regime where both nuisances are estimated from data (DR-Est), AffineDFL loses on 3/3 real-world benchmarks\u2014OPSD GB (PFYL 3.67% vs. Affine-Ent 3.71%/Pess 3.68%), OPSD DK (PGC 5.58% vs. 6.01%/5.79%), and US 11-ETF (PGC 82.05% vs. 82.15%/82.69%)\u2014statistically ties on 5x5 SP Linear (12.18% vs. PGC 12.37%) and MLP (5.15%/5.28% vs. SPO+ 5.44%), and is visually tied on Knapsack DR-Est (Fig. 3a, omitted from prose), winning DR-Est clearly only on Bipartite Matching (14.31% vs. SPO+ 21.40%). Furthermore, AffineDFL wins 0/3 full-bandit rows in Table 2 (losing DR-B Linear to SPO+ 20.89% vs. 21.78%, and DR-B Biased/ISW-B to naive ETO 39.73%/44.36% vs. 40.01%/49.80%), Pess-Affine (beta=3) is worse than unpenalized Affine-Ent on 9/12 real-world Table 3 rows and overlaps SE bands in Fig. 5a, Table 3 omits SEs on ETF where PGB is frozen at 84.33 across all regimes, and Fig. 5c reveals 9x\u201317x per-epoch wall-clock overhead over SPO+ on 10x10 grids without reporting regret above 5x5.",
+    "key_strengths": [
+      "Exact, mathematically verified refutation of Hu et al. (2024)'s plug-in offline DFL recipe (Theorem 1 & Corollary 1), including closed-form wrong-arm minimizers at e_1 > 1/2, the non-obvious h-invariant wrong-arm trough for PGC, and oracle-nuisance failure under right-skewed cost noise (verified cleanly in Figure 1).",
+      "Clean, elementary Bregman Rigidity / Convexity\u2013Consistency Trilemma (Theorem 2) proving that no surrogate can simultaneously preserve score-unbiasedness, convexity in cost predictions c, and combinatorial decision focus on Z (collapsing to ETO on R^d and constant policies on R^d_{>=0}).",
+      "Compelling empirical proof of doubly robust consistency restoration under pure IPW and misspecified DR-Biased regimes (Figure 2a\u2013b monotonic convergence vs. SPO+ divergence 71.0%->77.2%, symmetric MLP warm-start proving SPO+ actively degrades from ETO's 19.85% up to 29.63%, and 2.3x\u20135.0x gains on Matching and OPSD energy dispatch).",
+      "Honest inclusion of the US 11-ETF near-zero-mean symmetric-return boundary test illuminating where Theorem 1's sign-inversion mechanism is naturally muted."
+    ],
+    "key_weaknesses_and_gaps": [
+      "Formal mathematical error in Theorem 4 (Eq. 13): penalizing only residual variance Var_n(r_tilde^T pi_eps) omits the O(n^{-1/2}) empirical generalization error of the plug-in term f_hat(X)^T pi_eps(f(X)), falsely implying zero excess population risk in finite samples when Y = f*(X) = f_hat(X) (r_tilde = 0); empirically, Pess-Affine (beta=3) also underperforms unpenalized Affine-Ent on 9/12 real-world rows in Table 3.",
+      "Weak performance in realistic deployable regimes: AffineDFL loses 3/3 real-world benchmarks under DR-Est (to PFYL on OPSD GB and PGC on OPSD DK/11-ETF), ties PGC/SPO+ on 5x5 SP and Knapsack DR-Est, and wins 0/3 full-bandit rows in Table 2 (losing to SPO+ and naive ETO), while prose selectively highlights artificially half-scaled DR-Biased and pure IPW.",
+      "Overstated algorithmic novelty and missing baselines: l_eps(c, theta) = theta^T pi_eps(c) directly mirrors standard DR policy optimization paired with known differentiable combinatorial layers (entropic DP, Sinkhorn, perturbed argmin + standard antithetic Stein), yet omits citations and comparisons to existing affine-in-score DFL layers (QPTL, IntOpt, direct-regret perturbed optimizers).",
+      "Unablated or vacuous components and theoretical looseness: subspace projection P_{L(Z)} has identically zero effect on gradients for unpenalized Affine-Entropic/Perturb (beta=0) and is never ablated for Pess-Affine regret; Theorem 3(c)'s deterministic argmin bound incurs an exponential |V(Z)| factor (and omits Sinkhorn/Gaussian); and the Intro overstates Theorem 1 as holding for 'any biased f_hat' when it requires downward bias alpha < c_1*/c_2*.",
+      "Computational overhead and experimental gaps: Affine-Perturb and Affine-Entropic are 9x\u201317x slower per epoch than SPO+ on 10x10 grids (Fig. 5c) with 2S oracle calls per sample per step making general MILPs impractical, regret is never reported above d=40 in the main text, Fig. 5b's 4.6x variance drop vs. REINFORCE does not clarify equal oracle-call budgets, fixed eps=0.80 (5.91%) beats annealed eps (6.56%), and Table 3 omits ETF standard errors with PGB stuck at 84.33."
+    ],
+    "methodology_and_soundness_audit": "The core breakdown proofs (Theorem 1, Corollary 1) and Bregman Rigidity proof (Theorem 2) are mathematically exact, though the Introduction loosely claims Theorem 1 holds 'with any biased f_hat' whereas the theorem specifically requires downward scaling alpha in [0, c_1*/c_2*) (upward bias does not invert the noiseless median for e_1 > 1/2). By contrast, Theorem 4 (Eq. 13) contains a serious mathematical error: because Eq. (11) only penalizes the sample variance of the projected residual r_tilde_i = P_{L(Z)}(theta_DR,i - f_hat(X_i)) while omitting the context-varying term (P_{L(Z)}f_hat(X_i))^T pi_eps(f(X_i)), setting deterministic Y = f*(X) and exact f_hat = f* yields r_tilde_i = 0, B_max = 0, and DR-Bias = 0\u2014making Eq. (13) falsely claim zero excess population risk from finite context samples X_1,...,X_n. Additionally, zero-bias subspace projection P_{L(Z)} leaves every SGD gradient of unpenalized Affine-Entropic and Affine-Perturb (beta = 0) bit-for-bit identical (Theorem 3a) and is never ablated on Pess-Affine regret, Theorem 3(c)'s deterministic argmin bound carries an exponential |V(Z)| factor (and does not cover Sinkhorn or Gaussian perturbation), and Antithetic Stein requires 2S (8\u201312) black-box oracle solves per sample per step\u2014creating 9x\u201317x wall-clock overhead over SPO+ even on grids (Fig. 5c) and severe infeasibility for general MILPs.",
+    "novelty_and_delta_audit": "The conceptual delta is substantial on the diagnostic/theoretical side but largely incremental on the algorithmic side. Theorems 1\u20132 and Corollary 1 provide a genuinely sharp, non-obvious contribution by proving that Hu et al. (2024)'s widely adopted plug-in recipe for offline partial-feedback CLO catastrophically breaks Fisher consistency and double robustness (including an h-invariant wrong-arm trough for PGC and failure even under oracle-exact nuisances with right-skewed noise) and by establishing a clean Bregman Rigidity / Convexity\u2013Consistency Trilemma ruling out all convex decision-focused score-unbiased surrogates. Conversely, the proposed AffineDFL objective l_eps(c, theta) = theta^T pi_eps(c) is directly standard offline doubly robust policy optimization (Dudik et al., 2014; Athey & Wager, 2021) composed with existing differentiable combinatorial layers (entropic DP, Sinkhorn, Gaussian-perturbed optimizers) and textbook antithetic Stein variance reduction. By omitting citations and comparisons to existing full-feedback affine-in-score differentiable-layer DFL methods (e.g., QPTL, IntOpt, and direct-regret perturbed optimizers), the paper noticeably overclaims the novelty of its algorithmic remedy.",
+    "research_area": "Offline Decision-Focused Combinatorial Optimization",
+    "writing_and_presentation_audit": "The manuscript is clearly written, tightly structured, and visually polished, with clean diagnostic plots (Figures 1\u20132) and well-organized summary tables. However, selective framing in Section 5 (glossing over 0/3 real-world DR-Est wins, 0/3 full-bandit wins, and Knapsack DR-Est), missing standard errors and a frozen PGB baseline (84.33) on 11-ETF in Table 3, and deferral of all hyperparameters and proofs to appendices reduce empirical transparency and reproducibility."
+  },
+  "pairwise": {
+    "candidate_key": "CAND_main",
+    "model": "antigravity:gemini-4-neon",
+    "n_anchors": 3,
+    "pw_win_rate": 1.0,
+    "pw_margin_mean": 2.6666666666666665,
+    "anchor_keys": [
+      "icml26_online_dr_submodular",
+      "icml26_linear_core_surrogates",
+      "icml25_confounded_offline_reward"
+    ],
+    "anchor_details": [
+      {
+        "ref_key": "icml26_online_dr_submodular",
+        "bidirectional": true,
+        "cand_won": true,
+        "outcome": "WIN",
+        "position_consistent": true,
+        "cand_margin": 2.0,
+        "margin_cand_first": 2.0,
+        "margin_ref_first": 2.0,
+        "advocate_cand": "Paper_A uncovers a striking, previously missed mathematical failure in offline partial-feedback decision-focused learning, proving exact e_1 = 1/2 phase transitions for plug-in SPO+, PFYL, and PGC/PGB (including an h-invariant wrong-arm global minimum for PGC and oracle-nuisance failure under right-skewed noise) and explaining it via a universal Bregman Rigidity / Convexity-Consistency Trilemma (Theorem 2). Guided by this impossibility barrier, it delivers a complete, doubly robust Affine-in-Score Smoothed DFL framework combining exact entropic DP/Sinkhorn, an automatically subspace-invariant Antithetic Stein black-box estimator, zero-bias P_{L(Z)} projection, Empirical-Bernstein pessimism, and Bregman warm-starting, validated across five polytopes and two real-world benchmarks with up to 5.0x regret reduction.",
+        "skeptic_cand": "Once Theorem 2 rules out convexity in c, the proposed surrogate \\ell_\\varepsilon(c,\\theta) = \\theta^\\top \\pi_\\varepsilon(c) is largely a direct combination of existing differentiable combinatorial layers (entropic DP, Sinkhorn, Gaussian smoothing with standard antithetic Stein gradients) with standard doubly robust policy-value optimization, while Theorem 3(c)'s deterministic bound incurs an exponential |V(Z)| factor and its misspecified cone equality is generally only <= because smoothing can beat deterministic policies. Empirically, the headline 2-5x gains concentrate in pure IPW and artificially degraded DR-Biased regimes, whereas in the practically realistic learned-nuisance DR-Est setting on all three real-world Table 3 tasks, plug-in baselines slightly beat Affine-Entropic (PFYL on OPSD-GB: 3.67% vs. 3.71%; PGC on OPSD-DK: 5.58% vs. 6.01% and 11-ETF: 82.05% vs. 82.15%)\u2014which the text glosses over\u2014and pessimism slightly worsens regret on 9 of 12 real-world rows.",
+        "verdict_reason": "Although Paper_B's Theorem 1 is a clever, valid structural insight that breaks the single-query O(T^{2/3}) Frank-Wolfe barrier for 1/e-approximation, the surrounding pure-theory submission is undermined by severe internal mathematical contradictions in its bandit theorems (Table 1 vs. Propositions 6 and 7), missing geometric assumptions, and sloppy proof execution atop largely imported reductions. Paper_A is clearly stronger overall because its core diagnostic and impossibility theorems (Theorems 1 and 2) are mathematically airtight and high-impact, backed by a comprehensive algorithmic and empirical validation whose flaws are comparatively minor and non-fatal."
+      },
+      {
+        "ref_key": "icml26_linear_core_surrogates",
+        "bidirectional": true,
+        "cand_won": true,
+        "outcome": "WIN",
+        "position_consistent": true,
+        "cand_margin": 3.0,
+        "margin_cand_first": 3.0,
+        "margin_ref_first": 3.0,
+        "advocate_cand": "Paper_A exposes and proves a fundamental mathematical flaw in the prevailing plug-in recipe for offline partial-feedback decision-focused learning (Hu et al., 2024), showing via exact closed-form counterexamples that SPO+, PFYL, and PGC/PGB suffer a razor-sharp e1 = 1/2 phase transition, an h-invariant wrong-arm minimum depth for PGC, and even oracle-nuisance failure under right-skewed noise. It further establishes a clean Bregman Rigidity / Convexity-Consistency Trilemma proving no convex surrogate can simultaneously preserve score-unbiased double robustness and combinatorial decision focus, and translates this barrier into a cohesive, empirically validated suite (Affine-Entropic DP/Sinkhorn, black-box Antithetic Stein, zero-bias subspace projection, residual Empirical-Bernstein pessimism, and Bregman warm-starting) that restores monotone DR convergence and delivers 2.3x-5.0x regret reductions on synthetic polytopes and real ENTSO-E energy dispatch under IPW and biased DR.",
+        "skeptic_cand": "On the realistic real-world cross-fitted regime (DR-Est and DR-Linear in Table 3), the headline 2.3x-5.0x gains largely vanish: Affine-Entropic slightly trails PFYL on GB Grid DR-Est (3.71% vs. 3.67%) and trails PGC on DK Grid DR-Linear (5.82% vs. 5.28%), DK Grid DR-Est (6.01% vs. 5.58%), and US 11-ETF DR-Linear/DR-Est (and trails SPO+ on ETF IPW), while the prose omits PGC from the ETF summary. Algorithmically, once convexity is sacrificed, theta^T pi_eps(c) assembles known differentiable-LP/DP/Sinkhorn/Stein smoothing and Empirical-Bernstein pessimism without global convergence guarantees for the resulting nonconvex optimization (requiring delicate temperature scaling on larger grids), and the theory has minor scope caveats (Theorem 1(c)'s IPW global-min threshold silently assumes c2* < 3c1*, Theorem 3(c)'s unconditional deterministic bound carries an exponential |V(Z)| factor, and its misspecified cone equality implicitly requires constant-shift invariance).",
+        "verdict_reason": "Paper_A is decisively stronger because its core theoretical contributions\u2014refuting nonlinear plug-in DFL surrogates and proving the Bregman Rigidity / Convexity-Consistency Trilemma\u2014are mathematically sound, genuinely surprising, and backed by a coherent algorithmic suite and thorough real-world evaluation. In contrast, Paper_B suffers a fatal mathematical breakdown that invalidates both its multi-class and structured linear H-consistency theorems (leaving only an elementary binary construction alongside a broken C2 example and unproved O(1/T) smoothness claims), placing it a clear tier below Paper_A."
+      },
+      {
+        "ref_key": "icml25_confounded_offline_reward",
+        "bidirectional": true,
+        "cand_won": true,
+        "outcome": "WIN",
+        "position_consistent": true,
+        "cand_margin": 3.0,
+        "margin_cand_first": 3.0,
+        "margin_ref_first": 3.0,
+        "advocate_cand": "Paper_A delivers a genuinely consequential theoretical refutation of the standard plug-in partial-feedback DFL recipe (Hu et al., 2024), proving with closed-form exactness that SPO+, PFYL, and PGC/PGB all collapse to the wrong arm at e1 > 1/2 even with noiseless outcomes and exact propensities (with PGC's spurious minimum strictly h-invariant), and explaining this failure via a universal Bregman Rigidity / Convexity-Consistency Trilemma (Theorem 2). Guided by this impossibility barrier, it builds a cohesive affine-in-score smoothed DFL suite\u2014combining exact O(|E|)/O(TK) entropic DP, Sinkhorn, black-box Antithetic Stein gradients with automatic L(Z)^perp invariance, zero-bias subspace projection, Empirical-Bernstein pessimism, and Bregman warm-starting\u2014that restores provable double robustness and achieves up to 5.0x regret reductions across five combinatorial polytopes and real European electricity dispatch benchmarks.",
+        "skeptic_cand": "While the impossibility theory is sharp, the proposed remedy theta^T pi_epsilon(c) is essentially a combinatorial instantiation of standard doubly robust policy learning with smoothed optimizers (and CRM variance pessimism), and its deterministic argmin calibration bound in Theorem 3(c) incurs an exponentially loose |V(Z)| factor in combinatorial dimension. Moreover, in Table 3's most realistic real-world DR-Est regime (estimated f_hat, e_hat), plug-in PFYL or PGC actually edges out Affine-Entropic on all three datasets (OPSD GB 3.67% vs. 3.71%, OPSD DK 5.58% vs. 6.01%, US 11-ETF 82.05% vs. 82.15%), revealing that the headline 2.3x-5.0x gains arise primarily under pure IPW or severely misspecified DR-Biased nuisances rather than well-estimated DR.",
+        "verdict_reason": "Paper_A is decisively stronger: its breakdown and Bregman Rigidity impossibility theorems are mathematically airtight, directly refute an influential prescription in the literature, and are backed by cohesive combinatorial algorithms and thorough multi-domain experiments. In contrast, Paper_B contains multiple first-principles mathematical errors in its core algorithm, PBRS formulation, and regret proof (including a clipping bug that breaks optimism in its own negative-reward benchmarks), alongside incremental building blocks and weak, unfairly configured tabular simulations."
+      }
+    ],
+    "bidirectional": true,
+    "swap_consistency_rate": 1.0,
+    "total_latency_s": 0.0
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "exp2c_mlp_bregman_warmstart": {
+    "oracle_full": {
+      "ETO": {
+        "mean_regret_pct": 2.6705632754279827,
+        "se_regret_pct": 0.1695796639336492
+      },
+      "SPO+ (warm)": {
+        "mean_regret_pct": 1.3201738292309961,
+        "se_regret_pct": 0.0689869601217389
+      },
+      "PFYL (warm)": {
+        "mean_regret_pct": 1.4091076569359746,
+        "se_regret_pct": 0.09483900017459704
+      },
+      "PGC (warm)": {
+        "mean_regret_pct": 1.813328061954925,
+        "se_regret_pct": 0.11358053933756128
+      },
+      "Affine-Entropic (cold)": {
+        "mean_regret_pct": 3.348839839010716,
+        "se_regret_pct": 0.6107123791028668
+      },
+      "Affine-Entropic (warm)": {
+        "mean_regret_pct": 1.7846722383128184,
+        "se_regret_pct": 0.14575396350372916
+      },
+      "Pess-Affine-Entropic (warm)": {
+        "mean_regret_pct": 1.7846722383128184,
+        "se_regret_pct": 0.14575396350372916
+      }
+    },
+    "DR_linear_exactE": {
+      "ETO": {
+        "mean_regret_pct": 14.680733327677055,
+        "se_regret_pct": 1.0000151781883455
+      },
+      "SPO+ (warm)": {
+        "mean_regret_pct": 7.296089113804827,
+        "se_regret_pct": 0.4545070401783015
+      },
+      "PFYL (warm)": {
+        "mean_regret_pct": 8.368797177569787,
+        "se_regret_pct": 0.20834697894165258
+      },
+      "PGC (warm)": {
+        "mean_regret_pct": 6.496775811148933,
+        "se_regret_pct": 0.3934198070349493
+      },
+      "Affine-Entropic (cold)": {
+        "mean_regret_pct": 9.457148291364438,
+        "se_regret_pct": 1.1042015726405652
+      },
+      "Affine-Entropic (warm)": {
+        "mean_regret_pct": 5.27664024417094,
+        "se_regret_pct": 0.21032448959852001
+      },
+      "Pess-Affine-Entropic (warm)": {
+        "mean_regret_pct": 5.193945677839629,
+        "se_regret_pct": 0.34673591333948983
+      }
+    },
+    "DR_biased_exactE": {
+      "ETO": {
+        "mean_regret_pct": 19.853375584054156,
+        "se_regret_pct": 1.8267691540234616
+      },
+      "SPO+ (warm)": {
+        "mean_regret_pct": 29.625979322046454,
+        "se_regret_pct": 1.4818326827029198
+      },
+      "PFYL (warm)": {
+        "mean_regret_pct": 32.228861504428394,
+        "se_regret_pct": 1.7216572946392725
+      },
+      "PGC (warm)": {
+        "mean_regret_pct": 18.478070229984564,
+        "se_regret_pct": 1.1843429799342418
+      },
+      "Affine-Entropic (cold)": {
+        "mean_regret_pct": 16.306978750149682,
+        "se_regret_pct": 1.2235072542680447
+      },
+      "Affine-Entropic (warm)": {
+        "mean_regret_pct": 10.536860677550523,
+        "se_regret_pct": 0.607680415753886
+      },
+      "Pess-Affine-Entropic (warm)": {
+        "mean_regret_pct": 10.661786135361499,
+        "se_regret_pct": 0.6399400321930236
+      }
+    },
+    "DR_est_both": {
+      "ETO": {
+        "mean_regret_pct": 10.695342757491161,
+        "se_regret_pct": 0.6522913560524867
+      },
+      "SPO+ (warm)": {
+        "mean_regret_pct": 5.443435362156224,
+        "se_regret_pct": 0.41132612962639314
+      },
+      "PFYL (warm)": {
+        "mean_regret_pct": 7.413229308355218,
+        "se_regret_pct": 0.3582123490187331
+      },
+      "PGC (warm)": {
+        "mean_regret_pct": 5.872543858194818,
+        "se_regret_pct": 0.18056395138082995
+      },
+      "Affine-Entropic (cold)": {
+        "mean_regret_pct": 9.629941582433258,
+        "se_regret_pct": 0.7531200161760503
+      },
+      "Affine-Entropic (warm)": {
+        "mean_regret_pct": 5.283886815582719,
+        "se_regret_pct": 0.33985513055364186
+      },
+      "Pess-Affine-Entropic (warm)": {
+        "mean_regret_pct": 5.150898400672117,
+        "se_regret_pct": 0.22644576099773217
+      }
+    },
+    "IPW_exactE": {
+      "ETO": {
+        "mean_regret_pct": 26.548923163747805,
+        "se_regret_pct": 0.8582061949710632
+      },
+      "SPO+ (warm)": {
+        "mean_regret_pct": 85.33898347096753,
+        "se_regret_pct": 1.0691227500543892
+      },
+      "PFYL (warm)": {
+        "mean_regret_pct": 73.85435660996428,
+        "se_regret_pct": 1.5827428613951096
+      },
+      "PGC (warm)": {
+        "mean_regret_pct": 41.54370484034305,
+        "se_regret_pct": 1.7053862182335946
+      },
+      "Affine-Entropic (cold)": {
+        "mean_regret_pct": 25.904360998352455,
+        "se_regret_pct": 2.543256014131068
+      },
+      "Affine-Entropic (warm)": {
+        "mean_regret_pct": 26.09929776693379,
+        "se_regret_pct": 1.5653630946747819
+      },
+      "Pess-Affine-Entropic (warm)": {
+        "mean_regret_pct": 25.23318202775588,
+        "se_regret_pct": 0.8553158011464594
+      }
+    }
+  },
+  "elapsed_sec": 738.201084
+}

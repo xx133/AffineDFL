@@ -1,0 +1,1493 @@
+{
+  "opsd_energy": {
+    "DK_1_linear": {
+      "oracle_full": {
+        "ETO": {
+          "mean_regret_pct": 4.124454306091806,
+          "se_regret_pct": 0.0,
+          "mean_abs_regret": 1.0158767123287673,
+          "se_abs_regret": 0.0,
+          "mean_mean_cost_eur_mwh": 31.57237671232877,
+          "se_mean_cost_eur_mwh": 0.0
+        },
+        "SPO+": {
+          "mean_regret_pct": 4.165394627614484,
+          "se_regret_pct": 0.022892015163605117,
+          "mean_abs_regret": 1.0259605479452056,
+          "se_abs_regret": 0.005638434415101945,
+          "mean_mean_cost_eur_mwh": 31.584981506849317,
+          "se_mean_cost_eur_mwh": 0.00704804301887771
+        },
+        "PFYL": {
+          "mean_regret_pct": 4.520618600850107,
+          "se_regret_pct": 0.05845881230635115,
+          "mean_abs_regret": 1.1134542465753425,
+          "se_abs_regret": 0.01439874020781515,
+          "mean_mean_cost_eur_mwh": 31.694348630136982,
+          "se_mean_cost_eur_mwh": 0.017998425259768157
+        },
+        "PGC": {
+          "mean_regret_pct": 4.2465478085537764,
+          "se_regret_pct": 0.01905239605835638,
+          "mean_abs_regret": 1.0459490410958903,
+          "se_abs_regret": 0.004692714243715022,
+          "mean_mean_cost_eur_mwh": 31.609967123287667,
+          "se_mean_cost_eur_mwh": 0.0058658928046440035
+        },
+        "PGB": {
+          "mean_regret_pct": 4.338750849679076,
+          "se_regret_pct": 0.02701493583946238,
+          "mean_abs_regret": 1.0686591780821915,
+          "se_abs_regret": 0.0066539333855223275,
+          "mean_mean_cost_eur_mwh": 31.638354794520545,
+          "se_mean_cost_eur_mwh": 0.00831741673190325
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 4.260838990723078,
+          "se_regret_pct": 0.030500535457129916,
+          "mean_abs_regret": 1.0494690410958902,
+          "se_abs_regret": 0.007512456529992756,
+          "mean_mean_cost_eur_mwh": 31.61436712328767,
+          "se_mean_cost_eur_mwh": 0.009390570662490477
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 4.260838990723078,
+          "se_regret_pct": 0.030500535457129916,
+          "mean_abs_regret": 1.0494690410958902,
+          "se_abs_regret": 0.007512456529992756,
+          "mean_mean_cost_eur_mwh": 31.61436712328767,
+          "se_mean_cost_eur_mwh": 0.009390570662490477
+        }
+      },
+      "DR_linear_exactE": {
+        "ETO": {
+          "mean_regret_pct": 5.653735378873722,
+          "se_regret_pct": 0.20032649105224948,
+          "mean_abs_regret": 1.3925473972602742,
+          "se_abs_regret": 0.04934156182114522,
+          "mean_mean_cost_eur_mwh": 32.04321506849315,
+          "se_mean_cost_eur_mwh": 0.06167695227643145
+        },
+        "SPO+": {
+          "mean_regret_pct": 5.350301368418512,
+          "se_regret_pct": 0.11511252541428388,
+          "mean_abs_regret": 1.3178098630136985,
+          "se_abs_regret": 0.028352874147012392,
+          "mean_mean_cost_eur_mwh": 31.949793150684933,
+          "se_mean_cost_eur_mwh": 0.03544109268376584
+        },
+        "PFYL": {
+          "mean_regret_pct": 5.635008235115753,
+          "se_regret_pct": 0.0660519855142519,
+          "mean_abs_regret": 1.387934794520548,
+          "se_abs_regret": 0.016268982247638966,
+          "mean_mean_cost_eur_mwh": 32.03744931506849,
+          "se_mean_cost_eur_mwh": 0.02033622780954824
+        },
+        "PGC": {
+          "mean_regret_pct": 5.603622805781299,
+          "se_regret_pct": 0.04060589629500288,
+          "mean_abs_regret": 1.3802043835616438,
+          "se_abs_regret": 0.010001464767933834,
+          "mean_mean_cost_eur_mwh": 32.027786301369865,
+          "se_mean_cost_eur_mwh": 0.012501830959917073
+        },
+        "PGB": {
+          "mean_regret_pct": 4.861128707512292,
+          "se_regret_pct": 0.08362309013787174,
+          "mean_abs_regret": 1.1973238356164384,
+          "se_abs_regret": 0.020596845929062982,
+          "mean_mean_cost_eur_mwh": 31.799185616438354,
+          "se_mean_cost_eur_mwh": 0.02574605741132939
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 5.146011321935463,
+          "se_regret_pct": 0.13103628472836473,
+          "mean_abs_regret": 1.2674920547945205,
+          "se_abs_regret": 0.032274987245952645,
+          "mean_mean_cost_eur_mwh": 31.886895890410955,
+          "se_mean_cost_eur_mwh": 0.04034373405744085
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 5.1631211416839236,
+          "se_regret_pct": 0.12960858548542795,
+          "mean_abs_regret": 1.2717063013698628,
+          "se_abs_regret": 0.03192333674737232,
+          "mean_mean_cost_eur_mwh": 31.89216369863014,
+          "se_mean_cost_eur_mwh": 0.039904170934214264
+        }
+      },
+      "DR_biased_exactE": {
+        "ETO": {
+          "mean_regret_pct": 10.785451069330364,
+          "se_regret_pct": 0.59149139512808,
+          "mean_abs_regret": 2.656518356164383,
+          "se_abs_regret": 0.1456877175159799,
+          "mean_mean_cost_eur_mwh": 33.623178767123285,
+          "se_mean_cost_eur_mwh": 0.18210964689497583
+        },
+        "SPO+": {
+          "mean_regret_pct": 23.01193115716863,
+          "se_regret_pct": 0.404412483720673,
+          "mean_abs_regret": 5.667970410958904,
+          "se_abs_regret": 0.09960911041736346,
+          "mean_mean_cost_eur_mwh": 37.38749383561644,
+          "se_mean_cost_eur_mwh": 0.124511388021704
+        },
+        "PFYL": {
+          "mean_regret_pct": 19.508088789085935,
+          "se_regret_pct": 0.3899152256967743,
+          "mean_abs_regret": 4.804953972602741,
+          "se_abs_regret": 0.0960383527543806,
+          "mean_mean_cost_eur_mwh": 36.30872328767123,
+          "se_mean_cost_eur_mwh": 0.12004794094297555
+        },
+        "PGC": {
+          "mean_regret_pct": 19.159785716804343,
+          "se_regret_pct": 1.3575916142344897,
+          "mean_abs_regret": 4.71916493150685,
+          "se_abs_regret": 0.33438258819273214,
+          "mean_mean_cost_eur_mwh": 36.201486986301376,
+          "se_mean_cost_eur_mwh": 0.4179782352409142
+        },
+        "PGB": {
+          "mean_regret_pct": 23.597017583337514,
+          "se_regret_pct": 1.1410618847586016,
+          "mean_abs_regret": 5.812080547945206,
+          "se_abs_regret": 0.2810500759676578,
+          "mean_mean_cost_eur_mwh": 37.56763150684931,
+          "se_mean_cost_eur_mwh": 0.3513125949595726
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 13.128833427751392,
+          "se_regret_pct": 0.4808379995584143,
+          "mean_abs_regret": 3.2337068493150687,
+          "se_abs_regret": 0.11843315258279656,
+          "mean_mean_cost_eur_mwh": 34.34466438356164,
+          "se_mean_cost_eur_mwh": 0.14804144072849615
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 13.475739416844576,
+          "se_regret_pct": 0.3891152032176763,
+          "mean_abs_regret": 3.319151780821918,
+          "se_abs_regret": 0.09584130263682801,
+          "mean_mean_cost_eur_mwh": 34.451470547945206,
+          "se_mean_cost_eur_mwh": 0.11980162829603336
+        }
+      },
+      "DR_est_both": {
+        "ETO": {
+          "mean_regret_pct": 6.453574402855388,
+          "se_regret_pct": 0.20109298788263572,
+          "mean_abs_regret": 1.5895523287671232,
+          "se_abs_regret": 0.04953035437945121,
+          "mean_mean_cost_eur_mwh": 32.28947123287672,
+          "se_mean_cost_eur_mwh": 0.061912942974312435
+        },
+        "SPO+": {
+          "mean_regret_pct": 5.340370509576081,
+          "se_regret_pct": 0.11261567994396111,
+          "mean_abs_regret": 1.3153638356164383,
+          "se_abs_regret": 0.02773788681066633,
+          "mean_mean_cost_eur_mwh": 31.946735616438353,
+          "se_mean_cost_eur_mwh": 0.03467235851333483
+        },
+        "PFYL": {
+          "mean_regret_pct": 5.562771470448965,
+          "se_regret_pct": 0.11552276491817952,
+          "mean_abs_regret": 1.3701424657534245,
+          "se_abs_regret": 0.028453918485864572,
+          "mean_mean_cost_eur_mwh": 32.01520890410959,
+          "se_mean_cost_eur_mwh": 0.03556739810732983
+        },
+        "PGC": {
+          "mean_regret_pct": 5.612548120672838,
+          "se_regret_pct": 0.08114686243657124,
+          "mean_abs_regret": 1.3824027397260275,
+          "se_abs_regret": 0.01998693686728503,
+          "mean_mean_cost_eur_mwh": 32.03053424657534,
+          "se_mean_cost_eur_mwh": 0.024983671084106242
+        },
+        "PGB": {
+          "mean_regret_pct": 5.182718125452509,
+          "se_regret_pct": 0.1337010526210963,
+          "mean_abs_regret": 1.2765331506849316,
+          "se_abs_regret": 0.03293133483646637,
+          "mean_mean_cost_eur_mwh": 31.898197260273967,
+          "se_mean_cost_eur_mwh": 0.04116416854558309
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 5.399279367584044,
+          "se_regret_pct": 0.18284618517476564,
+          "mean_abs_regret": 1.3298734246575343,
+          "se_abs_regret": 0.04503606239081059,
+          "mean_mean_cost_eur_mwh": 31.964872602739728,
+          "se_mean_cost_eur_mwh": 0.056295077988513055
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 5.571901453578295,
+          "se_regret_pct": 0.18727509265866216,
+          "mean_abs_regret": 1.3723912328767123,
+          "se_abs_regret": 0.04612692766413984,
+          "mean_mean_cost_eur_mwh": 32.0180198630137,
+          "se_mean_cost_eur_mwh": 0.05765865958017327
+        }
+      },
+      "IPW_exactE": {
+        "ETO": {
+          "mean_regret_pct": 14.624960470665759,
+          "se_regret_pct": 1.0799693981203968,
+          "mean_abs_regret": 3.602211506849315,
+          "se_abs_regret": 0.2660026466914155,
+          "mean_mean_cost_eur_mwh": 34.80529520547945,
+          "se_mean_cost_eur_mwh": 0.3325033083642695
+        },
+        "SPO+": {
+          "mean_regret_pct": 40.13626455327431,
+          "se_regret_pct": 0.30569808284417527,
+          "mean_abs_regret": 9.885791780821917,
+          "se_abs_regret": 0.07529518824011806,
+          "mean_mean_cost_eur_mwh": 42.6597705479452,
+          "se_mean_cost_eur_mwh": 0.09411898530015017
+        },
+        "PFYL": {
+          "mean_regret_pct": 40.0199885230061,
+          "se_regret_pct": 0.2970356743058997,
+          "mean_abs_regret": 9.857152328767123,
+          "se_abs_regret": 0.073161587415952,
+          "mean_mean_cost_eur_mwh": 42.62397123287671,
+          "se_mean_cost_eur_mwh": 0.09145198426994104
+        },
+        "PGC": {
+          "mean_regret_pct": 27.982039027340896,
+          "se_regret_pct": 0.3600563660017204,
+          "mean_abs_regret": 6.892136438356165,
+          "se_abs_regret": 0.08868394463883998,
+          "mean_mean_cost_eur_mwh": 38.91770136986301,
+          "se_mean_cost_eur_mwh": 0.11085493079855063
+        },
+        "PGB": {
+          "mean_regret_pct": 27.09331614713377,
+          "se_regret_pct": 1.1450050112292287,
+          "mean_abs_regret": 6.6732389041095885,
+          "se_abs_regret": 0.2820212905958233,
+          "mean_mean_cost_eur_mwh": 38.64407945205479,
+          "se_mean_cost_eur_mwh": 0.35252661324477885
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 17.061235513187253,
+          "se_regret_pct": 1.187445084647631,
+          "mean_abs_regret": 4.20228,
+          "se_abs_regret": 0.2924745236917989,
+          "mean_mean_cost_eur_mwh": 35.55538082191781,
+          "se_mean_cost_eur_mwh": 0.3655931546147483
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 16.862431465338936,
+          "se_regret_pct": 1.1111086287961744,
+          "mean_abs_regret": 4.153313424657535,
+          "se_abs_regret": 0.27367241751094745,
+          "mean_mean_cost_eur_mwh": 35.49417260273972,
+          "se_mean_cost_eur_mwh": 0.342090521888684
+        }
+      }
+    },
+    "DK_1_mlp": {
+      "oracle_full": {
+        "ETO": {
+          "mean_regret_pct": 4.241942773203456,
+          "se_regret_pct": 0.062160981811078486,
+          "mean_abs_regret": 1.044814794520548,
+          "se_abs_regret": 0.015310605755553515,
+          "mean_mean_cost_eur_mwh": 31.608549315068494,
+          "se_mean_cost_eur_mwh": 0.01913825719444283
+        },
+        "SPO+": {
+          "mean_regret_pct": 4.524193621047191,
+          "se_regret_pct": 0.0457812158158412,
+          "mean_abs_regret": 1.1143347945205477,
+          "se_abs_regret": 0.011276175599937724,
+          "mean_mean_cost_eur_mwh": 31.695449315068494,
+          "se_mean_cost_eur_mwh": 0.014095219499922053
+        },
+        "PFYL": {
+          "mean_regret_pct": 4.652567323892714,
+          "se_regret_pct": 0.09432939474439084,
+          "mean_abs_regret": 1.1459539726027397,
+          "se_abs_regret": 0.023233870058242123,
+          "mean_mean_cost_eur_mwh": 31.73497328767123,
+          "se_mean_cost_eur_mwh": 0.02904233757280354
+        },
+        "PGC": {
+          "mean_regret_pct": 5.595847637399961,
+          "se_regret_pct": 0.25863609802358223,
+          "mean_abs_regret": 1.3782893150684932,
+          "se_abs_regret": 0.06370355190059154,
+          "mean_mean_cost_eur_mwh": 32.02539246575342,
+          "se_mean_cost_eur_mwh": 0.07962943987573888
+        },
+        "PGB": {
+          "mean_regret_pct": 10.756681833992035,
+          "se_regret_pct": 1.1090947977234242,
+          "mean_abs_regret": 2.6494323287671233,
+          "se_abs_regret": 0.2731763993864773,
+          "mean_mean_cost_eur_mwh": 33.61432123287672,
+          "se_mean_cost_eur_mwh": 0.3414704992330972
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 6.301045398640891,
+          "se_regret_pct": 0.0,
+          "mean_abs_regret": 1.5519835616438353,
+          "se_abs_regret": 0.0,
+          "mean_mean_cost_eur_mwh": 32.2425102739726,
+          "se_mean_cost_eur_mwh": 0.0
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 6.301045398640891,
+          "se_regret_pct": 0.0,
+          "mean_abs_regret": 1.5519835616438353,
+          "se_abs_regret": 0.0,
+          "mean_mean_cost_eur_mwh": 32.2425102739726,
+          "se_mean_cost_eur_mwh": 0.0
+        }
+      },
+      "DR_linear_exactE": {
+        "ETO": {
+          "mean_regret_pct": 6.658907812420226,
+          "se_regret_pct": 0.24133709162579686,
+          "mean_abs_regret": 1.6401271232876713,
+          "se_abs_regret": 0.0594427075702324,
+          "mean_mean_cost_eur_mwh": 32.3526897260274,
+          "se_mean_cost_eur_mwh": 0.07430338446278986
+        },
+        "SPO+": {
+          "mean_regret_pct": 6.524774478404663,
+          "se_regret_pct": 0.16866088523183748,
+          "mean_abs_regret": 1.607089315068493,
+          "se_abs_regret": 0.041542141789451294,
+          "mean_mean_cost_eur_mwh": 32.31139246575343,
+          "se_mean_cost_eur_mwh": 0.05192767723681354
+        },
+        "PFYL": {
+          "mean_regret_pct": 7.090208304435994,
+          "se_regret_pct": 0.23810363753422023,
+          "mean_abs_regret": 1.746358904109589,
+          "se_abs_regret": 0.05864628931263031,
+          "mean_mean_cost_eur_mwh": 32.485479452054804,
+          "se_mean_cost_eur_mwh": 0.0733078616407877
+        },
+        "PGC": {
+          "mean_regret_pct": 5.2798532261776465,
+          "se_regret_pct": 0.17581438835173094,
+          "mean_abs_regret": 1.3004580821917808,
+          "se_abs_regret": 0.043304090569035864,
+          "mean_mean_cost_eur_mwh": 31.928103424657536,
+          "se_mean_cost_eur_mwh": 0.054130113211295044
+        },
+        "PGB": {
+          "mean_regret_pct": 14.234144245947153,
+          "se_regret_pct": 2.5445365776268796,
+          "mean_abs_regret": 3.505951232876712,
+          "se_abs_regret": 0.6267339291556572,
+          "mean_mean_cost_eur_mwh": 34.68496986301369,
+          "se_mean_cost_eur_mwh": 0.7834174114445717
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 5.819209649128564,
+          "se_regret_pct": 0.303763352715983,
+          "mean_abs_regret": 1.4333046575342465,
+          "se_abs_regret": 0.07481865313122649,
+          "mean_mean_cost_eur_mwh": 32.09416164383562,
+          "se_mean_cost_eur_mwh": 0.09352331641403158
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 5.827189485747693,
+          "se_regret_pct": 0.3012677561402614,
+          "mean_abs_regret": 1.4352701369863012,
+          "se_abs_regret": 0.07420397340477193,
+          "mean_mean_cost_eur_mwh": 32.09661849315068,
+          "se_mean_cost_eur_mwh": 0.09275496675596342
+        }
+      },
+      "DR_biased_exactE": {
+        "ETO": {
+          "mean_regret_pct": 18.329626873117594,
+          "se_regret_pct": 0.7409538433659871,
+          "mean_abs_regret": 4.51469205479452,
+          "se_abs_regret": 0.1825011743430498,
+          "mean_mean_cost_eur_mwh": 35.945895890410966,
+          "se_mean_cost_eur_mwh": 0.2281264679288125
+        },
+        "SPO+": {
+          "mean_regret_pct": 22.316917865412613,
+          "se_regret_pct": 0.21893320452756893,
+          "mean_abs_regret": 5.4967846575342465,
+          "se_abs_regret": 0.05392450189266747,
+          "mean_mean_cost_eur_mwh": 37.17351164383561,
+          "se_mean_cost_eur_mwh": 0.06740562736583249
+        },
+        "PFYL": {
+          "mean_regret_pct": 20.147510183079074,
+          "se_regret_pct": 0.27564959870514266,
+          "mean_abs_regret": 4.962447123287671,
+          "se_abs_regret": 0.06789407453823093,
+          "mean_mean_cost_eur_mwh": 36.505589726027395,
+          "se_mean_cost_eur_mwh": 0.08486759317278815
+        },
+        "PGC": {
+          "mean_regret_pct": 33.24738972914717,
+          "se_regret_pct": 0.3370796337897734,
+          "mean_abs_regret": 8.189022465753425,
+          "se_abs_regret": 0.08302464392963951,
+          "mean_mean_cost_eur_mwh": 40.53880890410959,
+          "se_mean_cost_eur_mwh": 0.10378080491205012
+        },
+        "PGB": {
+          "mean_regret_pct": 27.56179951878493,
+          "se_regret_pct": 2.0177054744313434,
+          "mean_abs_regret": 6.7886290410958905,
+          "se_abs_regret": 0.49697241178926593,
+          "mean_mean_cost_eur_mwh": 38.78831712328767,
+          "se_mean_cost_eur_mwh": 0.621215514736581
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 7.344481894035466,
+          "se_regret_pct": 0.8246198202719575,
+          "mean_abs_regret": 1.8089879452054796,
+          "se_abs_regret": 0.2031085835286663,
+          "mean_mean_cost_eur_mwh": 32.56376575342465,
+          "se_mean_cost_eur_mwh": 0.2538857294108338
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 7.910945735220032,
+          "se_regret_pct": 0.9126044418544449,
+          "mean_abs_regret": 1.948511232876712,
+          "se_abs_regret": 0.22477969962678673,
+          "mean_mean_cost_eur_mwh": 32.7381698630137,
+          "se_mean_cost_eur_mwh": 0.28097462453348326
+        }
+      },
+      "DR_est_both": {
+        "ETO": {
+          "mean_regret_pct": 7.9857097076926,
+          "se_regret_pct": 0.5529268169560546,
+          "mean_abs_regret": 1.96692602739726,
+          "se_abs_regret": 0.1361890410903788,
+          "mean_mean_cost_eur_mwh": 32.76118835616439,
+          "se_mean_cost_eur_mwh": 0.17023630136297382
+        },
+        "SPO+": {
+          "mean_regret_pct": 6.688155348531656,
+          "se_regret_pct": 0.16024860578768468,
+          "mean_abs_regret": 1.6473309589041094,
+          "se_abs_regret": 0.039470149193413843,
+          "mean_mean_cost_eur_mwh": 32.36169452054795,
+          "se_mean_cost_eur_mwh": 0.04933768649176731
+        },
+        "PFYL": {
+          "mean_regret_pct": 7.266683492472157,
+          "se_regret_pct": 0.285815703714458,
+          "mean_abs_regret": 1.7898257534246576,
+          "se_abs_regret": 0.07039804441342104,
+          "mean_mean_cost_eur_mwh": 32.539813013698634,
+          "se_mean_cost_eur_mwh": 0.08799755551677575
+        },
+        "PGC": {
+          "mean_regret_pct": 5.58499132217795,
+          "se_regret_pct": 0.20924114176086747,
+          "mean_abs_regret": 1.3756153424657533,
+          "se_abs_regret": 0.05153729133621202,
+          "mean_mean_cost_eur_mwh": 32.02204999999999,
+          "se_mean_cost_eur_mwh": 0.06442161417026442
+        },
+        "PGB": {
+          "mean_regret_pct": 14.474558236400489,
+          "se_regret_pct": 2.4244611474747213,
+          "mean_abs_regret": 3.5651665753424653,
+          "se_abs_regret": 0.5971586631539779,
+          "mean_mean_cost_eur_mwh": 34.75898904109589,
+          "se_mean_cost_eur_mwh": 0.7464483289424716
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 6.012011578438156,
+          "se_regret_pct": 0.2890338202027349,
+          "mean_abs_regret": 1.4807928767123286,
+          "se_abs_regret": 0.07119068493150679,
+          "mean_mean_cost_eur_mwh": 32.15352191780821,
+          "se_mean_cost_eur_mwh": 0.08898835616438276
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 5.790836402337265,
+          "se_regret_pct": 0.3213790030227844,
+          "mean_abs_regret": 1.4263161643835613,
+          "se_abs_regret": 0.07915748866948796,
+          "mean_mean_cost_eur_mwh": 32.08542602739726,
+          "se_mean_cost_eur_mwh": 0.09894686083685926
+        }
+      },
+      "IPW_exactE": {
+        "ETO": {
+          "mean_regret_pct": 23.56171453697315,
+          "se_regret_pct": 0.8128399895541709,
+          "mean_abs_regret": 5.803385205479453,
+          "se_abs_regret": 0.200207143771242,
+          "mean_mean_cost_eur_mwh": 37.55676232876713,
+          "se_mean_cost_eur_mwh": 0.2502589297140528
+        },
+        "SPO+": {
+          "mean_regret_pct": 39.711876063593536,
+          "se_regret_pct": 0.34524143417148595,
+          "mean_abs_regret": 9.781262465753423,
+          "se_abs_regret": 0.08503494209834772,
+          "mean_mean_cost_eur_mwh": 42.52910890410959,
+          "se_mean_cost_eur_mwh": 0.10629367762293315
+        },
+        "PFYL": {
+          "mean_regret_pct": 36.59466311997373,
+          "se_regret_pct": 0.23145745301805512,
+          "mean_abs_regret": 9.01347506849315,
+          "se_abs_regret": 0.057009296010064305,
+          "mean_mean_cost_eur_mwh": 41.569374657534254,
+          "se_mean_cost_eur_mwh": 0.07126162001257991
+        },
+        "PGC": {
+          "mean_regret_pct": 38.4711749814436,
+          "se_regret_pct": 1.1238692228438458,
+          "mean_abs_regret": 9.475670684931508,
+          "se_abs_regret": 0.2768154248924003,
+          "mean_mean_cost_eur_mwh": 42.1471191780822,
+          "se_mean_cost_eur_mwh": 0.34601928111550184
+        },
+        "PGB": {
+          "mean_regret_pct": 27.247978595261777,
+          "se_regret_pct": 1.8870082890303292,
+          "mean_abs_regret": 6.711333150684932,
+          "se_abs_regret": 0.4647809466493319,
+          "mean_mean_cost_eur_mwh": 38.69169726027397,
+          "se_mean_cost_eur_mwh": 0.5809761833116633
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 13.864709178113538,
+          "se_regret_pct": 1.0151571359253262,
+          "mean_abs_regret": 3.4149572602739724,
+          "se_abs_regret": 0.2500390153959808,
+          "mean_mean_cost_eur_mwh": 34.57122739726027,
+          "se_mean_cost_eur_mwh": 0.31254876924497504
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 15.764846873119819,
+          "se_regret_pct": 0.729914846975633,
+          "mean_abs_regret": 3.88297205479452,
+          "se_abs_regret": 0.17978220632250988,
+          "mean_mean_cost_eur_mwh": 35.15624589041096,
+          "se_mean_cost_eur_mwh": 0.22472775790313682
+        }
+      }
+    },
+    "GB_GBN_linear": {
+      "oracle_full": {
+        "ETO": {
+          "mean_regret_pct": 3.2465374575657706,
+          "se_regret_pct": 0.0,
+          "mean_abs_regret": 0.8821945205479453,
+          "se_abs_regret": 0.0,
+          "mean_mean_cost_eur_mwh": 35.0694897260274,
+          "se_mean_cost_eur_mwh": 0.0
+        },
+        "SPO+": {
+          "mean_regret_pct": 3.2711485548416115,
+          "se_regret_pct": 0.02098979864083506,
+          "mean_abs_regret": 0.8888821917808218,
+          "se_abs_regret": 0.005703641368805681,
+          "mean_mean_cost_eur_mwh": 35.07784931506849,
+          "se_mean_cost_eur_mwh": 0.007129551711006461
+        },
+        "PFYL": {
+          "mean_regret_pct": 3.513333447600343,
+          "se_regret_pct": 0.04174037601740599,
+          "mean_abs_regret": 0.9546920547945206,
+          "se_abs_regret": 0.011342278193141828,
+          "mean_mean_cost_eur_mwh": 35.16011164383561,
+          "se_mean_cost_eur_mwh": 0.014177847741427175
+        },
+        "PGC": {
+          "mean_regret_pct": 3.3488393664633724,
+          "se_regret_pct": 0.057489817131588974,
+          "mean_abs_regret": 0.9099934246575341,
+          "se_abs_regret": 0.015621936393371713,
+          "mean_mean_cost_eur_mwh": 35.10423835616438,
+          "se_mean_cost_eur_mwh": 0.019527420491714954
+        },
+        "PGB": {
+          "mean_regret_pct": 3.3157651167691204,
+          "se_regret_pct": 0.05665598808689121,
+          "mean_abs_regret": 0.9010060273972602,
+          "se_abs_regret": 0.015395356714584436,
+          "mean_mean_cost_eur_mwh": 35.09300410958904,
+          "se_mean_cost_eur_mwh": 0.01924419589322892
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 3.126694218459029,
+          "se_regret_pct": 0.014424033176369783,
+          "mean_abs_regret": 0.8496290410958902,
+          "se_abs_regret": 0.003919499835968673,
+          "mean_mean_cost_eur_mwh": 35.02878287671233,
+          "se_mean_cost_eur_mwh": 0.004899374794961573
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 3.126694218459029,
+          "se_regret_pct": 0.014424033176369783,
+          "mean_abs_regret": 0.8496290410958902,
+          "se_abs_regret": 0.003919499835968673,
+          "mean_mean_cost_eur_mwh": 35.02878287671233,
+          "se_mean_cost_eur_mwh": 0.004899374794961573
+        }
+      },
+      "DR_linear_exactE": {
+        "ETO": {
+          "mean_regret_pct": 7.244141883328679,
+          "se_regret_pct": 0.7441595081008816,
+          "mean_abs_regret": 1.9684794520547946,
+          "se_abs_regret": 0.20221341938635323,
+          "mean_mean_cost_eur_mwh": 36.42734589041096,
+          "se_mean_cost_eur_mwh": 0.25276677423294175
+        },
+        "SPO+": {
+          "mean_regret_pct": 4.32008541795007,
+          "se_regret_pct": 0.3394492859618598,
+          "mean_abs_regret": 1.1739139726027399,
+          "se_abs_regret": 0.09223990297157957,
+          "mean_mean_cost_eur_mwh": 35.43413904109589,
+          "se_mean_cost_eur_mwh": 0.11529987871447547
+        },
+        "PFYL": {
+          "mean_regret_pct": 3.6173675099235867,
+          "se_regret_pct": 0.09786317096901964,
+          "mean_abs_regret": 0.9829616438356163,
+          "se_abs_regret": 0.026592748218912804,
+          "mean_mean_cost_eur_mwh": 35.195448630136994,
+          "se_mean_cost_eur_mwh": 0.033240935273641276
+        },
+        "PGC": {
+          "mean_regret_pct": 3.9112165504335934,
+          "se_regret_pct": 0.12258346511871307,
+          "mean_abs_regret": 1.062810410958904,
+          "se_abs_regret": 0.033310091952117295,
+          "mean_mean_cost_eur_mwh": 35.295259589041095,
+          "se_mean_cost_eur_mwh": 0.04163761494014641
+        },
+        "PGB": {
+          "mean_regret_pct": 3.805545109086345,
+          "se_regret_pct": 0.04969957767843237,
+          "mean_abs_regret": 1.034095890410959,
+          "se_abs_regret": 0.013505063679238849,
+          "mean_mean_cost_eur_mwh": 35.25936643835617,
+          "se_mean_cost_eur_mwh": 0.01688132959904838
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 3.552733384484624,
+          "se_regret_pct": 0.06127411297019537,
+          "mean_abs_regret": 0.9653983561643834,
+          "se_abs_regret": 0.016650258135100262,
+          "mean_mean_cost_eur_mwh": 35.17349452054795,
+          "se_mean_cost_eur_mwh": 0.020812822668874877
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 3.5649431504825935,
+          "se_regret_pct": 0.07072884136536903,
+          "mean_abs_regret": 0.9687161643835616,
+          "se_abs_regret": 0.019219429041800705,
+          "mean_mean_cost_eur_mwh": 35.177641780821915,
+          "se_mean_cost_eur_mwh": 0.02402428630224946
+        }
+      },
+      "DR_biased_exactE": {
+        "ETO": {
+          "mean_regret_pct": 12.304358916708427,
+          "se_regret_pct": 0.9826244779384617,
+          "mean_abs_regret": 3.3435123287671233,
+          "se_abs_regret": 0.2670124529669113,
+          "mean_mean_cost_eur_mwh": 38.146136986301364,
+          "se_mean_cost_eur_mwh": 0.33376556620863834
+        },
+        "SPO+": {
+          "mean_regret_pct": 23.685758331325264,
+          "se_regret_pct": 0.2327282242622512,
+          "mean_abs_regret": 6.436225205479452,
+          "se_abs_regret": 0.0632401649155627,
+          "mean_mean_cost_eur_mwh": 42.012028082191776,
+          "se_mean_cost_eur_mwh": 0.07905020614445354
+        },
+        "PFYL": {
+          "mean_regret_pct": 20.69003023706708,
+          "se_regret_pct": 0.3873835915711742,
+          "mean_abs_regret": 5.622184109589041,
+          "se_abs_regret": 0.10526528225875235,
+          "mean_mean_cost_eur_mwh": 40.99447671232877,
+          "se_mean_cost_eur_mwh": 0.13158160282344045
+        },
+        "PGC": {
+          "mean_regret_pct": 14.42177431795199,
+          "se_regret_pct": 1.7105889710376871,
+          "mean_abs_regret": 3.91888602739726,
+          "se_abs_regret": 0.46482513659050345,
+          "mean_mean_cost_eur_mwh": 38.86535410958904,
+          "se_mean_cost_eur_mwh": 0.5810314207381303
+        },
+        "PGB": {
+          "mean_regret_pct": 10.438309426322482,
+          "se_regret_pct": 1.1130198018920494,
+          "mean_abs_regret": 2.836443287671233,
+          "se_abs_regret": 0.30244529235364087,
+          "mean_mean_cost_eur_mwh": 37.5123006849315,
+          "se_mean_cost_eur_mwh": 0.3780566154420518
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 10.288172658795016,
+          "se_regret_pct": 0.570501795672537,
+          "mean_abs_regret": 2.79564602739726,
+          "se_abs_regret": 0.15502471931509496,
+          "mean_mean_cost_eur_mwh": 37.46130410958904,
+          "se_mean_cost_eur_mwh": 0.19378089914386884
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 10.368021100411465,
+          "se_regret_pct": 0.4806559453868015,
+          "mean_abs_regret": 2.8173435616438356,
+          "se_abs_regret": 0.13061054949508105,
+          "mean_mean_cost_eur_mwh": 37.48842602739727,
+          "se_mean_cost_eur_mwh": 0.16326318686885066
+        }
+      },
+      "DR_est_both": {
+        "ETO": {
+          "mean_regret_pct": 8.772800553321188,
+          "se_regret_pct": 0.5065502825670639,
+          "mean_abs_regret": 2.3838679452054796,
+          "se_abs_regret": 0.1376469206049886,
+          "mean_mean_cost_eur_mwh": 36.94658150684931,
+          "se_mean_cost_eur_mwh": 0.17205865075623616
+        },
+        "SPO+": {
+          "mean_regret_pct": 4.283294801825718,
+          "se_regret_pct": 0.31891515506737406,
+          "mean_abs_regret": 1.163916712328767,
+          "se_abs_regret": 0.08666008200967627,
+          "mean_mean_cost_eur_mwh": 35.42164246575343,
+          "se_mean_cost_eur_mwh": 0.10832510251209523
+        },
+        "PFYL": {
+          "mean_regret_pct": 3.6664404852046077,
+          "se_regret_pct": 0.10167227052733184,
+          "mean_abs_regret": 0.9962964383561644,
+          "se_abs_regret": 0.027627809973932327,
+          "mean_mean_cost_eur_mwh": 35.21211712328766,
+          "se_mean_cost_eur_mwh": 0.034534762467416345
+        },
+        "PGC": {
+          "mean_regret_pct": 3.9709284564173872,
+          "se_regret_pct": 0.1237069086566898,
+          "mean_abs_regret": 1.0790361643835615,
+          "se_abs_regret": 0.033615369727686584,
+          "mean_mean_cost_eur_mwh": 35.31554178082192,
+          "se_mean_cost_eur_mwh": 0.04201921215960835
+        },
+        "PGB": {
+          "mean_regret_pct": 4.686648605757647,
+          "se_regret_pct": 0.7108220057603939,
+          "mean_abs_regret": 1.2735216438356165,
+          "se_abs_regret": 0.1931544874387193,
+          "mean_mean_cost_eur_mwh": 35.558648630136986,
+          "se_mean_cost_eur_mwh": 0.2414431092983994
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 3.7084457098955568,
+          "se_regret_pct": 0.21446229491320293,
+          "mean_abs_regret": 1.0077106849315067,
+          "se_abs_regret": 0.05827669137026498,
+          "mean_mean_cost_eur_mwh": 35.22638493150684,
+          "se_mean_cost_eur_mwh": 0.07284586421283135
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 3.675506564135552,
+          "se_regret_pct": 0.20864136982003884,
+          "mean_abs_regret": 0.9987599999999999,
+          "se_abs_regret": 0.0566949482704765,
+          "mean_mean_cost_eur_mwh": 35.21519657534246,
+          "se_mean_cost_eur_mwh": 0.07086868533809627
+        }
+      },
+      "IPW_exactE": {
+        "ETO": {
+          "mean_regret_pct": 16.211326750881454,
+          "se_regret_pct": 1.454982473144763,
+          "mean_abs_regret": 4.405168219178082,
+          "se_abs_regret": 0.39536816749498543,
+          "mean_mean_cost_eur_mwh": 39.473206849315076,
+          "se_mean_cost_eur_mwh": 0.49421020936873233
+        },
+        "SPO+": {
+          "mean_regret_pct": 40.6833052875042,
+          "se_regret_pct": 0.502455967301314,
+          "mean_abs_regret": 11.055036164383562,
+          "se_abs_regret": 0.1365343560527383,
+          "mean_mean_cost_eur_mwh": 47.785541780821916,
+          "se_mean_cost_eur_mwh": 0.170667945065925
+        },
+        "PFYL": {
+          "mean_regret_pct": 41.66696073617529,
+          "se_regret_pct": 0.4884939226282284,
+          "mean_abs_regret": 11.322328767123288,
+          "se_abs_regret": 0.13274039418806385,
+          "mean_mean_cost_eur_mwh": 48.11965753424658,
+          "se_mean_cost_eur_mwh": 0.16592549273508062
+        },
+        "PGC": {
+          "mean_regret_pct": 23.745276655552523,
+          "se_regret_pct": 2.27451701766788,
+          "mean_abs_regret": 6.452398356164383,
+          "se_abs_regret": 0.6180635449634287,
+          "mean_mean_cost_eur_mwh": 42.03224452054794,
+          "se_mean_cost_eur_mwh": 0.7725794312042864
+        },
+        "PGB": {
+          "mean_regret_pct": 14.992011727828082,
+          "se_regret_pct": 1.0488758029218173,
+          "mean_abs_regret": 4.073838904109589,
+          "se_abs_regret": 0.2850151886948336,
+          "mean_mean_cost_eur_mwh": 39.05904520547945,
+          "se_mean_cost_eur_mwh": 0.3562689858685423
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 13.929774184864531,
+          "se_regret_pct": 1.4792944784895892,
+          "mean_abs_regret": 3.785192876712329,
+          "se_abs_regret": 0.4019745652892741,
+          "mean_mean_cost_eur_mwh": 38.698237671232874,
+          "se_mean_cost_eur_mwh": 0.5024682066115926
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 14.338384943372299,
+          "se_regret_pct": 1.407074387424029,
+          "mean_abs_regret": 3.8962263013698633,
+          "se_abs_regret": 0.3823499130422979,
+          "mean_mean_cost_eur_mwh": 38.8370294520548,
+          "se_mean_cost_eur_mwh": 0.4779373913028722
+        }
+      }
+    }
+  },
+  "etf_portfolio": {
+    "linear": {
+      "oracle_full": {
+        "ETO": {
+          "mean_regret_pct": 84.25960941164163,
+          "se_regret_pct": 0.0,
+          "mean_abs_regret": 6.246159743379515,
+          "se_abs_regret": 0.0,
+          "mean_mean_5d_return_pct": 0.2790061096809314,
+          "se_mean_5d_return_pct": 0.0
+        },
+        "SPO+": {
+          "mean_regret_pct": 82.61947529160861,
+          "se_regret_pct": 0.20087704120888994,
+          "mean_abs_regret": 6.124576700379103,
+          "se_abs_regret": 0.014891002900789485,
+          "mean_mean_5d_return_pct": 0.31953379068106863,
+          "se_mean_5d_return_pct": 0.004963667633596443
+        },
+        "PFYL": {
+          "mean_regret_pct": 80.90572627228701,
+          "se_regret_pct": 0.35258145719998163,
+          "mean_abs_regret": 5.99753658935215,
+          "se_abs_regret": 0.0261368420718119,
+          "mean_mean_5d_return_pct": 0.36188049435671954,
+          "se_mean_5d_return_pct": 0.008712280690603987
+        },
+        "PGC": {
+          "mean_regret_pct": 80.6957033745941,
+          "se_regret_pct": 0.5911686744420249,
+          "mean_abs_regret": 5.981967604664025,
+          "se_abs_regret": 0.04382329803841492,
+          "mean_mean_5d_return_pct": 0.3670701559194283,
+          "se_mean_5d_return_pct": 0.014607766012804883
+        },
+        "PGB": {
+          "mean_regret_pct": 82.09573080004706,
+          "se_regret_pct": 0.7484417593757192,
+          "mean_abs_regret": 6.085751552934775,
+          "se_abs_regret": 0.05548194230094387,
+          "mean_mean_5d_return_pct": 0.33247550649584456,
+          "se_mean_5d_return_pct": 0.01849398076698128
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 82.59703069635563,
+          "se_regret_pct": 0.5711113907747994,
+          "mean_abs_regret": 6.122912883892123,
+          "se_abs_regret": 0.04233645281472401,
+          "mean_mean_5d_return_pct": 0.32008839617672874,
+          "se_mean_5d_return_pct": 0.014112150938241372
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 82.59703069635563,
+          "se_regret_pct": 0.5711113907747994,
+          "mean_abs_regret": 6.122912883892123,
+          "se_abs_regret": 0.04233645281472401,
+          "mean_mean_5d_return_pct": 0.32008839617672874,
+          "se_mean_5d_return_pct": 0.014112150938241372
+        }
+      },
+      "DR_linear_exactE": {
+        "ETO": {
+          "mean_regret_pct": 83.29929427706429,
+          "se_regret_pct": 0.6534764735721302,
+          "mean_abs_regret": 6.174971640604779,
+          "se_abs_regret": 0.04844217141490708,
+          "mean_mean_5d_return_pct": 0.30273547727251,
+          "se_mean_5d_return_pct": 0.01614739047163573
+        },
+        "SPO+": {
+          "mean_regret_pct": 83.8638449682093,
+          "se_regret_pct": 0.5462022773965652,
+          "mean_abs_regret": 6.216821749153227,
+          "se_abs_regret": 0.04048994174835635,
+          "mean_mean_5d_return_pct": 0.2887854410896941,
+          "se_mean_5d_return_pct": 0.013496647249452159
+        },
+        "PFYL": {
+          "mean_regret_pct": 83.73527455011008,
+          "se_regret_pct": 0.7809131178475835,
+          "mean_abs_regret": 6.20729083184506,
+          "se_abs_regret": 0.05788904213817338,
+          "mean_mean_5d_return_pct": 0.2919624135257498,
+          "se_mean_5d_return_pct": 0.019296347379391142
+        },
+        "PGC": {
+          "mean_regret_pct": 84.02193773479773,
+          "se_regret_pct": 1.2596072822184567,
+          "mean_abs_regret": 6.228541156367186,
+          "se_abs_regret": 0.0933746115558608,
+          "mean_mean_5d_return_pct": 0.2848789720183748,
+          "se_mean_5d_return_pct": 0.031124870518620375
+        },
+        "PGB": {
+          "mean_regret_pct": 83.03879282767357,
+          "se_regret_pct": 0.9350599312266825,
+          "mean_abs_regret": 6.155660683936001,
+          "se_abs_regret": 0.06931593607967014,
+          "mean_mean_5d_return_pct": 0.3091724628287692,
+          "se_mean_5d_return_pct": 0.023105312026556697
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 83.91808475155085,
+          "se_regret_pct": 1.5477661404262475,
+          "mean_abs_regret": 6.220842541007868,
+          "se_abs_regret": 0.11473581026546503,
+          "mean_mean_5d_return_pct": 0.2874451771381471,
+          "se_mean_5d_return_pct": 0.03824527008848837
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 83.69982301298784,
+          "se_regret_pct": 1.4598977386001204,
+          "mean_abs_regret": 6.2046628115449405,
+          "se_abs_regret": 0.10822213095892878,
+          "mean_mean_5d_return_pct": 0.29283842029245644,
+          "se_mean_5d_return_pct": 0.03607404365297632
+        }
+      },
+      "DR_biased_exactE": {
+        "ETO": {
+          "mean_regret_pct": 83.5335623403749,
+          "se_regret_pct": 0.9440657676871173,
+          "mean_abs_regret": 6.192337917951989,
+          "se_abs_regret": 0.06998353819113767,
+          "mean_mean_5d_return_pct": 0.2969467181567735,
+          "se_mean_5d_return_pct": 0.023327846063712552
+        },
+        "SPO+": {
+          "mean_regret_pct": 84.36608921485595,
+          "se_regret_pct": 0.6798692521216734,
+          "mean_abs_regret": 6.254053084743953,
+          "se_abs_regret": 0.05039866649058088,
+          "mean_mean_5d_return_pct": 0.2763749958927854,
+          "se_mean_5d_return_pct": 0.016799555496860345
+        },
+        "PFYL": {
+          "mean_regret_pct": 83.2779984538804,
+          "se_regret_pct": 0.99144531465901,
+          "mean_abs_regret": 6.173392982521714,
+          "se_abs_regret": 0.07349578113911527,
+          "mean_mean_5d_return_pct": 0.3032616966335313,
+          "se_mean_5d_return_pct": 0.024498593713038426
+        },
+        "PGC": {
+          "mean_regret_pct": 81.8602050639108,
+          "se_regret_pct": 1.3097344331219039,
+          "mean_abs_regret": 6.068292044377157,
+          "se_abs_regret": 0.09709053421690486,
+          "mean_mean_5d_return_pct": 0.33829534268171757,
+          "se_mean_5d_return_pct": 0.03236351140563493
+        },
+        "PGB": {
+          "mean_regret_pct": 82.90713939566994,
+          "se_regret_pct": 0.9008375633926651,
+          "mean_abs_regret": 6.145901222993791,
+          "se_abs_regret": 0.06677903402445554,
+          "mean_mean_5d_return_pct": 0.3124256164761727,
+          "se_mean_5d_return_pct": 0.022259678008151897
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 83.17708666254151,
+          "se_regret_pct": 0.8566748283285359,
+          "mean_abs_regret": 6.165912397540437,
+          "se_abs_regret": 0.06350525314840783,
+          "mean_mean_5d_return_pct": 0.3057552249606246,
+          "se_mean_5d_return_pct": 0.02116841771613592
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 83.54486525405039,
+          "se_regret_pct": 0.8036861729896451,
+          "mean_abs_regret": 6.193175802258311,
+          "se_abs_regret": 0.059577207336841756,
+          "mean_mean_5d_return_pct": 0.2966674233879997,
+          "se_mean_5d_return_pct": 0.01985906911228055
+        }
+      },
+      "DR_est_both": {
+        "ETO": {
+          "mean_regret_pct": 82.70400548096316,
+          "se_regret_pct": 0.4858952586218728,
+          "mean_abs_regret": 6.130842918197265,
+          "se_abs_regret": 0.03601938609845494,
+          "mean_mean_5d_return_pct": 0.31744505140834783,
+          "se_mean_5d_return_pct": 0.012006462032818264
+        },
+        "SPO+": {
+          "mean_regret_pct": 83.85432794484441,
+          "se_regret_pct": 0.556938787466369,
+          "mean_abs_regret": 6.2161162527874865,
+          "se_abs_regret": 0.041285838589685986,
+          "mean_mean_5d_return_pct": 0.2890206065449411,
+          "se_mean_5d_return_pct": 0.013761946196562097
+        },
+        "PFYL": {
+          "mean_regret_pct": 83.60225448791523,
+          "se_regret_pct": 0.9055088150879691,
+          "mean_abs_regret": 6.19743006268953,
+          "se_abs_regret": 0.06712531362976293,
+          "mean_mean_5d_return_pct": 0.2952493365775931,
+          "se_mean_5d_return_pct": 0.022375104543254292
+        },
+        "PGC": {
+          "mean_regret_pct": 83.694175536994,
+          "se_regret_pct": 1.221255343201415,
+          "mean_abs_regret": 6.204244164491497,
+          "se_abs_regret": 0.09053158463891323,
+          "mean_mean_5d_return_pct": 0.29297796931027087,
+          "se_mean_5d_return_pct": 0.030177194879637815
+        },
+        "PGB": {
+          "mean_regret_pct": 82.18551306730173,
+          "se_regret_pct": 1.291452564627682,
+          "mean_abs_regret": 6.092407106969636,
+          "se_abs_regret": 0.09573530041247921,
+          "mean_mean_5d_return_pct": 0.3302569884842242,
+          "se_mean_5d_return_pct": 0.03191176680415976
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 82.70667548303511,
+          "se_regret_pct": 0.7027646878161645,
+          "mean_abs_regret": 6.13104084528918,
+          "se_abs_regret": 0.052095903752189816,
+          "mean_mean_5d_return_pct": 0.31737907571104323,
+          "se_mean_5d_return_pct": 0.017365301250729905
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 82.82402757217507,
+          "se_regret_pct": 1.3429325449431075,
+          "mean_abs_regret": 6.139740148550917,
+          "se_abs_regret": 0.09955150823591292,
+          "mean_mean_5d_return_pct": 0.3144793079571304,
+          "se_mean_5d_return_pct": 0.03318383607863762
+        }
+      },
+      "IPW_exactE": {
+        "ETO": {
+          "mean_regret_pct": 83.55515603402227,
+          "se_regret_pct": 1.1279161525916594,
+          "mean_abs_regret": 6.193938657154471,
+          "se_abs_regret": 0.08361235609112787,
+          "mean_mean_5d_return_pct": 0.29641313842261263,
+          "se_mean_5d_return_pct": 0.027870785363709318
+        },
+        "SPO+": {
+          "mean_regret_pct": 83.26085090360876,
+          "se_regret_pct": 0.7236969921184121,
+          "mean_abs_regret": 6.172121835658441,
+          "se_abs_regret": 0.05364761420256872,
+          "mean_mean_5d_return_pct": 0.3036854122546226,
+          "se_mean_5d_return_pct": 0.017882538067522772
+        },
+        "PFYL": {
+          "mean_regret_pct": 82.06452471278853,
+          "se_regret_pct": 0.7779435476078824,
+          "mean_abs_regret": 6.083438247575971,
+          "se_abs_regret": 0.057668908076125534,
+          "mean_mean_5d_return_pct": 0.3332466082821129,
+          "se_mean_5d_return_pct": 0.01922296935870854
+        },
+        "PGC": {
+          "mean_regret_pct": 81.20758538177759,
+          "se_regret_pct": 0.6912658100378557,
+          "mean_abs_regret": 6.019913386859735,
+          "se_abs_regret": 0.05124349263879356,
+          "mean_mean_5d_return_pct": 0.35442156185419144,
+          "se_mean_5d_return_pct": 0.01708116421293131
+        },
+        "PGB": {
+          "mean_regret_pct": 81.54083923558395,
+          "se_regret_pct": 1.009534060398239,
+          "mean_abs_regret": 6.044617474862353,
+          "se_abs_regret": 0.07483669876540769,
+          "mean_mean_5d_return_pct": 0.34618686585331887,
+          "se_mean_5d_return_pct": 0.024945566255135894
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 81.78156294987784,
+          "se_regret_pct": 0.8853641087882986,
+          "mean_abs_regret": 6.062462309226033,
+          "se_abs_regret": 0.06563198777162259,
+          "mean_mean_5d_return_pct": 0.3402385877320921,
+          "se_mean_5d_return_pct": 0.021877329257207513
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 83.09067473184027,
+          "se_regret_pct": 1.3396887459759228,
+          "mean_abs_regret": 6.1595066863501895,
+          "se_abs_regret": 0.09931104561490221,
+          "mean_mean_5d_return_pct": 0.30789046202403975,
+          "se_mean_5d_return_pct": 0.03310368187163413
+        }
+      }
+    },
+    "mlp": {
+      "oracle_full": {
+        "ETO": {
+          "mean_regret_pct": 83.04922623988423,
+          "se_regret_pct": 1.322100899708956,
+          "mean_abs_regret": 6.156434112151386,
+          "se_abs_regret": 0.09800725963615667,
+          "mean_mean_5d_return_pct": 0.3089146534236411,
+          "se_mean_5d_return_pct": 0.032669086545385605
+        },
+        "SPO+": {
+          "mean_regret_pct": 80.55383434735765,
+          "se_regret_pct": 1.40512420613416,
+          "mean_abs_regret": 5.971450862265805,
+          "se_abs_regret": 0.10416177231401538,
+          "mean_mean_5d_return_pct": 0.3705757367188349,
+          "se_mean_5d_return_pct": 0.03472059077133846
+        },
+        "PFYL": {
+          "mean_regret_pct": 81.42893115759615,
+          "se_regret_pct": 0.9262227300607628,
+          "mean_abs_regret": 6.036321735817663,
+          "se_abs_regret": 0.06866083489237353,
+          "mean_mean_5d_return_pct": 0.348952112201549,
+          "se_mean_5d_return_pct": 0.022886944964124616
+        },
+        "PGC": {
+          "mean_regret_pct": 81.1897436929622,
+          "se_regret_pct": 0.24772141284257002,
+          "mean_abs_regret": 6.0185907835482455,
+          "se_abs_regret": 0.018363573333353013,
+          "mean_mean_5d_return_pct": 0.35486242962468795,
+          "se_mean_5d_return_pct": 0.0061211911111176695
+        },
+        "PGB": {
+          "mean_regret_pct": 82.48177655697613,
+          "se_regret_pct": 1.7592754442783194,
+          "mean_abs_regret": 6.114369101519087,
+          "se_abs_regret": 0.1304149821521616,
+          "mean_mean_5d_return_pct": 0.32293632363440705,
+          "se_mean_5d_return_pct": 0.043471660717387256
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 80.92536025887318,
+          "se_regret_pct": 0.652272608698374,
+          "mean_abs_regret": 5.9989920555888565,
+          "se_abs_regret": 0.04835292898471482,
+          "mean_mean_5d_return_pct": 0.3613953389444844,
+          "se_mean_5d_return_pct": 0.01611764299490497
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 80.92536025887318,
+          "se_regret_pct": 0.652272608698374,
+          "mean_abs_regret": 5.9989920555888565,
+          "se_abs_regret": 0.04835292898471482,
+          "mean_mean_5d_return_pct": 0.3613953389444844,
+          "se_mean_5d_return_pct": 0.01611764299490497
+        }
+      },
+      "DR_linear_exactE": {
+        "ETO": {
+          "mean_regret_pct": 84.4149550112681,
+          "se_regret_pct": 1.3258936291693295,
+          "mean_abs_regret": 6.257675503272938,
+          "se_abs_regret": 0.09828841444138704,
+          "mean_mean_5d_return_pct": 0.2751675230497907,
+          "se_mean_5d_return_pct": 0.032762804813795655
+        },
+        "SPO+": {
+          "mean_regret_pct": 83.8506396246061,
+          "se_regret_pct": 0.7172081260608063,
+          "mean_abs_regret": 6.215842837831566,
+          "se_abs_regret": 0.05316659495464875,
+          "mean_mean_5d_return_pct": 0.2891117448635811,
+          "se_mean_5d_return_pct": 0.01772219831821628
+        },
+        "PFYL": {
+          "mean_regret_pct": 85.74222351895666,
+          "se_regret_pct": 0.8880529335186859,
+          "mean_abs_regret": 6.3560658373757,
+          "se_abs_regret": 0.06583131018606561,
+          "mean_mean_5d_return_pct": 0.2423707450155364,
+          "se_mean_5d_return_pct": 0.021943770062021875
+        },
+        "PGC": {
+          "mean_regret_pct": 82.92386438834382,
+          "se_regret_pct": 0.9882330221971812,
+          "mean_abs_regret": 6.1471410456879285,
+          "se_abs_regret": 0.07325765409343882,
+          "mean_mean_5d_return_pct": 0.3120123422447934,
+          "se_mean_5d_return_pct": 0.024419218031146304
+        },
+        "PGB": {
+          "mean_regret_pct": 84.3273554999083,
+          "se_regret_pct": 2.459297451946734,
+          "mean_abs_regret": 6.251181756800387,
+          "se_abs_regret": 0.18230757119108065,
+          "mean_mean_5d_return_pct": 0.2773321052073072,
+          "se_mean_5d_return_pct": 0.06076919039702694
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 82.94245766901795,
+          "se_regret_pct": 1.0340062393544702,
+          "mean_abs_regret": 6.148519364458395,
+          "se_abs_regret": 0.07665081990953065,
+          "mean_mean_5d_return_pct": 0.31155290265463814,
+          "se_mean_5d_return_pct": 0.025550273303176867
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 82.94638569863284,
+          "se_regret_pct": 0.5983579033633702,
+          "mean_abs_regret": 6.148810549055885,
+          "se_abs_regret": 0.04435623514301362,
+          "mean_mean_5d_return_pct": 0.3114558411221414,
+          "se_mean_5d_return_pct": 0.014785411714337936
+        }
+      },
+      "DR_biased_exactE": {
+        "ETO": {
+          "mean_regret_pct": 83.73940147265264,
+          "se_regret_pct": 0.8167696233737827,
+          "mean_abs_regret": 6.207596760363236,
+          "se_abs_regret": 0.060547082721555005,
+          "mean_mean_5d_return_pct": 0.2918604373530244,
+          "se_mean_5d_return_pct": 0.02018236090718504
+        },
+        "SPO+": {
+          "mean_regret_pct": 83.611665346311,
+          "se_regret_pct": 0.4883166498513631,
+          "mean_abs_regret": 6.198127689052537,
+          "se_abs_regret": 0.03619888368367059,
+          "mean_mean_5d_return_pct": 0.2950167944565907,
+          "se_mean_5d_return_pct": 0.012066294561223542
+        },
+        "PFYL": {
+          "mean_regret_pct": 83.61113163832445,
+          "se_regret_pct": 0.4429827182126204,
+          "mean_abs_regret": 6.198088125311813,
+          "se_abs_regret": 0.0328382820764679,
+          "mean_mean_5d_return_pct": 0.2950299823701653,
+          "se_mean_5d_return_pct": 0.01094609402548924
+        },
+        "PGC": {
+          "mean_regret_pct": 82.25509667933758,
+          "se_regret_pct": 0.7967301578951919,
+          "mean_abs_regret": 6.097565335916249,
+          "se_abs_regret": 0.059061558359108625,
+          "mean_mean_5d_return_pct": 0.32853757883535367,
+          "se_mean_5d_return_pct": 0.019687186119702896
+        },
+        "PGB": {
+          "mean_regret_pct": 84.3273554999083,
+          "se_regret_pct": 2.459297451946734,
+          "mean_abs_regret": 6.251181756800387,
+          "se_abs_regret": 0.18230757119108065,
+          "mean_mean_5d_return_pct": 0.2773321052073072,
+          "se_mean_5d_return_pct": 0.06076919039702694
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 82.4026141307662,
+          "se_regret_pct": 1.0042115210385485,
+          "mean_abs_regret": 6.108500795657794,
+          "se_abs_regret": 0.07444213924497786,
+          "mean_mean_5d_return_pct": 0.324892425588172,
+          "se_mean_5d_return_pct": 0.024814046414992574
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 82.06471524904732,
+          "se_regret_pct": 1.193333892402222,
+          "mean_abs_regret": 6.083452372017299,
+          "se_abs_regret": 0.08846176918194093,
+          "mean_mean_5d_return_pct": 0.3332419001350037,
+          "se_mean_5d_return_pct": 0.029487256393980227
+        }
+      },
+      "DR_est_both": {
+        "ETO": {
+          "mean_regret_pct": 85.5863822908093,
+          "se_regret_pct": 0.7960523605878581,
+          "mean_abs_regret": 6.344513336570036,
+          "se_abs_regret": 0.05901131328575965,
+          "mean_mean_5d_return_pct": 0.24622157861742444,
+          "se_mean_5d_return_pct": 0.01967043776191987
+        },
+        "SPO+": {
+          "mean_regret_pct": 84.51700316070217,
+          "se_regret_pct": 0.7570610384868575,
+          "mean_abs_regret": 6.265240326411002,
+          "se_abs_regret": 0.056120888939515536,
+          "mean_mean_5d_return_pct": 0.27264591533710253,
+          "se_mean_5d_return_pct": 0.018706962979838482
+        },
+        "PFYL": {
+          "mean_regret_pct": 84.27690534087323,
+          "se_regret_pct": 0.9506629409876505,
+          "mean_abs_regret": 6.2474418895661055,
+          "se_abs_regret": 0.07047258624841687,
+          "mean_mean_5d_return_pct": 0.278578727618735,
+          "se_mean_5d_return_pct": 0.02349086208280568
+        },
+        "PGC": {
+          "mean_regret_pct": 82.0467703840007,
+          "se_regret_pct": 0.5879281123122307,
+          "mean_abs_regret": 6.0821221202580364,
+          "se_abs_regret": 0.04358307536396421,
+          "mean_mean_5d_return_pct": 0.33368531738809115,
+          "se_mean_5d_return_pct": 0.014527691787988005
+        },
+        "PGB": {
+          "mean_regret_pct": 84.3273554999083,
+          "se_regret_pct": 2.459297451946734,
+          "mean_abs_regret": 6.251181756800387,
+          "se_abs_regret": 0.18230757119108065,
+          "mean_mean_5d_return_pct": 0.2773321052073072,
+          "se_mean_5d_return_pct": 0.06076919039702694
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 82.14613098551938,
+          "se_regret_pct": 1.048218083823631,
+          "mean_abs_regret": 6.089487715631877,
+          "se_abs_regret": 0.07770434307943716,
+          "mean_mean_5d_return_pct": 0.3312301189301441,
+          "se_mean_5d_return_pct": 0.025901447693145705
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 82.68803816469611,
+          "se_regret_pct": 1.3005987129084908,
+          "mean_abs_regret": 6.129659262009285,
+          "se_abs_regret": 0.09641330383069421,
+          "mean_mean_5d_return_pct": 0.31783960347100854,
+          "se_mean_5d_return_pct": 0.03213776794356476
+        }
+      },
+      "IPW_exactE": {
+        "ETO": {
+          "mean_regret_pct": 82.76257413409544,
+          "se_regret_pct": 0.7755065407201733,
+          "mean_abs_regret": 6.1351846089073625,
+          "se_abs_regret": 0.057488252903111686,
+          "mean_mean_5d_return_pct": 0.3159978211716489,
+          "se_mean_5d_return_pct": 0.019162750967703868
+        },
+        "SPO+": {
+          "mean_regret_pct": 80.9610205155858,
+          "se_regret_pct": 0.6315947886485532,
+          "mean_abs_regret": 6.00163554825957,
+          "se_abs_regret": 0.046820083436558406,
+          "mean_mean_5d_return_pct": 0.3605141747209133,
+          "se_mean_5d_return_pct": 0.015606694478852807
+        },
+        "PFYL": {
+          "mean_regret_pct": 83.01139218959099,
+          "se_regret_pct": 1.145281008689864,
+          "mean_abs_regret": 6.153629476294173,
+          "se_abs_regret": 0.0848996118221661,
+          "mean_mean_5d_return_pct": 0.3098495320427121,
+          "se_mean_5d_return_pct": 0.028299870607388637
+        },
+        "PGC": {
+          "mean_regret_pct": 82.0441189147031,
+          "se_regret_pct": 0.8073199020556343,
+          "mean_abs_regret": 6.081925566999565,
+          "se_abs_regret": 0.059846575452464544,
+          "mean_mean_5d_return_pct": 0.33375083514091497,
+          "se_mean_5d_return_pct": 0.01994885848415486
+        },
+        "PGB": {
+          "mean_regret_pct": 84.3273554999083,
+          "se_regret_pct": 2.459297451946734,
+          "mean_abs_regret": 6.251181756800387,
+          "se_abs_regret": 0.18230757119108065,
+          "mean_mean_5d_return_pct": 0.2773321052073072,
+          "se_mean_5d_return_pct": 0.06076919039702694
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 81.162750859622,
+          "se_regret_pct": 0.7790945809649632,
+          "mean_abs_regret": 6.016589806447277,
+          "se_abs_regret": 0.05775423410918561,
+          "mean_mean_5d_return_pct": 0.3555294219916777,
+          "se_mean_5d_return_pct": 0.019251411369728515
+        },
+        "Pess-Affine-Entropic": {
+          "mean_regret_pct": 81.81339087366665,
+          "se_regret_pct": 1.0767270936891993,
+          "mean_abs_regret": 6.064821711289172,
+          "se_abs_regret": 0.07981771425442065,
+          "mean_mean_5d_return_pct": 0.33945212037771266,
+          "se_mean_5d_return_pct": 0.026605904751473626
+        }
+      }
+    }
+  },
+  "meta": {
+    "opsd_propensities": {
+      "DK_1_linear": {
+        "e_min": 0.03713623391032066,
+        "e_max": 0.9020587006151832
+      },
+      "DK_1_mlp": {
+        "e_min": 0.03713623391032066,
+        "e_max": 0.9020587006151832
+      },
+      "GB_GBN_linear": {
+        "e_min": 0.02250532406435792,
+        "e_max": 0.9279470628166343
+      }
+    },
+    "etf_propensities": {
+      "linear": {
+        "e_min": 0.017312477028504362,
+        "e_max": 0.8585925504053042
+      },
+      "mlp": {
+        "e_min": 0.017312477028504362,
+        "e_max": 0.8585925504053042
+      }
+    }
+  },
+  "elapsed_sec": 1044.1000482
+}

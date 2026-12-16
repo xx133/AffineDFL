@@ -1,0 +1,1241 @@
+{
+  "exp2a_scaling": [
+    {
+      "regime": "DR_linear_exactE",
+      "N": 500,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 29.941393548238892,
+          "se_regret_pct": 0.39464015678903897,
+          "median_regret_pct": 29.97635210892708,
+          "mean_time_sec": 0.036007139999999896
+        },
+        "SPO+": {
+          "mean_regret_pct": 23.097136994224268,
+          "se_regret_pct": 2.26377394144492,
+          "median_regret_pct": 22.164869883521703,
+          "mean_time_sec": 2.3872628600000003
+        },
+        "PFYL": {
+          "mean_regret_pct": 28.559573132371487,
+          "se_regret_pct": 4.249825209116718,
+          "median_regret_pct": 24.927597696047854,
+          "mean_time_sec": 1.6596639800000001
+        },
+        "PGC": {
+          "mean_regret_pct": 27.130302757684262,
+          "se_regret_pct": 1.3988106791547565,
+          "median_regret_pct": 26.3393406292523,
+          "mean_time_sec": 0.5147500599999997
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 21.783530502599184,
+          "se_regret_pct": 1.1648963493301978,
+          "median_regret_pct": 21.775473924530232,
+          "mean_time_sec": 3.0872489800000005
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 24.602475940541023,
+          "se_regret_pct": 1.9034956695021297,
+          "median_regret_pct": 22.89659856896558,
+          "mean_time_sec": 2.76812392
+        }
+      }
+    },
+    {
+      "regime": "DR_linear_exactE",
+      "N": 1000,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 29.45000464153466,
+          "se_regret_pct": 1.869754813169064,
+          "median_regret_pct": 30.283506220887272,
+          "mean_time_sec": 0.004201000000001187
+        },
+        "SPO+": {
+          "mean_regret_pct": 18.545876090145647,
+          "se_regret_pct": 0.7386690393944896,
+          "median_regret_pct": 19.150273859978174,
+          "mean_time_sec": 0.5962392400000006
+        },
+        "PFYL": {
+          "mean_regret_pct": 20.474627413882615,
+          "se_regret_pct": 0.5143697962579836,
+          "median_regret_pct": 20.169245545494274,
+          "mean_time_sec": 2.9597908800000012
+        },
+        "PGC": {
+          "mean_regret_pct": 19.585676237636996,
+          "se_regret_pct": 0.6887594698337518,
+          "median_regret_pct": 18.891161267198306,
+          "mean_time_sec": 0.8781409999999994
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 16.78476025176015,
+          "se_regret_pct": 1.0200864955021551,
+          "median_regret_pct": 17.077880260819168,
+          "mean_time_sec": 6.45342656
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 18.39981320224755,
+          "se_regret_pct": 0.31698682880787643,
+          "median_regret_pct": 18.579752865264613,
+          "mean_time_sec": 5.623266540000001
+        }
+      }
+    },
+    {
+      "regime": "DR_linear_exactE",
+      "N": 2000,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 26.398587675881107,
+          "se_regret_pct": 0.8950133253756996,
+          "median_regret_pct": 26.49967193339532,
+          "mean_time_sec": 0.0050726800000006735
+        },
+        "SPO+": {
+          "mean_regret_pct": 17.29465649998226,
+          "se_regret_pct": 0.30242400466950314,
+          "median_regret_pct": 17.02296316715711,
+          "mean_time_sec": 1.1975205600000038
+        },
+        "PFYL": {
+          "mean_regret_pct": 19.01167047994722,
+          "se_regret_pct": 0.5088742900031309,
+          "median_regret_pct": 18.638550670824678,
+          "mean_time_sec": 5.979697419999996
+        },
+        "PGC": {
+          "mean_regret_pct": 17.795116577094785,
+          "se_regret_pct": 0.8761329510220333,
+          "median_regret_pct": 16.619909658037173,
+          "mean_time_sec": 1.9273433400000044
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 14.363314161063666,
+          "se_regret_pct": 0.4918374085100326,
+          "median_regret_pct": 14.702817443545985,
+          "mean_time_sec": 12.914070879999997
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 16.112323111218814,
+          "se_regret_pct": 0.5052000667745423,
+          "median_regret_pct": 16.437598826056465,
+          "mean_time_sec": 11.55158286
+        }
+      }
+    },
+    {
+      "regime": "DR_linear_exactE",
+      "N": 4000,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 24.926599127925375,
+          "se_regret_pct": 1.4757690321904182,
+          "median_regret_pct": 23.195095895399664,
+          "mean_time_sec": 0.007157019999993963
+        },
+        "SPO+": {
+          "mean_regret_pct": 16.53268956000373,
+          "se_regret_pct": 0.3228673982586608,
+          "median_regret_pct": 16.33826459047966,
+          "mean_time_sec": 2.4993383999999934
+        },
+        "PFYL": {
+          "mean_regret_pct": 18.202590690148014,
+          "se_regret_pct": 0.8288476258441511,
+          "median_regret_pct": 18.658445967498654,
+          "mean_time_sec": 12.190099859999993
+        },
+        "PGC": {
+          "mean_regret_pct": 15.14516362983348,
+          "se_regret_pct": 0.6805670617420487,
+          "median_regret_pct": 15.529238721232227,
+          "mean_time_sec": 3.9791700000000048
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 12.591730432993714,
+          "se_regret_pct": 0.7642679369208963,
+          "median_regret_pct": 13.444540770038754,
+          "mean_time_sec": 27.163683240000005
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 14.08825163704131,
+          "se_regret_pct": 0.8690752863395212,
+          "median_regret_pct": 13.258242183898112,
+          "mean_time_sec": 23.131064419999994
+        }
+      }
+    },
+    {
+      "regime": "DR_linear_exactE",
+      "N": 8000,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 21.796742411476895,
+          "se_regret_pct": 0.36527957568644304,
+          "median_regret_pct": 21.958849976870937,
+          "mean_time_sec": 0.007000220000020363
+        },
+        "SPO+": {
+          "mean_regret_pct": 15.60860586867438,
+          "se_regret_pct": 0.20703792072374963,
+          "median_regret_pct": 15.608812079768049,
+          "mean_time_sec": 5.157840799999997
+        },
+        "PFYL": {
+          "mean_regret_pct": 18.96749602845319,
+          "se_regret_pct": 0.8272317824230173,
+          "median_regret_pct": 19.07743434620534,
+          "mean_time_sec": 24.576819139999987
+        },
+        "PGC": {
+          "mean_regret_pct": 13.435198133376428,
+          "se_regret_pct": 0.7412030932164276,
+          "median_regret_pct": 12.998194404027739,
+          "mean_time_sec": 7.377367780000009
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 10.963862497973768,
+          "se_regret_pct": 0.3720372108585063,
+          "median_regret_pct": 10.854780024421341,
+          "mean_time_sec": 53.33252708
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 12.792892099393637,
+          "se_regret_pct": 0.6640820533177074,
+          "median_regret_pct": 12.512524208629669,
+          "mean_time_sec": 46.20047028000001
+        }
+      }
+    },
+    {
+      "regime": "DR_biased_exactE",
+      "N": 500,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 36.02371778277994,
+          "se_regret_pct": 2.840525836303475,
+          "median_regret_pct": 36.25814029995882,
+          "mean_time_sec": 0.010905939999999604
+        },
+        "SPO+": {
+          "mean_regret_pct": 43.26703994494069,
+          "se_regret_pct": 1.981624259164342,
+          "median_regret_pct": 42.82205713024176,
+          "mean_time_sec": 0.7201642200000002
+        },
+        "PFYL": {
+          "mean_regret_pct": 42.15009851722237,
+          "se_regret_pct": 1.9774293150734763,
+          "median_regret_pct": 43.76891704606458,
+          "mean_time_sec": 1.5564426600000012
+        },
+        "PGC": {
+          "mean_regret_pct": 48.314416061145415,
+          "se_regret_pct": 3.928946524451803,
+          "median_regret_pct": 46.857978698061004,
+          "mean_time_sec": 0.4697096600000002
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 34.46040723775424,
+          "se_regret_pct": 4.646413033711944,
+          "median_regret_pct": 35.560660411603855,
+          "mean_time_sec": 3.0617981599999995
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 35.12693705164506,
+          "se_regret_pct": 2.6657109601540228,
+          "median_regret_pct": 36.75800460940003,
+          "mean_time_sec": 2.7880700199999993
+        }
+      }
+    },
+    {
+      "regime": "DR_biased_exactE",
+      "N": 1000,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 32.200253433529475,
+          "se_regret_pct": 2.12334825301359,
+          "median_regret_pct": 29.852384906473098,
+          "mean_time_sec": 0.00494815999999787
+        },
+        "SPO+": {
+          "mean_regret_pct": 34.17854032360276,
+          "se_regret_pct": 1.321285113620808,
+          "median_regret_pct": 35.73805237604848,
+          "mean_time_sec": 0.5842398399999993
+        },
+        "PFYL": {
+          "mean_regret_pct": 33.04779324383931,
+          "se_regret_pct": 1.3165678719113876,
+          "median_regret_pct": 33.67575752181803,
+          "mean_time_sec": 2.9093311999999996
+        },
+        "PGC": {
+          "mean_regret_pct": 39.32612455326774,
+          "se_regret_pct": 3.630980333906653,
+          "median_regret_pct": 36.984378174313456,
+          "mean_time_sec": 0.8985509399999998
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 24.746692140819054,
+          "se_regret_pct": 1.179776528315607,
+          "median_regret_pct": 23.905294204483315,
+          "mean_time_sec": 6.554895719999999
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 25.059881146167015,
+          "se_regret_pct": 0.9699584632517552,
+          "median_regret_pct": 24.679464983957477,
+          "mean_time_sec": 5.575159700000002
+        }
+      }
+    },
+    {
+      "regime": "DR_biased_exactE",
+      "N": 2000,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 30.795730850563444,
+          "se_regret_pct": 1.3346550142638045,
+          "median_regret_pct": 30.426924505596,
+          "mean_time_sec": 0.00528026000000068
+        },
+        "SPO+": {
+          "mean_regret_pct": 33.295199014610674,
+          "se_regret_pct": 1.506697906325284,
+          "median_regret_pct": 33.84860590843708,
+          "mean_time_sec": 1.196169720000006
+        },
+        "PFYL": {
+          "mean_regret_pct": 31.46116929158639,
+          "se_regret_pct": 1.3048259454314215,
+          "median_regret_pct": 32.31864138600401,
+          "mean_time_sec": 5.917691020000001
+        },
+        "PGC": {
+          "mean_regret_pct": 32.25881572113423,
+          "se_regret_pct": 0.8418205746920963,
+          "median_regret_pct": 31.780514210087027,
+          "mean_time_sec": 1.8734111400000046
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 21.887378633118935,
+          "se_regret_pct": 0.7579294518868381,
+          "median_regret_pct": 22.136731213396512,
+          "mean_time_sec": 12.560721360000006
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 23.32665467944178,
+          "se_regret_pct": 1.6811626225688334,
+          "median_regret_pct": 21.918658719600547,
+          "mean_time_sec": 11.505496259999997
+        }
+      }
+    },
+    {
+      "regime": "DR_biased_exactE",
+      "N": 4000,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 26.206973565942093,
+          "se_regret_pct": 1.3002061445663444,
+          "median_regret_pct": 24.935466393409552,
+          "mean_time_sec": 0.005660779999993792
+        },
+        "SPO+": {
+          "mean_regret_pct": 31.05055922937035,
+          "se_regret_pct": 1.4501301196703587,
+          "median_regret_pct": 32.06032730230188,
+          "mean_time_sec": 2.516805620000002
+        },
+        "PFYL": {
+          "mean_regret_pct": 30.665170328446056,
+          "se_regret_pct": 1.1559514584735615,
+          "median_regret_pct": 31.773412359389464,
+          "mean_time_sec": 12.338012939999999
+        },
+        "PGC": {
+          "mean_regret_pct": 30.52525638221353,
+          "se_regret_pct": 1.2643266802995974,
+          "median_regret_pct": 30.538061809595803,
+          "mean_time_sec": 3.7141420199999913
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 17.528576432200353,
+          "se_regret_pct": 1.0726508491547762,
+          "median_regret_pct": 17.851854707412812,
+          "mean_time_sec": 27.034035519999982
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 16.4980161043352,
+          "se_regret_pct": 0.7771096442488009,
+          "median_regret_pct": 16.9355988031367,
+          "mean_time_sec": 23.338680440000008
+        }
+      }
+    },
+    {
+      "regime": "DR_biased_exactE",
+      "N": 8000,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 22.400794094050887,
+          "se_regret_pct": 0.2021660843673955,
+          "median_regret_pct": 22.09562280578854,
+          "mean_time_sec": 0.0072770599999898876
+        },
+        "SPO+": {
+          "mean_regret_pct": 32.06350937149354,
+          "se_regret_pct": 0.5489413801211436,
+          "median_regret_pct": 32.15387643973192,
+          "mean_time_sec": 5.167077319999999
+        },
+        "PFYL": {
+          "mean_regret_pct": 31.12577125362784,
+          "se_regret_pct": 0.2670622142135846,
+          "median_regret_pct": 31.190282277111717,
+          "mean_time_sec": 24.333438060000002
+        },
+        "PGC": {
+          "mean_regret_pct": 20.31447059190258,
+          "se_regret_pct": 1.6025495146659983,
+          "median_regret_pct": 19.024072032801612,
+          "mean_time_sec": 7.485546879999992
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 13.285793596890965,
+          "se_regret_pct": 0.8778135148463366,
+          "median_regret_pct": 13.50753390635498,
+          "mean_time_sec": 53.384876000000006
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 14.73513843753216,
+          "se_regret_pct": 0.3686034259185275,
+          "median_regret_pct": 14.65659303042609,
+          "mean_time_sec": 46.61645208000001
+        }
+      }
+    },
+    {
+      "regime": "IPW_exactE",
+      "N": 500,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 42.3467461553316,
+          "se_regret_pct": 4.546651534743116,
+          "median_regret_pct": 44.42368627636615,
+          "mean_time_sec": 0.0032156199999995748
+        },
+        "SPO+": {
+          "mean_regret_pct": 71.04126616303046,
+          "se_regret_pct": 1.8883887121600784,
+          "median_regret_pct": 71.7849726580416,
+          "mean_time_sec": 0.28019233999999926
+        },
+        "PFYL": {
+          "mean_regret_pct": 65.77850321155843,
+          "se_regret_pct": 1.392579656132554,
+          "median_regret_pct": 67.63044514841437,
+          "mean_time_sec": 1.4599528999999989
+        },
+        "PGC": {
+          "mean_regret_pct": 63.55393143165607,
+          "se_regret_pct": 1.977431161795325,
+          "median_regret_pct": 63.511427869752545,
+          "mean_time_sec": 0.44179408000000037
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 47.26580068701098,
+          "se_regret_pct": 5.104937442800535,
+          "median_regret_pct": 52.14890539510266,
+          "mean_time_sec": 3.1881916599999984
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 43.8746499364939,
+          "se_regret_pct": 4.5752487742393475,
+          "median_regret_pct": 47.695624968761614,
+          "mean_time_sec": 2.6974723799999984
+        }
+      }
+    },
+    {
+      "regime": "IPW_exactE",
+      "N": 1000,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 36.40076538706582,
+          "se_regret_pct": 2.3443385887018855,
+          "median_regret_pct": 34.08522490353102,
+          "mean_time_sec": 0.005495700000003012
+        },
+        "SPO+": {
+          "mean_regret_pct": 74.11582849792794,
+          "se_regret_pct": 2.0053455489189718,
+          "median_regret_pct": 75.30404626598948,
+          "mean_time_sec": 0.6174068599999998
+        },
+        "PFYL": {
+          "mean_regret_pct": 69.65948362754361,
+          "se_regret_pct": 1.5563768098833484,
+          "median_regret_pct": 70.15570968454327,
+          "mean_time_sec": 2.9701523200000013
+        },
+        "PGC": {
+          "mean_regret_pct": 68.03446129152287,
+          "se_regret_pct": 2.0841985814027053,
+          "median_regret_pct": 68.48951645164017,
+          "mean_time_sec": 0.8791600600000009
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 41.912190059267445,
+          "se_regret_pct": 3.4220196415766644,
+          "median_regret_pct": 39.05597369379991,
+          "mean_time_sec": 6.292333920000003
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 42.30670229479117,
+          "se_regret_pct": 4.101755057624048,
+          "median_regret_pct": 40.827685588795475,
+          "mean_time_sec": 5.706795100000003
+        }
+      }
+    },
+    {
+      "regime": "IPW_exactE",
+      "N": 2000,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 35.98013868394924,
+          "se_regret_pct": 1.4775213753942167,
+          "median_regret_pct": 36.296577742444875,
+          "mean_time_sec": 0.005413180000005013
+        },
+        "SPO+": {
+          "mean_regret_pct": 76.06039771756737,
+          "se_regret_pct": 0.6360642196331995,
+          "median_regret_pct": 75.26849771776983,
+          "mean_time_sec": 1.224016700000007
+        },
+        "PFYL": {
+          "mean_regret_pct": 65.98133634624102,
+          "se_regret_pct": 1.8171888843255686,
+          "median_regret_pct": 67.39751135859802,
+          "mean_time_sec": 6.075560880000003
+        },
+        "PGC": {
+          "mean_regret_pct": 59.968354135855385,
+          "se_regret_pct": 1.6966125246759935,
+          "median_regret_pct": 58.41894152727311,
+          "mean_time_sec": 1.8348810799999966
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 36.593566132705504,
+          "se_regret_pct": 2.5016051262791357,
+          "median_regret_pct": 33.332947578293705,
+          "mean_time_sec": 12.863727980000007
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 36.49609060732363,
+          "se_regret_pct": 3.7153142360677833,
+          "median_regret_pct": 35.564866908060104,
+          "mean_time_sec": 11.56718444
+        }
+      }
+    },
+    {
+      "regime": "IPW_exactE",
+      "N": 4000,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 28.354244543727436,
+          "se_regret_pct": 1.2732861662209038,
+          "median_regret_pct": 28.263519410397688,
+          "mean_time_sec": 0.0065547799999933435
+        },
+        "SPO+": {
+          "mean_regret_pct": 76.30014481723772,
+          "se_regret_pct": 1.2073998742358678,
+          "median_regret_pct": 76.86518071552564,
+          "mean_time_sec": 2.4535789400000114
+        },
+        "PFYL": {
+          "mean_regret_pct": 62.91506717184207,
+          "se_regret_pct": 2.186211667403493,
+          "median_regret_pct": 61.00896590041629,
+          "mean_time_sec": 12.376987739999999
+        },
+        "PGC": {
+          "mean_regret_pct": 53.23088852065492,
+          "se_regret_pct": 2.8096490791058453,
+          "median_regret_pct": 56.817037956439954,
+          "mean_time_sec": 3.876017139999999
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 26.74340500805682,
+          "se_regret_pct": 2.0955912116209796,
+          "median_regret_pct": 27.47569619517975,
+          "mean_time_sec": 27.46807222
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 24.53124961739677,
+          "se_regret_pct": 1.4122375278362875,
+          "median_regret_pct": 25.90689815754681,
+          "mean_time_sec": 23.333857939999994
+        }
+      }
+    },
+    {
+      "regime": "IPW_exactE",
+      "N": 8000,
+      "results": {
+        "ETO": {
+          "mean_regret_pct": 24.015498178828626,
+          "se_regret_pct": 0.6017760951983413,
+          "median_regret_pct": 23.845317669661643,
+          "mean_time_sec": 0.006395579999980328
+        },
+        "SPO+": {
+          "mean_regret_pct": 77.1931697695707,
+          "se_regret_pct": 1.3262183259536453,
+          "median_regret_pct": 76.56333423240011,
+          "mean_time_sec": 5.068206160000022
+        },
+        "PFYL": {
+          "mean_regret_pct": 65.97952139338516,
+          "se_regret_pct": 2.2947037964521644,
+          "median_regret_pct": 65.77245738184064,
+          "mean_time_sec": 24.5464339
+        },
+        "PGC": {
+          "mean_regret_pct": 42.726000714673305,
+          "se_regret_pct": 2.982410279049736,
+          "median_regret_pct": 45.23946683992678,
+          "mean_time_sec": 7.596252079999999
+        },
+        "Affine-Entropic": {
+          "mean_regret_pct": 18.95804115982552,
+          "se_regret_pct": 0.6390478291596222,
+          "median_regret_pct": 18.497266425534896,
+          "mean_time_sec": 52.84519263999998
+        },
+        "Affine-Perturb": {
+          "mean_regret_pct": 19.168166984266783,
+          "se_regret_pct": 0.5764789193854395,
+          "median_regret_pct": 19.21937663182324,
+          "mean_time_sec": 48.38700546000005
+        }
+      }
+    }
+  ],
+  "exp2b_semibandit_linear": {
+    "oracle_full": {
+      "ETO": {
+        "mean_regret_pct": 19.9207007671257,
+        "se_regret_pct": 0.5151298911714277,
+        "median_regret_pct": 19.882727664645834,
+        "mean_time_sec": 0.01637001999997665
+      },
+      "SPO+": {
+        "mean_regret_pct": 11.383583914771794,
+        "se_regret_pct": 0.3042467850231372,
+        "median_regret_pct": 11.329814081676403,
+        "mean_time_sec": 2.722170300000039
+      },
+      "PFYL": {
+        "mean_regret_pct": 13.784627533890225,
+        "se_regret_pct": 0.3540881818718003,
+        "median_regret_pct": 14.0631237658477,
+        "mean_time_sec": 12.722783120000008
+      },
+      "PGC": {
+        "mean_regret_pct": 9.406315132238163,
+        "se_regret_pct": 0.5606977973218047,
+        "median_regret_pct": 9.485267186306876,
+        "mean_time_sec": 3.6238912400000345
+      },
+      "PGB": {
+        "mean_regret_pct": 11.220510985723894,
+        "se_regret_pct": 0.39411791592141426,
+        "median_regret_pct": 11.537310040552702,
+        "mean_time_sec": 3.6347635599999877
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 9.16236715797097,
+        "se_regret_pct": 0.3865711476278056,
+        "median_regret_pct": 8.86929844237569,
+        "mean_time_sec": 26.24518574000001
+      },
+      "Affine-Perturb": {
+        "mean_regret_pct": 9.46606459046806,
+        "se_regret_pct": 0.40418028258023714,
+        "median_regret_pct": 9.894705388135991,
+        "mean_time_sec": 24.25897685999996
+      }
+    },
+    "DR_linear_exactE": {
+      "ETO": {
+        "mean_regret_pct": 24.926599127925375,
+        "se_regret_pct": 1.4757690321904182,
+        "median_regret_pct": 23.195095895399664,
+        "mean_time_sec": 0.00687991999998303
+      },
+      "SPO+": {
+        "mean_regret_pct": 16.53268956000373,
+        "se_regret_pct": 0.3228673982586608,
+        "median_regret_pct": 16.33826459047966,
+        "mean_time_sec": 2.613143820000005
+      },
+      "PFYL": {
+        "mean_regret_pct": 18.202590690148014,
+        "se_regret_pct": 0.8288476258441511,
+        "median_regret_pct": 18.658445967498654,
+        "mean_time_sec": 12.082762020000018
+      },
+      "PGC": {
+        "mean_regret_pct": 15.14516362983348,
+        "se_regret_pct": 0.6805670617420487,
+        "median_regret_pct": 15.529238721232227,
+        "mean_time_sec": 3.760299359999999
+      },
+      "PGB": {
+        "mean_regret_pct": 21.018610500266842,
+        "se_regret_pct": 0.8701884091518741,
+        "median_regret_pct": 20.61683153289437,
+        "mean_time_sec": 3.7532643000000006
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 12.591730432993714,
+        "se_regret_pct": 0.7642679369208963,
+        "median_regret_pct": 13.444540770038754,
+        "mean_time_sec": 25.948943360000023
+      },
+      "Affine-Perturb": {
+        "mean_regret_pct": 14.08825163704131,
+        "se_regret_pct": 0.8690752863395212,
+        "median_regret_pct": 13.258242183898112,
+        "mean_time_sec": 23.594027599999983
+      }
+    },
+    "DR_biased_exactE": {
+      "ETO": {
+        "mean_regret_pct": 26.206973565942093,
+        "se_regret_pct": 1.3002061445663444,
+        "median_regret_pct": 24.935466393409552,
+        "mean_time_sec": 0.014682840000023133
+      },
+      "SPO+": {
+        "mean_regret_pct": 31.05055922937035,
+        "se_regret_pct": 1.4501301196703587,
+        "median_regret_pct": 32.06032730230188,
+        "mean_time_sec": 2.7407789800000044
+      },
+      "PFYL": {
+        "mean_regret_pct": 30.665170328446056,
+        "se_regret_pct": 1.1559514584735615,
+        "median_regret_pct": 31.773412359389464,
+        "mean_time_sec": 12.214195280000013
+      },
+      "PGC": {
+        "mean_regret_pct": 30.52525638221353,
+        "se_regret_pct": 1.2643266802995974,
+        "median_regret_pct": 30.538061809595803,
+        "mean_time_sec": 3.728249640000058
+      },
+      "PGB": {
+        "mean_regret_pct": 51.345589060720485,
+        "se_regret_pct": 3.616464180582043,
+        "median_regret_pct": 49.2473728067452,
+        "mean_time_sec": 3.6906502200000206
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 17.528576432200353,
+        "se_regret_pct": 1.0726508491547762,
+        "median_regret_pct": 17.851854707412812,
+        "mean_time_sec": 25.983990459999973
+      },
+      "Affine-Perturb": {
+        "mean_regret_pct": 16.4980161043352,
+        "se_regret_pct": 0.7771096442488009,
+        "median_regret_pct": 16.9355988031367,
+        "mean_time_sec": 23.04649826000002
+      }
+    },
+    "DR_poly2_constE": {
+      "ETO": {
+        "mean_regret_pct": 21.095757779913964,
+        "se_regret_pct": 0.6224838660693247,
+        "median_regret_pct": 21.978396424483496,
+        "mean_time_sec": 0.011705999999981032
+      },
+      "SPO+": {
+        "mean_regret_pct": 13.7527071923557,
+        "se_regret_pct": 0.2734508615675648,
+        "median_regret_pct": 13.765683246111847,
+        "mean_time_sec": 2.553906619999998
+      },
+      "PFYL": {
+        "mean_regret_pct": 16.46044336743764,
+        "se_regret_pct": 0.6237205056495051,
+        "median_regret_pct": 16.695019287432856,
+        "mean_time_sec": 12.491141300000004
+      },
+      "PGC": {
+        "mean_regret_pct": 11.641543296971612,
+        "se_regret_pct": 0.3194925683624584,
+        "median_regret_pct": 11.370717682178503,
+        "mean_time_sec": 3.925414899999987
+      },
+      "PGB": {
+        "mean_regret_pct": 14.96512039395068,
+        "se_regret_pct": 0.5074602869476468,
+        "median_regret_pct": 14.902126417625707,
+        "mean_time_sec": 3.68946027999998
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 11.985565376681794,
+        "se_regret_pct": 0.6184958710990628,
+        "median_regret_pct": 12.05445378468007,
+        "mean_time_sec": 26.826410459999988
+      },
+      "Affine-Perturb": {
+        "mean_regret_pct": 12.227206756357859,
+        "se_regret_pct": 0.509299468198916,
+        "median_regret_pct": 12.500535027858213,
+        "mean_time_sec": 23.81337693999999
+      }
+    },
+    "DR_est_both": {
+      "ETO": {
+        "mean_regret_pct": 22.97153247221491,
+        "se_regret_pct": 0.9544968492076588,
+        "median_regret_pct": 23.255602243494405,
+        "mean_time_sec": 0.006850959999997031
+      },
+      "SPO+": {
+        "mean_regret_pct": 16.086364750654774,
+        "se_regret_pct": 0.3920401015343112,
+        "median_regret_pct": 16.252582878424445,
+        "mean_time_sec": 2.6230990399999654
+      },
+      "PFYL": {
+        "mean_regret_pct": 19.041618905109495,
+        "se_regret_pct": 0.9554716674122932,
+        "median_regret_pct": 18.41081312717348,
+        "mean_time_sec": 13.08183292000001
+      },
+      "PGC": {
+        "mean_regret_pct": 12.365234477395957,
+        "se_regret_pct": 0.7654030645448321,
+        "median_regret_pct": 11.954660023377736,
+        "mean_time_sec": 3.9834712399999943
+      },
+      "PGB": {
+        "mean_regret_pct": 17.492691274420462,
+        "se_regret_pct": 0.4716167478686164,
+        "median_regret_pct": 17.98159367693478,
+        "mean_time_sec": 3.8313335199999754
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 12.181336914909718,
+        "se_regret_pct": 0.6017534033194532,
+        "median_regret_pct": 12.644455984136263,
+        "mean_time_sec": 28.56272262
+      },
+      "Affine-Perturb": {
+        "mean_regret_pct": 12.899336350312542,
+        "se_regret_pct": 0.725326754207603,
+        "median_regret_pct": 12.932992044193279,
+        "mean_time_sec": 24.46540667999998
+      }
+    },
+    "IPW_exactE": {
+      "ETO": {
+        "mean_regret_pct": 28.354244543727436,
+        "se_regret_pct": 1.2732861662209038,
+        "median_regret_pct": 28.263519410397688,
+        "mean_time_sec": 0.006698059999962425
+      },
+      "SPO+": {
+        "mean_regret_pct": 76.30014481723772,
+        "se_regret_pct": 1.2073998742358678,
+        "median_regret_pct": 76.86518071552564,
+        "mean_time_sec": 2.7443077200000063
+      },
+      "PFYL": {
+        "mean_regret_pct": 62.91506717184207,
+        "se_regret_pct": 2.186211667403493,
+        "median_regret_pct": 61.00896590041629,
+        "mean_time_sec": 13.119469419999996
+      },
+      "PGC": {
+        "mean_regret_pct": 53.23088852065492,
+        "se_regret_pct": 2.8096490791058453,
+        "median_regret_pct": 56.817037956439954,
+        "mean_time_sec": 3.8410063000000036
+      },
+      "PGB": {
+        "mean_regret_pct": 61.05263430961035,
+        "se_regret_pct": 2.481888570163735,
+        "median_regret_pct": 61.08200127553314,
+        "mean_time_sec": 3.7618374000000356
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 26.74340500805682,
+        "se_regret_pct": 2.0955912116209796,
+        "median_regret_pct": 27.47569619517975,
+        "mean_time_sec": 28.54733232000001
+      },
+      "Affine-Perturb": {
+        "mean_regret_pct": 24.53124961739677,
+        "se_regret_pct": 1.4122375278362875,
+        "median_regret_pct": 25.90689815754681,
+        "mean_time_sec": 23.80368756000005
+      }
+    },
+    "DM_linear": {
+      "ETO": {
+        "mean_regret_pct": 20.979034898127473,
+        "se_regret_pct": 0.8315861373246419,
+        "median_regret_pct": 20.938923491100592,
+        "mean_time_sec": 0.007466400000021167
+      },
+      "SPO+": {
+        "mean_regret_pct": 21.029029484002567,
+        "se_regret_pct": 0.9388189583615847,
+        "median_regret_pct": 20.50027843041492,
+        "mean_time_sec": 2.5525195199999873
+      },
+      "PFYL": {
+        "mean_regret_pct": 20.660490614493398,
+        "se_regret_pct": 0.89039097559998,
+        "median_regret_pct": 20.72089252128902,
+        "mean_time_sec": 12.586389840000015
+      },
+      "PGC": {
+        "mean_regret_pct": 20.833381414525498,
+        "se_regret_pct": 0.7931315438208695,
+        "median_regret_pct": 20.151718570297273,
+        "mean_time_sec": 3.9186855399999785
+      },
+      "PGB": {
+        "mean_regret_pct": 22.283256325690758,
+        "se_regret_pct": 1.1350054945368306,
+        "median_regret_pct": 20.858804534915713,
+        "mean_time_sec": 3.747272380000004
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 21.02477543294821,
+        "se_regret_pct": 1.043632539874568,
+        "median_regret_pct": 20.985191552078437,
+        "mean_time_sec": 29.921723420000035
+      },
+      "Affine-Perturb": {
+        "mean_regret_pct": 21.221897846345136,
+        "se_regret_pct": 0.880344941741765,
+        "median_regret_pct": 20.795964700524465,
+        "mean_time_sec": 24.257672720000027
+      }
+    }
+  },
+  "exp2b_bandit_linear": {
+    "DR_linear_exactSig": {
+      "ETO": {
+        "mean_regret_pct": 35.85852747381885,
+        "se_regret_pct": 0.9855038231277706,
+        "median_regret_pct": 36.39431897735674,
+        "mean_time_sec": 0.006257079999977577
+      },
+      "SPO+": {
+        "mean_regret_pct": 20.89103563893467,
+        "se_regret_pct": 0.5640370976438233,
+        "median_regret_pct": 20.513819053755615,
+        "mean_time_sec": 2.5058017399999697
+      },
+      "PFYL": {
+        "mean_regret_pct": 23.357634631074326,
+        "se_regret_pct": 1.2720139503769758,
+        "median_regret_pct": 21.450465822987834,
+        "mean_time_sec": 12.866130480000038
+      },
+      "PGC": {
+        "mean_regret_pct": 23.615519166534284,
+        "se_regret_pct": 1.5434820305619907,
+        "median_regret_pct": 23.397177207570486,
+        "mean_time_sec": 3.725492179999992
+      },
+      "PGB": {
+        "mean_regret_pct": 36.01788312041559,
+        "se_regret_pct": 3.192020664227483,
+        "median_regret_pct": 36.86013492464572,
+        "mean_time_sec": 3.963836500000025
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 21.781529619840672,
+        "se_regret_pct": 1.6854074920571893,
+        "median_regret_pct": 23.443569810102222,
+        "mean_time_sec": 32.03842912
+      },
+      "Affine-Perturb": {
+        "mean_regret_pct": 25.58266079899684,
+        "se_regret_pct": 1.2258143986131682,
+        "median_regret_pct": 27.0919556251535,
+        "mean_time_sec": 24.340000620000048
+      }
+    },
+    "DR_biased_exactSig": {
+      "ETO": {
+        "mean_regret_pct": 39.726772045207284,
+        "se_regret_pct": 1.2628128455612184,
+        "median_regret_pct": 39.69602555827651,
+        "mean_time_sec": 0.007635280000022249
+      },
+      "SPO+": {
+        "mean_regret_pct": 64.18748297687048,
+        "se_regret_pct": 1.5971961289326229,
+        "median_regret_pct": 63.70772026560343,
+        "mean_time_sec": 2.604036360000009
+      },
+      "PFYL": {
+        "mean_regret_pct": 49.3487093799199,
+        "se_regret_pct": 0.7247404355337153,
+        "median_regret_pct": 49.274507633218235,
+        "mean_time_sec": 13.101789160000044
+      },
+      "PGC": {
+        "mean_regret_pct": 67.88441142177452,
+        "se_regret_pct": 2.1301204304884407,
+        "median_regret_pct": 65.6121052841816,
+        "mean_time_sec": 3.7815847200000006
+      },
+      "PGB": {
+        "mean_regret_pct": 64.23308010179971,
+        "se_regret_pct": 1.8492209344056016,
+        "median_regret_pct": 64.51874214071461,
+        "mean_time_sec": 3.785258339999973
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 40.00645374655818,
+        "se_regret_pct": 2.7399808194037707,
+        "median_regret_pct": 40.57996406702099,
+        "mean_time_sec": 29.284382060000052
+      },
+      "Affine-Perturb": {
+        "mean_regret_pct": 44.548579409695876,
+        "se_regret_pct": 3.363801980534759,
+        "median_regret_pct": 44.22373218449221,
+        "mean_time_sec": 24.643006819999982
+      }
+    },
+    "ISW_exactSig": {
+      "ETO": {
+        "mean_regret_pct": 44.35868003467935,
+        "se_regret_pct": 1.4570826544538336,
+        "median_regret_pct": 43.66852400864466,
+        "mean_time_sec": 0.0067185600000357225
+      },
+      "SPO+": {
+        "mean_regret_pct": 76.78315139329575,
+        "se_regret_pct": 1.2670929970331137,
+        "median_regret_pct": 76.10735632773066,
+        "mean_time_sec": 2.67657492000003
+      },
+      "PFYL": {
+        "mean_regret_pct": 64.68359937657257,
+        "se_regret_pct": 0.9685427463070635,
+        "median_regret_pct": 64.0267914657374,
+        "mean_time_sec": 13.222663100000045
+      },
+      "PGC": {
+        "mean_regret_pct": 72.6362087208681,
+        "se_regret_pct": 1.3337792956751084,
+        "median_regret_pct": 72.55089328658777,
+        "mean_time_sec": 3.849921239999958
+      },
+      "PGB": {
+        "mean_regret_pct": 64.6919295665115,
+        "se_regret_pct": 1.2576240823366154,
+        "median_regret_pct": 64.36492980093556,
+        "mean_time_sec": 3.9156153200000063
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 49.804949175082584,
+        "se_regret_pct": 2.0098161094578075,
+        "median_regret_pct": 50.01148698764575,
+        "mean_time_sec": 28.089577059999964
+      },
+      "Affine-Perturb": {
+        "mean_regret_pct": 54.3017563038091,
+        "se_regret_pct": 2.005914055512446,
+        "median_regret_pct": 56.68513144279976,
+        "mean_time_sec": 24.85299742000002
+      }
+    }
+  },
+  "exp2b_semibandit_mlp": {
+    "oracle_full": {
+      "ETO": {
+        "mean_regret_pct": 2.6480310192232164,
+        "se_regret_pct": 0.11771175172559098,
+        "median_regret_pct": 2.5342578873755417,
+        "mean_time_sec": 4.084347719999959
+      },
+      "SPO+": {
+        "mean_regret_pct": 1.2723733121742933,
+        "se_regret_pct": 0.06213611414654678,
+        "median_regret_pct": 1.243820489223913,
+        "mean_time_sec": 6.251775019999968
+      },
+      "PFYL": {
+        "mean_regret_pct": 1.9013563974065153,
+        "se_regret_pct": 0.0686955166227426,
+        "median_regret_pct": 1.860571648373609,
+        "mean_time_sec": 20.30937614000004
+      },
+      "PGC": {
+        "mean_regret_pct": 8.052031536629027,
+        "se_regret_pct": 1.5248964563749419,
+        "median_regret_pct": 7.70733447719653,
+        "mean_time_sec": 8.098835819999977
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 3.6148270639864215,
+        "se_regret_pct": 0.735037652652159,
+        "median_regret_pct": 2.89203040334159,
+        "mean_time_sec": 38.3149035800001
+      }
+    },
+    "DR_linear_exactE": {
+      "ETO": {
+        "mean_regret_pct": 19.679105669700604,
+        "se_regret_pct": 1.519829564066864,
+        "median_regret_pct": 20.20978894744674,
+        "mean_time_sec": 4.1443996599999995
+      },
+      "SPO+": {
+        "mean_regret_pct": 8.002990527766087,
+        "se_regret_pct": 0.574127190568341,
+        "median_regret_pct": 7.463866945477198,
+        "mean_time_sec": 6.025027380000074
+      },
+      "PFYL": {
+        "mean_regret_pct": 8.812781450354032,
+        "se_regret_pct": 0.9153315518137582,
+        "median_regret_pct": 8.356620906081321,
+        "mean_time_sec": 20.53780773999997
+      },
+      "PGC": {
+        "mean_regret_pct": 20.976508368617704,
+        "se_regret_pct": 2.725527985514594,
+        "median_regret_pct": 21.080428763690954,
+        "mean_time_sec": 8.187443079999957
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 11.515554432416938,
+        "se_regret_pct": 0.9998985743333507,
+        "median_regret_pct": 11.288145239156686,
+        "mean_time_sec": 39.77895241999995
+      }
+    },
+    "DR_biased_exactE": {
+      "ETO": {
+        "mean_regret_pct": 27.957661528188652,
+        "se_regret_pct": 1.557731851174178,
+        "median_regret_pct": 29.02186562121691,
+        "mean_time_sec": 4.48824467999998
+      },
+      "SPO+": {
+        "mean_regret_pct": 30.83233531219804,
+        "se_regret_pct": 1.5222244756113072,
+        "median_regret_pct": 30.542509202420124,
+        "mean_time_sec": 6.355709939999952
+      },
+      "PFYL": {
+        "mean_regret_pct": 33.55535148007028,
+        "se_regret_pct": 1.783713518107133,
+        "median_regret_pct": 31.444186134970153,
+        "mean_time_sec": 21.141275199999974
+      },
+      "PGC": {
+        "mean_regret_pct": 45.727257385678186,
+        "se_regret_pct": 3.9587648862906146,
+        "median_regret_pct": 43.12862083844202,
+        "mean_time_sec": 8.374690680000004
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 23.94397339641926,
+        "se_regret_pct": 4.216014212112434,
+        "median_regret_pct": 20.620891294466958,
+        "mean_time_sec": 40.876714539999966
+      }
+    },
+    "DR_est_both": {
+      "ETO": {
+        "mean_regret_pct": 14.00958504177168,
+        "se_regret_pct": 1.1137953837373,
+        "median_regret_pct": 13.924491936320043,
+        "mean_time_sec": 4.234202220000043
+      },
+      "SPO+": {
+        "mean_regret_pct": 7.088558005872102,
+        "se_regret_pct": 0.5107498448915774,
+        "median_regret_pct": 6.885030583736135,
+        "mean_time_sec": 6.250024140000005
+      },
+      "PFYL": {
+        "mean_regret_pct": 7.89744752163485,
+        "se_regret_pct": 0.7333220260119108,
+        "median_regret_pct": 7.989011517626686,
+        "mean_time_sec": 20.48510136000009
+      },
+      "PGC": {
+        "mean_regret_pct": 10.551230181254605,
+        "se_regret_pct": 0.7590588243005517,
+        "median_regret_pct": 11.100304532821141,
+        "mean_time_sec": 8.031522200000017
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 11.842789913155665,
+        "se_regret_pct": 1.6617077105188702,
+        "median_regret_pct": 11.73558486732911,
+        "mean_time_sec": 35.62374960000007
+      }
+    },
+    "IPW_exactE": {
+      "ETO": {
+        "mean_regret_pct": 37.94514512652388,
+        "se_regret_pct": 1.785796298532413,
+        "median_regret_pct": 38.78375240152707,
+        "mean_time_sec": 3.8783089599999583
+      },
+      "SPO+": {
+        "mean_regret_pct": 83.3440250562243,
+        "se_regret_pct": 1.596699221841231,
+        "median_regret_pct": 82.43841938451475,
+        "mean_time_sec": 5.513045260000081
+      },
+      "PFYL": {
+        "mean_regret_pct": 73.08837859151795,
+        "se_regret_pct": 1.633969992523721,
+        "median_regret_pct": 74.66923706354603,
+        "mean_time_sec": 18.63736707999997
+      },
+      "PGC": {
+        "mean_regret_pct": 53.75230752420278,
+        "se_regret_pct": 1.8986669310400763,
+        "median_regret_pct": 55.35385598469643,
+        "mean_time_sec": 8.041851459999952
+      },
+      "Affine-Entropic": {
+        "mean_regret_pct": 39.65638426567724,
+        "se_regret_pct": 4.741085499180151,
+        "median_regret_pct": 40.631109144577785,
+        "mean_time_sec": 38.99175055999994
+      }
+    }
+  },
+  "elapsed_sec": 1653.0517433
+}

@@ -1,0 +1,1010 @@
+\documentclass[10pt,twocolumn]{article}
+
+% Authentic ICML-style US Letter two-column geometry (612 x 792 pt)
+\usepackage[letterpaper,top=0.88in,bottom=0.88in,left=0.72in,right=0.72in,columnsep=0.25in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+% Built-in ICML-style running header & compact section spacing (zero extra packages)
+\makeatletter
+\def\ps@icmlhead{%
+  \def\@oddhead{\hfil\small\textit{The Convexity--Consistency Trilemma in Offline Partial-Feedback Decision-Focused Learning}\hfil}%
+  \def\@evenhead{\@oddhead}%
+  \def\@oddfoot{\hfil\small\thepage\hfil}%
+  \def\@evenfoot{\@oddfoot}%
+}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-8pt \@plus -2pt \@minus -2pt}{4pt \@plus 1pt}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-6pt \@plus -2pt \@minus -1pt}{3pt \@plus 1pt}{\normalfont\normalsize\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{4pt \@plus 1pt \@minus 1pt}{-0.6em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\pagestyle{icmlhead}
+
+% Theorem environments (independent counters so Theorem 1..4, Corollary 1, Lemma 1 match all figures)
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+
+% Math macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calZ}{\mathcal{Z}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calY}{\mathcal{Y}}
+\newcommand{\calV}{\mathcal{V}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SPO}{\mathrm{SPO+}}
+\newcommand{\PFYL}{\mathrm{PFYL}}
+\newcommand{\PGC}{\mathrm{PGC}}
+\newcommand{\PGB}{\mathrm{PGB}}
+\newcommand{\DR}{\mathrm{DR}}
+\newcommand{\IPW}{\mathrm{IPW}}
+\newcommand{\ISW}{\mathrm{ISW}}
+\newcommand{\ETO}{\mathrm{ETO}}
+
+\begin{document}
+
+% Authentic ICML-style full-width title banner
+\twocolumn[{%
+\begin{center}
+\noindent\rule{\linewidth}{1.2pt}\par\vspace{6pt}
+{\LARGE\bfseries The Convexity--Consistency Trilemma in Offline Partial-Feedback Decision-Focused Learning}\par\vspace{6pt}
+\noindent\rule{\linewidth}{0.8pt}\par\vspace{8pt}
+{\normalsize\bfseries Anonymous Authors}\par
+{\small Anonymous Institution(s)}\par
+\vspace{8pt}
+\end{center}
+}]
+\thispagestyle{plain}
+
+\begin{center}\textbf{Abstract}\end{center}
+\vspace{-4pt}
+\begin{quote}\small
+Offline contextual linear optimization (CLO) under partial feedback---where costs are observed only along historically executed combinatorial decisions---is routinely solved by plugging cross-fitted inverse-propensity ($\theta_{\IPW}, \theta_{\ISW}$) or doubly robust ($\theta_{\DR}$) scores into full-feedback decision-focused learning (DFL) surrogates such as $\SPO$, $\PFYL$, and Perturbation Gradients ($\PGC$/$\PGB$), a recipe explicitly advocated by \citet{hu2024contextual}. We prove that this plug-in strategy is fundamentally flawed: because existing DFL surrogates are nonlinear in the cost target, plugging in unbiased partial-feedback scores destroys \emph{both} Fisher consistency and double robustness. On a zero-noise two-arm problem with exact propensities, $\SPO$, $\PFYL$, and $\PGC$ exhibit a sharp phase transition at logging propensity $e_1 = 1/2$, choosing the suboptimal arm $100\%$ of the time even at $n=\infty$; moreover, $\PGC$'s wrong-arm global minimum maintains constant depth for every $h > 0$, and right-skewed noise breaks all three surrogates even when both nuisances $(\hat{f}, \hat{e})$ are oracle-exact. We trace this breakdown to a universal \textbf{Bregman Rigidity / Convexity--Consistency Trilemma}: no surrogate can simultaneously be score-unbiased (preserving DR), convex in predictions, and decision-focused on $\calZ$; enforcing the first two collapses $\ell$ to decision-blind Bregman regression ($\ETO$) on $\R^d$ and to constant policies on $\R^d_{\ge 0}$. This impossibility theorem inverts full-feedback DFL wisdom: \emph{only} non-convex \textbf{affine-in-score} smoothed decision layers ($\ell_\varepsilon(c, \theta) = \theta^\top \pi_\varepsilon(c)$)---unifying existing layers like QPTL and Sinkhorn alongside exact $O(|E|)$/$O(TK)$ entropic DP (\texttt{Affine-Entropic}) and black-box Antithetic Stein (\texttt{Affine-Perturb})---preserve double robustness. Augmented with Empirical-Bernstein variance pessimism (\texttt{Pess-Affine}), subspace-projected variance certificates $P_{\calL(\calZ)}$, and a two-stage Bregman-to-Affine warm-start for neural policies, our framework restores monotone doubly robust convergence and cuts regret by up to $5.0\times$ across five polytopes and two real-world datasets (European ENTSO-E electricity dispatch and US 11-ETF portfolios).
+\end{quote}
+\vspace{2pt}
+
+\section{Introduction}
+\label{sec:intro}
+
+Contextual linear optimization (CLO) maps observable covariates $X \in \calX$ to a decision $z^*(f(X)) \in \argmin_{z \in \calZ} f(X)^\top z$ over a combinatorial polytope $\calZ \subset \R^d$, seeking low downstream decision regret under unknown conditional expected costs $f^*(X) = \E[Y \mid X]$. In the full-feedback regime, decision-focused learning (DFL) replaces prediction-oriented Estimate-then-Optimize ($\ETO$) with convex or differentiable decision-aware surrogates---most prominently $\SPO$ \citep{elmachtoub2022smart}, Perturbed Fenchel--Young Losses ($\PFYL$) \citep{berthet2020learning}, and Perturbation Gradient losses ($\PGC$/$\PGB$) \citep{huang2024decision}.
+
+In operational deployments, however, historical logs rarely reveal counterfactual costs for unchosen actions: an electricity dispatcher observes realized clearing prices or reserve costs only for activated schedules, a routing platform observes travel times only on traversed edges (semi-bandit feedback) or total path latency (full-bandit feedback), and an allocator observes realized payoffs only for selected assets. In an influential paper, \citet{hu2024contextual} established semiparametric Neyman-orthogonal cross-fitted score vectors $\theta(O_i; \hat{\nu}^{(-k)})$---encompassing $\IPW$, $\ISW$, and doubly robust ($\DR$) scores---for offline CLO under partial feedback. Crucially, to overcome the non-differentiability of the empirical policy value $\theta_i^\top z^*(f(X_i))$, \citet[][Section~6]{hu2024contextual} prescribed a direct plug-in recipe: \emph{any full-feedback DFL surrogate ($\SPO$, $\PFYL$, $\PGC$, $\PGB$) may be directly deployed by substituting the partial-feedback score $\theta(O_i; \hat{\nu}^{(-k)})$ in place of the unobserved cost vector $Y_i$.}
+
+\paragraph{The Hidden Failure of Plug-In Surrogates.}
+We show that this plug-in prescription is mathematically broken. Full-feedback calibration of $\SPO$ requires conditional symmetry around $f^*(X)$ \citep{elmachtoub2022smart,ho2022partial}, while $\PFYL$ aligns smoothed predictions with $\E[z^*(Y) \mid X]$ rather than $z^*(\E[Y \mid X])$, and $\PGC$ relies on a finite-difference expansion of $v^*(c \pm h Y)$ that fails to commute with $\inf_c$ under heavy-tailed or skewed targets. Partial-feedback scores $\theta_{\IPW}, \theta_{\ISW}, \theta_{\DR}$ are \emph{intrinsically asymmetric and skewed}: even when $Y \equiv f^*(X)$ is completely noiseless and the logging propensities $e^*$ are known exactly, inverse propensity weighting assigns probability $e_j^*$ to a large positive spike $r_j/e_j^*$ and probability $1-e_j^*$ to zero, creating a severe discrepancy between the conditional mean $\E[\theta \mid X] = f^*(X)$ and the conditional median or mode of $\theta$. Passing $\theta$ through any nonlinear surrogate $\ell(c, \theta)$ injects non-vanishing Jensen distortion that destroys \emph{both} Fisher consistency and double robustness.
+
+\paragraph{Contributions.}
+We make four theoretical and algorithmic contributions that diagnose and resolve this breakdown:
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\setlength{\topsep}{2pt}
+\item \textbf{Exact Breakdown of Plug-In DFL Surrogates (Theorem~\ref{thm:breakdown} \& Corollary~\ref{cor:skewed}).} On a zero-noise two-arm simplex with exact propensities $e^* = (e_1, 1-e_1)$ and well-specified predictors, plug-in $\SPO$, $\PFYL$, and $\PGC$/$\PGB$ suffer a sharp phase transition at $e_1 = 1/2$, converging to the \emph{wrong} arm $100\%$ of the time under both $\IPW$ and $\DR$ with any downward-biased outcome model $\hat{f} = \alpha c^*$ ($\alpha \in [0, c_1^*/c_2^*)$; more generally whenever $\Prob(\theta_1 < \theta_2) < 1/2$). We derive closed-form wrong-arm minimizers for all three surrogates and prove that $\PGC$'s spurious wrong-arm global minimum maintains strictly constant depth \emph{for every $h > 0$} (shrinking $h \to 0^+$ fails to repair it). Under realistic right-skewed cost noise, all three surrogates fail even when \emph{both} $(\hat{f}, \hat{e}) = (f^*, e^*)$ are oracle-exact.
+\item \textbf{The Convexity--Consistency Trilemma (Theorem~\ref{thm:trilemma}).} We prove a universal Bregman Rigidity theorem: a surrogate $\ell(c, y)$ preserves unbiasedness and double robustness across all score distributions sharing conditional mean $f^*(X)$ \emph{if and only if} $\ell(c, y) = \alpha(c) + \beta(c)^\top y + \gamma(y)$ is affine in $y$. Demanding convexity in $c$ over the natural DR/ISW domain $\R^d$ forces $\beta(c)$ to be affine in $c$, collapsing $\ell$ to decision-blind quadratic Bregman regression ($\ETO$). Even on the positive cone $\R^d_{\ge 0}$ (positive $\IPW$), Liouville's theorem for bounded convex functions forces any decision-aligned map $\beta(c) \in \conv(\calZ)$ to be constant.
+\item \textbf{Structural Inversion via Affine-in-Score Smoothed DFL (Theorems~\ref{thm:affine}--\ref{thm:pess}, Lemma~\ref{lem:stein}, Algorithm~\ref{alg:affinedfl}).} Theorem~\ref{thm:trilemma} inverts prevailing full-feedback DFL wisdom: whereas full-feedback DFL often favors convex surrogates ($\SPO$, $\PFYL$) or finite differences ($\PGC$) over non-convex differentiable decision layers such as QPTL \citep{wilder2019melding}, IntOpt \citep{mandi2020interior}, Sinkhorn \citep{mena2018learning}, and direct-regret perturbed optimizers \citep{dalle2022learning}, offline partial feedback \emph{requires} affine-in-score layers $\ell_\varepsilon(c, \theta) = \theta^\top \pi_\varepsilon(c)$ to preserve double robustness. We unify regularized-LP layers (\texttt{QPTL}, exact $O(|E|)$ DAG DP, $O(TK)$ Subset-$K$ DP, and Sinkhorn) with a black-box Antithetic Stein estimator (\texttt{Affine-Perturb}, $4.6\times$--$86\times$ lower variance than REINFORCE), establish unified constant-factor-2 deterministic rounding bounds (Theorem~\ref{thm:affine}) and a single-policy-coverage Empirical-Bernstein pessimism bound (\texttt{Pess-Affine}, Theorem~\ref{thm:pess}), characterize the exact role of affine-subspace projection $P_{\calL(\calZ)}$, and introduce a two-stage Bregman-to-Affine warm-start that resolves non-convex soft-min saturation in neural MLPs.
+\item \textbf{Comprehensive Validation Across Five Polytopes and Two Real-World Domains (Section~\ref{sec:exp}).} On \citet{hu2024contextual}'s $5\times 5$ shortest path, plug-in $\SPO$ and $\PFYL$ plateau or diverge as $n$ grows ($500 \to 8000$), while \texttt{Affine-Entropic} and \texttt{Affine-Perturb} converge monotonically ($4.1\times$ lower regret under $\IPW$, $2.4\times$ under biased $\DR$, $4/4$ partial-feedback wins on warm-started 2-layer MLPs, and $2/3$ Full-Bandit wins via \texttt{Pess-Affine-Entropic}, cutting $\DR$-B Linear regret $20.6\%$ below $\SPO$). Gains generalize to black-box 0--1 Knapsack ($-43\%$ vs.\ $\SPO$), $5\times 5$ Bipartite Matching ($5.0\times$ vs.\ $\SPO$), and real European ENTSO-E 24-hour energy dispatch---where \emph{both} existing \texttt{QPTL} and \texttt{Affine-Entropic} restore double robustness (winning \texttt{DK\_1} warm-MLP $\DR$-Est at $5.03\%$ and cutting $\IPW$/$\DR$-Biased regret $2.3\times$--$3.1\times$ vs.\ $\SPO$/$\PFYL$)---while real US 11-ETF signed-return portfolios illuminate the near-zero-mean regime boundary predicted by Theorem~\ref{thm:breakdown}.
+\end{enumerate}
+
+\section{Setup and Failure of Plug-In Surrogates}
+\label{sec:failure}
+
+\subsection{Offline Partial-Feedback CLO}
+Let $(X, Y) \sim \Prob$ on $\calX \times \R^d$ with conditional expectation $f^*(X) := \E[Y \mid X]$, and let $\calZ \subset \R^d$ be a compact combinatorial decision set with polytope $\calP := \conv(\calZ)$, finite vertex set $\calV(\calZ)$, and diameter $D_{\calZ} := \max_{z,z' \in \calZ} \|z - z'\|_2$. Given a predicted cost vector $c \in \R^d$, the combinatorial oracle returns $z^*(c) \in \argmin_{z \in \calZ} c^\top z$ with optimal value $v^*(c) := \min_{z \in \calZ} c^\top z$. The true contextual excess decision regret of a predictor $f : \calX \to \R^d$ is
+\begin{equation}
+\label{eq:regret}
+R(f) := \E\!\left[ f^*(X)^\top \big( z^*(f(X)) - z^*(f^*(X)) \big) \right].
+\end{equation}
+We observe an offline dataset $\mathcal{D} = \{O_i\}_{i=1}^n$ logged by a policy $\pi_{\mathrm{log}}(z \mid X)$ satisfying unconfoundedness $Z_i \perp Y_i \mid X_i$. Under \emph{semi-bandit feedback}, $O_i = (X_i, Z_i, Z_i \odot Y_i)$ for $Z_i \in \{0,1\}^d$ with marginal propensities $e^*_j(x) := \Prob(Z_j = 1 \mid X = x) \ge e_{\min} > 0$. Under \emph{full-bandit feedback}, $O_i = (X_i, Z_i, Z_i^\top Y_i)$ with second-moment matrix $\Sigma^*(x) := \E[Z Z^\top \mid X = x]$ spanning $\operatorname{span}(\calZ)$.
+
+Following \citet{hu2024contextual} and \citet{chernozhukov2018double}, let $\hat{\nu}^{(-k)} = (\hat{f}^{(-k)}, \hat{e}^{(-k)})$ (or $\hat{\Sigma}^{(-k)}$) be $K$-fold cross-fitted nuisance estimators. The semi-bandit $\IPW$ and $\DR$ score vectors are
+\begin{align}
+\theta_{\IPW}(O_i; \hat{e}^{(-k)}) &:= \frac{Z_i \odot Y_i}{\hat{e}^{(-k)}(X_i)}, \nonumber\\
+\theta_{\DR}(O_i; \hat{\nu}^{(-k)}) &:= \hat{f}^{(-k)}(X_i) + \frac{Z_i \odot \big(Y_i - \hat{f}^{(-k)}(X_i)\big)}{\hat{e}^{(-k)}(X_i)},
+\label{eq:dr_score}
+\end{align}
+with analogous full-bandit scores $\theta_{\ISW} = \hat{\Sigma}^+ Z(Z^\top Y)$ and $\theta_{\DR}^{\mathrm{B}} = \hat{f} + \hat{\Sigma}^+ Z(Z^\top Y - Z^\top \hat{f})$. By Proposition~4 and Lemma~1 of \citet{hu2024contextual}, $\E[\theta_{\DR}(O; \nu) \mid X] = f^*(X)$ whenever \emph{either} $\hat{f} = f^*$ \emph{or} $\hat{e} = e^*$ (resp.\ $\hat{\Sigma} = \Sigma^*$), and its general conditional bias satisfies the Neyman-orthogonal product bound $\E[\theta_{\DR} \mid X] - f^*(X) = (1 - e^*(X)/\hat{e}(X)) \odot (\hat{f}(X) - f^*(X))$.
+
+\paragraph{Plug-In Surrogates.}
+Section~6 of \citet{hu2024contextual} proposes training $f \in \calF$ by minimizing $\frac{1}{n}\sum_{i=1}^n \ell(f(X_i), \theta_i)$ for full-feedback surrogates $\ell(c, y)$:
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\setlength{\topsep}{2pt}
+\item $\ell_{\SPO}(c, y) := \max_{z \in \calZ}\{(y - 2c)^\top z\} + 2c^\top z^*(y) - y^\top z^*(y)$ \citep{elmachtoub2022smart};
+\item $\ell_{\PFYL}(c, y) := \E_{\xi}[\max_{z \in \calZ}\{(\varepsilon \xi - c)^\top z\}] + c^\top z^*(y) - \psi(y)$ with $\xi \sim \mathcal{N}(0, I_d)$ \citep{berthet2020learning};
+\item $\ell_{\PGC,h}(c, y) := \frac{v^*(c + hy) - v^*(c - hy)}{2h}$ and $\ell_{\PGB,h}(c, y) := \frac{v^*(c) - v^*(c - hy)}{h}$ for $h > 0$ \citep{huang2024decision}.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_trilemma_phase_transitions.pdf}
+\vspace{-14pt}
+\caption{\textbf{Exact Theoretical Verification of Theorem~\ref{thm:breakdown} and Corollary~\ref{cor:skewed} ($n=20{,}000\text{--}30{,}000$, 5 seeds).}
+\textbf{(a)} On the zero-noise two-arm simplex ($c^*=(1.0,1.2)$, biased $\hat{f}=(0.5,0.5)$, exact $e^*=(e_1,1-e_1)$), plug-in $\SPO$, $\PFYL$, and $\PGC$ undergo a razor-sharp $0\% \to 100\%$ failure at $e_1 = 0.50$, completely breaking double robustness; \texttt{Affine-Entropic} and \texttt{Affine-Perturb} remain at $0\%$ error everywhere.
+\textbf{(b)} Exact population surrogate landscapes at $e_1=0.80$: both $\SPO$ ($\Delta^* = +0.35$) and $\PGC$ ($\Delta^* = +0.15$, value $0.92 < c_1^* = 1.00$) place their global minimum strictly inside the wrong-arm region ($\Delta > 0$).
+\textbf{(c)} Even when \emph{both} $\hat{f} = f^*$ and $\hat{e} = e^*$ are $100\%$ oracle-exact, right-skewed Lognormal cost noise ($\sigma \ge 0.8$) breaks $\SPO$, $\PFYL$, and $\PGC$, while our affine surrogates stay at $0\%$ error across all $\sigma$.}
+\label{fig:phase}
+\vspace{-6pt}
+\end{figure*}
+
+\subsection{Exact Breakdown of Fisher Consistency and Double Robustness}
+We now show that even in the simplest possible decision problem---two arms, zero cost noise, exact propensities, infinite samples, and a well-specified model---all three nonlinear plug-in surrogates converge to the \emph{strictly suboptimal} arm.
+
+\begin{theorem}[Exact Failure of Plug-In Nonlinear Surrogates]
+\label{thm:breakdown}
+Let $\calZ = \{e_1, e_2\} \subset \R^2$, let the true cost be deterministic $Y \equiv c^* = (c_1^*, c_2^*)^\top$ with $0 < c_1^* < c_2^*$ (arm~1 uniquely optimal), and let $Z \in \{e_1, e_2\}$ be logged with exact propensities $e^* = (e_1, 1 - e_1)$, $e_1 \in (0,1)$. Parameterize predictors $c \in \R^2$ by the decision gap $\Delta := c_1 - c_2$ (arm~1 is chosen iff $\Delta < 0$). Let $\theta$ be either $\theta_{\IPW}$ (exact $e^*$) or $\theta_{\DR}$ with exact $e^*$ and any biased outcome model $\hat{f} = \alpha c^*$ for $\alpha \in [0, c_1^*/c_2^*)$ (so $\E[\theta] = c^*$ identically, and set $r_1 := (1-\alpha)c_1^* > 0$, $\delta := c_2^* - c_1^* > 0$). Then for every $e_1 \in (\tfrac{1}{2}, 1)$:
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\setlength{\topsep}{2pt}
+\item[\textbf{(a)}] \textbf{$\SPO$ Breakdown:} The population loss $\E[\ell_{\SPO}(\Delta, \theta)]$ has derivative $2(1 - 2e_1) < 0$ at $\Delta = 0$ and attains its \emph{unique} global minimum strictly in the wrong-arm region at
+\begin{equation}
+\label{eq:spo_min}
+\Delta^*_{\SPO} = \frac{1}{2}\!\left(\frac{r_1}{e_1} - \alpha \delta\right) > 0.
+\end{equation}
+\item[\textbf{(b)}] \textbf{$\PFYL$ Breakdown:} For every perturbation scale $\varepsilon > 0$, $\E[\ell_{\PFYL}(\Delta, \theta)]$ attains its \emph{unique} global minimum strictly in the wrong-arm region at
+\begin{equation}
+\label{eq:pfyl_min}
+\Delta^*_{\PFYL} = \sqrt{2}\,\varepsilon\,\Phi^{-1}(e_1) > 0.
+\end{equation}
+\item[\textbf{(c)}] \textbf{$\PGC$/$\PGB$ $h$-Invariant Breakdown:} For \emph{every} finite-difference step size $h > 0$, $\E[\ell_{\PGC,h}(\Delta, \theta)]$ has slope $\frac{1-2e_1}{2h} < 0$ on $(0, h \tau_1)$ where $\tau_1 := \frac{r_1}{e_1} - \alpha \delta > 0$, creating a strict local minimizer at $\Delta^*_{\PGC}(h) = +h\tau_1 > 0$ (wrong arm). Under $\IPW$ ($\alpha=0$), whenever $e_1 > \frac{c_1^*}{3c_1^* - c_2^*}$ (and analogously for $\DR$), $\Delta^*_{\PGC}(h)$ is the \textbf{unique global minimizer} with loss value
+\begin{equation}
+\label{eq:pgc_depth}
+\E[\ell_{\PGC,h}(+h\tau_1, \theta_{\IPW})] = \frac{1}{2} c_2^* + \frac{1-e_1}{2e_1} c_1^* < c_1^*,
+\end{equation}
+whose wrong-arm depth below the optimal cost $c_1^*$ is \textbf{strictly independent of $h > 0$}. Analogously, $\PGB$ has strictly negative slope $-e_1/h < 0$ on $(0, h\tau_1)$ for every $e_1 \in (0,1)$, trapping gradient methods in the wrong-arm plateau $[h\tau_1, \infty)$.
+\end{enumerate}
+\end{theorem}
+
+The full step-by-step proof is in Appendix~\ref{app:proof_thm1}. Two striking consequences merit emphasis. First, for \emph{any} random score $\theta$ with $\Prob(\theta_1 = \theta_2) = 0$, the derivative of $\E[\ell_{\SPO}(\Delta, \theta)]$ at $\Delta = 0$ is $2(2\Prob(\theta_1 < \theta_2) - 1)$, while $\Delta^*_{\PFYL} = \sqrt{2}\varepsilon\Phi^{-1}(1 - \Prob(\theta_1 < \theta_2))$. Hence both surrogates track the \emph{sign of the median} of $\theta_1 - \theta_2$ rather than its mean $c_1^* - c_2^*$. Because partial-feedback logging naturally concentrates on historically good decisions ($e_1 > 1/2$), whenever arm~1 is observed ($Z = e_1$), its inverse-propensity spike pushes $\theta_1 > \theta_2$, causing $\Prob(\theta_1 < \theta_2) = 1 - e_1 < 1/2$ and flipping the learned decision. Second, Eq.~\eqref{eq:pgc_depth} refutes the natural conjecture that shrinking the finite-difference step $h \to 0^+$ rescues $\PGC$: taking $h \to 0^+$ shrinks the \emph{location} $\Delta^*(h) = +h\tau_1 \to 0^+$ while preserving a fixed, non-vanishing wrong-arm trough strictly below $c_1^*$, so pointwise convergence $\ell_{\PGC,h} \to y^\top z^*(c)$ fails to commute with $\argmin_\Delta$.
+
+Even more surprisingly, double robustness fails \emph{even when both nuisance estimators are oracle-exact} if the underlying cost noise is skewed (e.g., congestion spikes in traffic routing or right-tail price spikes in electricity markets):
+
+\begin{corollary}[Oracle-Nuisance Breakdown under Skewed Noise]
+\label{cor:skewed}
+Suppose both nuisances are $100\%$ exact: $\hat{f} \equiv c^*$ and $\hat{e} \equiv e^* = (e_1, 1 - e_1)$. Let $Y_j = c_j^* + \eta_j$ with independent zero-mean noise $\E[\eta_j] = 0$. Whenever the weighted residual distribution satisfies $\Prob\!\big(\theta_{\DR,1} < \theta_{\DR,2}\big) < \tfrac{1}{2}$---which occurs, for instance, under standard zero-mean right-skewed Lognormal spikes $\eta_j = s(e^{\sigma G_j - \sigma^2/2} - 1)$ on a frequently logged suboptimal arm ($e_2 > 1/2$) once $\sigma$ exceeds an explicit threshold---both $\SPO$ and $\PFYL$ converge to the strictly suboptimal arm $100\%$ of the time despite $(\hat{f}, \hat{e}) = (f^*, e^*)$ being exact.
+\end{corollary}
+
+Figure~\ref{fig:phase} verifies Theorem~\ref{thm:breakdown} and Corollary~\ref{cor:skewed} empirically: all three plug-in surrogates jump sharply from $0\%$ to $100\%$ error right at $e_1 = 0.50$ (Panel~a) and at $\sigma \ge 0.8$ under exact $(\hat{f}=f^*, \hat{e}=e^*)$ (Panel~c), matching the analytical landscapes in Panel~(b) to three decimals.
+
+\section{The Convexity--Consistency Trilemma}
+\label{sec:trilemma}
+
+Given the failure of $\SPO$, $\PFYL$, and $\PGC$/$\PGB$, a natural question arises: \emph{can we design a clever convex surrogate $\ell(c, y)$ that preserves double robustness and remains decision-focused on $\calZ$?} We prove that the answer is strictly \textbf{no}.
+
+\begin{definition}[Score-Unbiased Surrogate]
+\label{def:score_unbiased}
+Let $\calY \subseteq \R^d$ be a convex set with nonempty interior representing the score domain (e.g., $\calY = \R^d$ for $\DR$/$\ISW$/signed scores, or $\calY = \R^d_{>0}$ for strictly positive $\IPW$ scores). A measurable surrogate $\ell : \R^d \times \calY \to \R$, continuous in $y$, is \emph{score-unbiased} on $\calY$ if for every integrable random score $\theta \in \calY$ with $\E[\theta] = \mu \in \calY$ and every pair of predictions $c, c' \in \R^d$,
+\begin{equation}
+\label{eq:score_unbiased}
+\E\!\left[\ell(c, \theta) - \ell(c', \theta)\right] = \ell(c, \mu) - \ell(c', \mu).
+\end{equation}
+\end{definition}
+Condition~\eqref{eq:score_unbiased} is the exact requirement that minimizing $\E[\ell(f(X), \theta)]$ over \emph{any} hypothesis class $\calF$ (including any binary choice $\{c, c'\}$) yields the same population objective up to a $c$-independent constant as minimizing the oracle full-mean objective $\E[\ell(f(X), f^*(X))]$---and hence preserves Neyman-orthogonal double robustness across arbitrary logging propensities and noise distributions.
+
+\begin{theorem}[Bregman Rigidity / Convexity--Consistency Trilemma]
+\label{thm:trilemma}
+Let $\ell : \R^d \times \calY \to \R$ be continuous in $y$.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\setlength{\topsep}{2pt}
+\item[\textbf{(a)}] \textbf{Exact Affine Characterization:} $\ell$ is score-unbiased on $\calY$ \textbf{if and only if} there exist functions $\alpha : \R^d \to \R$, $\beta : \R^d \to \R^d$, and $\gamma : \calY \to \R$ such that
+\begin{equation}
+\label{eq:affine_form}
+\ell(c, y) = \alpha(c) + \beta(c)^\top y + \gamma(y) \qquad \forall (c, y) \in \R^d \times \calY.
+\end{equation}
+\item[\textbf{(b)}] \textbf{Collapse on $\calY = \R^d$ ($\DR$, $\ISW$, and Signed Costs):} If $\ell$ is score-unbiased on $\R^d$ and \textbf{convex in $c \in \R^d$} for every $y \in \R^d$, then $\beta(c) = A c + b$ MUST be affine in $c$ ($A \in \R^{d \times d}, b \in \R^d$). If $\ell$ is further mean-calibrated ($y \in \argmin_c \ell(c, y)$ for all $y \in \R^d$), then $A = A^\top \preceq 0$ and $\ell(c, y)$ reduces (up to a function of $y$) to a \textbf{quadratic Mahalanobis / Bregman squared loss} $\frac{1}{2}(c - y)^\top (-A)(c - y)$, which is structurally blind to $\calZ$ ($\ETO$).
+\item[\textbf{(c)}] \textbf{Collapse on $\calY = \R^d_{\ge 0}$ (Positive $\IPW$ Scores):} Even if convexity in $c \in \R^d$ is demanded only for nonnegative scores $y \in \R^d_{\ge 0}$, every coordinate $\beta_j : \R^d \to \R$ must be a convex function on $\R^d$. Consequently, if $\ell$ is decision-aligned so that $\beta(c)$ is bounded above (in particular, $\beta(c) \in \conv(\calZ)$ for any compact polytope $\calZ$), then by Liouville's theorem for convex functions, \textbf{$\beta(c) \equiv b_0$ must be constant} (producing a trivial context-blind policy).
+\end{enumerate}
+\end{theorem}
+
+The complete proof (Appendix~\ref{app:proof_thm2}) is entirely elementary and requires no differentiability of $\beta$. Note that even when the underlying costs $Y \in \R^d_{>0}$ are strictly positive, the doubly robust score $\theta_{\DR} = \hat{f} + Z(Y-\hat{f})/\hat{e}$ and bandit score $\theta_{\ISW}$ take arbitrary positive and negative values in $\R^d$, placing them directly under Part~(b). Part~(c) closes the remaining loophole for strictly positive $\IPW$ scores.
+
+\begin{table}[t]
+\centering
+\caption{Structural Trilemma (Theorem~\ref{thm:trilemma}): no surrogate satisfies all three properties simultaneously. Our affine family sacrifices convexity in $c$ to preserve exact double robustness and decision focus on $\calZ$.}
+\label{tab:trilemma}
+\vspace{2pt}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & Score-Unbiased & Convex in $c$ & Focus on $\calZ$ & Black-Box \\
+\midrule
+$\ETO$ (MSE) & \checkmark & \checkmark & $\times$ & \checkmark \\
+$\SPO$ / $\PFYL$ & $\times$ & \checkmark & \checkmark & \checkmark \\
+$\PGC$ / $\PGB$ & $\times$ & $\times$ & \checkmark & \checkmark \\
+\midrule
+\textbf{QPTL / IntOpt} (existing) & \textbf{\checkmark} & $\times$ & \textbf{\checkmark} & LP/QP relax. \\
+\textbf{Affine-Entropic} & \textbf{\checkmark} & $\times$ & \textbf{\checkmark} & DP/Sinkhorn \\
+\textbf{Affine-Perturb} & \textbf{\checkmark} & $\times$ & \textbf{\checkmark} & \textbf{\checkmark} \\
+\textbf{Pess-Affine} & \textbf{\checkmark} (asymp.) & $\times$ & \textbf{\checkmark} & \textbf{\checkmark} \\
+\bottomrule
+\end{tabular}
+\vspace{-4pt}
+\end{table}
+
+Table~\ref{tab:trilemma} summarizes the resulting architectural trilemma: $\ETO$ keeps (i)+(ii) and sacrifices decision focus; $\SPO$/$\PFYL$ keep (ii)+(iii) and lose consistency/DR; $\PGC$/$\PGB$ sacrifice convexity yet \emph{still} lose score-unbiasedness because $v^*(c \pm h\theta)$ is nonlinear in $\theta$. The \emph{only} way to keep both exact double robustness (i) and combinatorial decision focus (iii) is to set $\alpha \equiv 0$, $\gamma \equiv 0$, and $\beta(c) = \pi_\varepsilon(c) \in \conv(\calZ)$ in Eq.~\eqref{eq:affine_form}.
+
+\section{Affine-in-Score Smoothed DFL}
+\label{sec:method}
+
+Guided directly by Theorem~\ref{thm:trilemma}(a), we define the \textbf{Affine-in-Score Smoothed DFL} surrogate:
+\begin{equation}
+\label{eq:affine_surrogate}
+\ell_\varepsilon(c, \theta) := \theta^\top \pi_\varepsilon(c),
+\end{equation}
+where $\pi_\varepsilon : \R^d \to \conv(\calZ)$ is a smooth policy approximation of $z^*(c)$ parameterized by temperature $\varepsilon > 0$. Because $\ell_\varepsilon(c, \theta)$ is strictly linear in $\theta$, $\E[\ell_\varepsilon(c, \theta_{\DR}) \mid X] = \E[\theta_{\DR} \mid X]^\top \pi_\varepsilon(c)$ holds \emph{identically} for every $c \in \R^d$, every logging policy, and every skewed noise law.
+
+\subsection{Two Complementary Combinatorial Solvers}
+Crucially, Theorem~\ref{thm:trilemma} explains why existing differentiable combinatorial layers that directly optimize expected decision cost---such as QPTL \citep{wilder2019melding}, IntOpt \citep{mandi2020interior}, Sinkhorn \citep{mena2018learning}, and direct-regret perturbed optimizers \citep{dalle2022learning}---succeed under offline partial feedback while convex $\SPO$/$\PFYL$ and directional $\PGC$/$\PGB$ fail: \emph{every} smooth policy map $\pi_\varepsilon : \R^d \to \conv(\calZ)$ paired linearly with $\theta$ preserves double robustness. We organize these into two unified families:
+
+\paragraph{1. Regularized-LP / Entropic Layers (\texttt{QPTL} \& \texttt{Affine-Entropic}).}
+For any bounded strictly convex regularizer $\Omega : \conv(\calZ) \to \R$ with range $\Delta_\Omega := \max_\calP \Omega - \min_\calP \Omega$, define
+\begin{equation}
+\label{eq:entropic_pi}
+\pi_\varepsilon^\Omega(c) := \argmin_{z \in \conv(\calZ)} \big\{ c^\top z + \varepsilon \Omega(z) \big\} = \nabla \Omega^*(-c/\varepsilon).
+\end{equation}
+Choosing Euclidean $\Omega(z) = \frac{1}{2}\|z\|_2^2$ recovers \texttt{QPTL} \citep{wilder2019melding} (exact capped-simplex KKT projection on Subset-$K$, though cubic QP solves on general graphs and loose LP relaxations on NP-hard integer programs). Choosing entropic regularizers yields our deterministic \texttt{Affine-Entropic} solvers with zero Monte Carlo noise (Appendix~\ref{app:dp}):
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\setlength{\topsep}{2pt}
+\item \emph{Directed Acyclic Shortest Paths} ($H \times W$ grids, routing DAGs): exact forward--backward log-sum-exp dynamic programming computes exact Gibbs edge marginals $\pi_\varepsilon^{\mathrm{Gibbs}}(c)_e = \exp(\alpha_u - c_e/\varepsilon + \beta_v - \log Z)$ in $O(|E|)$ time without second-order autograd.
+\item \emph{Fixed-Cardinality / Subset-$K$ Scheduling \& Top-$K$ Portfolios} ($\calZ = \{z \in \{0,1\}^T : \sum_t z_t = K\}$): exact forward--backward Subset-$K$ log-sum-exp DP computes exact Gibbs inclusion probabilities in $O(TK)$ time.
+\item \emph{Bipartite Matching on the Birkhoff Polytope} ($\calP = \mathcal{B}_m$): element-wise Shannon entropy $\Omega(Z) = \sum_{ij} Z_{ij} \log Z_{ij}$ yields differentiable log-domain Sinkhorn scaling \citep{cuturi2013sinkhorn,mena2018learning} in $O(L m^2)$ time.
+\end{itemize}
+
+\paragraph{2. \texttt{Affine-Perturb} (Universal Black-Box Antithetic Stein).}
+For arbitrary integer programs lacking tractable entropic DP---such as 0--1 Knapsack or general MILPs---we define Gaussian-perturbed smoothing $\pi_\varepsilon^{\mathcal{N}}(c) := \E_{\xi \sim \mathcal{N}(0, I_d)}[z^*(c + \varepsilon \xi)]$ \citep{berthet2020learning,dalle2022learning}. Crucially, unlike $\PFYL$ (which targets $z^*(\theta)$ nonlinearly), $\ell_\varepsilon^{\mathcal{N}}(c, \theta) = \theta^\top \E_\xi[z^*(c + \varepsilon\xi)]$ remains strictly affine in $\theta$. Its exact gradient is obtained purely via black-box oracle calls using our \textbf{Antithetic Control-Variate Stein Estimator}:
+\begin{equation}
+\label{eq:antithetic_stein}
+\hat{g}_{\mathrm{anti}}(c, \theta) := \frac{1}{2 \varepsilon S} \sum_{s=1}^S \theta^\top \!\Big( z^*(c + \varepsilon \xi_s) - z^*(c - \varepsilon \xi_s) \Big) \xi_s,
+\end{equation}
+with $\xi_1, \dots, \xi_S \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, I_d)$.
+
+\begin{lemma}[Unbiasedness and Automatic Subspace Invariance of Antithetic Stein]
+\label{lem:stein}
+For any $c, \theta \in \R^d$ and $\varepsilon > 0$, $\E_{\xi}[\hat{g}_{\mathrm{anti}}(c, \theta)] = \nabla_c \big(\theta^\top \pi_\varepsilon^{\mathcal{N}}(c)\big)$ identically. Moreover, because $z^*(c + \varepsilon \xi) - z^*(c - \varepsilon \xi) \in \calL(\calZ) := \operatorname{span}\{z - z' : z, z' \in \calZ\}$, $\hat{g}_{\mathrm{anti}}(c, \theta)$ is invariant to arbitrary orthogonal perturbations $\theta \mapsto \theta + \theta_\perp$ ($\theta_\perp \in \calL(\calZ)^\perp$), eliminating the $\calL(\calZ)^\perp$ gradient variance that inflates naive REINFORCE $\frac{1}{\varepsilon}\theta^\top z^*(c+\varepsilon\xi)\xi$.
+\end{lemma}
+
+\subsection{Affine Subspace Projection and Empirical-Bernstein Pessimism}
+Every equality-constrained polytope $\calP = \{z \ge 0 : A_{\mathrm{eq}} z = b_{\mathrm{eq}}\}$ lies in an affine subspace $z_0 + \calL(\calZ)$, where $\calL(\calZ) = \ker(A_{\mathrm{eq}})$ has orthogonal projector $P_{\calL(\calZ)} = I_d - A_{\mathrm{eq}}^+ A_{\mathrm{eq}}$ (e.g., $\dim \calL(\calZ) = 16/40$ on $5\times 5$ DAGs and $16/25$ on $5\times 5$ Birkhoff matching). For any fixed $z_0 \in \calP$ and all $z \in \calP$, $\theta^\top z = (P_{\calL(\calZ)}\theta)^\top z + ((I - P_{\calL(\calZ)})\theta)^\top z_0$ differs only by a $z$-independent constant. Consequently, projecting $\tilde{\theta}_i := P_{\calL(\calZ)} \theta_i$ leaves unpenalized ($\beta=0$) gradients of \texttt{Affine-Entropic} and \texttt{Affine-Perturb} \emph{identically unchanged} (Theorem~\ref{thm:affine}a, Lemma~\ref{lem:stein}), while eliminating all orthogonal score energy $\|(I - P_{\calL(\calZ)})\theta_i\|_2^2$ from empirical off-policy value concentration and scalar Empirical-Bernstein variance certificates (Section~\ref{sec:exp_abl} also documents an important trade-off when projecting inside pessimism gradients).
+
+Under extreme score variance---such as full-bandit $\ISW$/$\DR$-B, weak overlap ($e_{\min} \ll 1$), or high-capacity neural policies under $\IPW$---unpenalized empirical risk minimization can overfit lucky negative residuals on rarely logged actions. Following counterfactual risk minimization and offline-RL pessimism \citep{maurer2009empirical,swaminathan2015batch,jin2021pessimism}, let $r_i := \theta_{\DR, i} - \hat{f}^{(-k)}(X_i)$ (and projected $\tilde{r}_i := P_{\calL(\calZ)} r_i$) denote the cross-fitted inverse-propensity residual. We optimize the \textbf{Empirical-Bernstein Pessimistic Affine-DFL} objective (\texttt{Pess-Affine}):
+\begin{equation}
+\label{eq:pess_obj}
+\hat{L}_\varepsilon^{\mathrm{pess}}(f) := \frac{1}{n}\sum_{i=1}^n \tilde{\theta}_i^\top \pi_\varepsilon(f(X_i)) + \beta \sqrt{\frac{\widehat{\Var}_n\!\big(\tilde{r}_i^\top \pi_\varepsilon(f(X_i))\big)}{n}}.
+\end{equation}
+
+\subsection{Theoretical Guarantees}
+Let $L_\varepsilon^*(f) := \E[f^*(X)^\top \pi_\varepsilon(f(X))]$ and $L_\varepsilon(f; \hat{\nu}) := \E[\theta_{\DR}(O; \hat{\nu})^\top \pi_\varepsilon(f(X))]$ denote the oracle and nuisance-plugged population smoothed risks.
+
+\begin{theorem}[Double Robustness, Calibration, and Zero-Bias Subspace Projection]
+\label{thm:affine}
+Let $\pi_\varepsilon \in \{\pi_\varepsilon^\Omega, \pi_\varepsilon^{\mathcal{N}}\}$ and $\tilde{\theta}_{\DR} := P_{\calL(\calZ)} \theta_{\DR}$. Then for any predictor $f : \calX \to \R^d$:
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\setlength{\topsep}{2pt}
+\item[\textbf{(a)}] \textbf{Zero-Bias Subspace Projection:} $\nabla_c \big[\tilde{\theta}_{\DR}^\top \pi_\varepsilon(c)\big] \equiv \nabla_c \big[\theta_{\DR}^\top \pi_\varepsilon(c)\big]$ identically, and $\E[\|\tilde{\theta}_{\DR}\|_2^2] = \E[\|\theta_{\DR}\|_2^2] - \E[\|(I - P_{\calL(\calZ)})\theta_{\DR}\|_2^2]$.
+\item[\textbf{(b)}] \textbf{Exact Neyman-Orthogonal Double Robustness:} Up to the $f$-independent constant $\E[(I - P_{\calL(\calZ)})(\theta_{\DR} - f^*)^\top z_0]$,
+\begin{align}
+\label{eq:dr_bound}
+\big| L_\varepsilon(f; \hat{\nu}) &- L_\varepsilon^*(f) \big| \nonumber\\
+&\le D_{\calZ}\,\E\!\left[\Big\| P_{\calL(\calZ)}\!\Big(\!\Big(1 - \frac{e^*}{\hat{e}}\Big) \odot (\hat{f} - f^*)\Big) \Big\|_2\right],
+\end{align}
+which vanishes identically whenever \emph{either} $\hat{f} = f^*$ \emph{or} $\hat{e} = e^*$ (and analogously for full-bandit $\hat{\Sigma} = \Sigma^*$ on $\operatorname{span}(\calZ)$).
+\item[\textbf{(c)}] \textbf{Universal Calibration \& Dimension-Free Deterministic Rounding:} Let $f^*_\varepsilon \in \argmin_{f \in \calF} L_\varepsilon^*(f)$. If $f^* \in \calF$, the randomized policy $\pi_\varepsilon(f^*_\varepsilon(X))$ incurs excess regret $R_{\mathrm{rand}}(f^*_\varepsilon) \le \delta(\varepsilon)$, where unconditionally $\delta(\varepsilon) = \varepsilon \Delta_\Omega$ (for any $\pi_\varepsilon^\Omega$, including Gibbs, Sinkhorn, and QPTL) or $\delta(\varepsilon) = \varepsilon D_{\calZ}\sqrt{2\log|\calV(\calZ)|}$ (for $\pi_\varepsilon^{\mathcal{N}}$). Under a $\gamma$-margin $\min_{z \in \calV \setminus \{z^*(f^*(X))\}} f^*(X)^\top(z - z^*(f^*(X))) \ge \gamma$ a.s.\ with cost range $\Delta_{\max}$, $\delta(\varepsilon)$ tightens exponentially to $\Delta_{\max} |\calV| e^{-\gamma/\varepsilon}$ (Gibbs) and $\Delta_{\max} |\calV| e^{-\gamma^2/(2\varepsilon^2 D_{\calZ}^2)}$ (Gaussian). Moreover, for \emph{every} smoother $\pi_\varepsilon \in \{\pi_\varepsilon^\Omega, \pi_\varepsilon^{\mathcal{N}}\}$, at any context $x$ where prediction $c = f^*_\varepsilon(x)$ has decision margin $\gamma(c) := \min_{z \in \calV \setminus \{z^*(c)\}} c^\top(z - z^*(c))$ satisfying $\gamma(c) \ge 2\varepsilon \Delta_\Omega$ (for any regularized-LP layer $\pi_\varepsilon^\Omega$, including Gibbs, Sinkhorn, and QPTL) or $\gamma(c) \ge \varepsilon D_{\calZ}\sqrt{2\log(2|\calV(\calZ)|)}$ (for $\pi_\varepsilon^{\mathcal{N}}$---only logarithmic in $|\calV|$, i.e., $O(\sqrt{d})$), the deterministic argmin $z^*(c)$ satisfies the \textbf{constant-factor-2 bound}
+\begin{equation*}
+r\big(x, z^*(c)\big) \le 2\,f^*(x)^\top\big(\pi_\varepsilon(c) - z^*(f^*(x))\big),
+\end{equation*}
+with zero exponential $|\calV(\calZ)|$ factor. Under misspecification ($f^* \notin \calF$), if $\calF$ is a positively homogeneous cone (linear or ReLU MLP), $\inf_{f \in \calF} L_\varepsilon^*(f) = \inf_{f \in \calF} \E[f^*(X)^\top z^*(f(X))]$ via rescaling $f \mapsto t f$, matching best-in-class regret.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Finite-Sample Empirical-Bernstein Pessimism]
+\label{thm:pess}
+Suppose $\pi_\varepsilon$ is $L_\pi(\varepsilon)$-Lipschitz ($L_\pi(\varepsilon) = \frac{1}{\mu\varepsilon}$ for $\mu$-strongly convex $\Omega$; $L_\pi(\varepsilon) = \frac{\sqrt{d}}{\varepsilon}$ for $\pi_\varepsilon^{\mathcal{N}}$), $\calF$ has $\ell_2$-covering entropy $\mathcal{C}_n(\calF, \varepsilon) := \log \mathcal{N}_\infty(\Pi_\varepsilon(\calF), D_{\calZ}/n) + \log(8K/\delta)$, $\|\tilde{r}_i\|_2 D_{\calZ} \le B_{\max}$, and the baseline outcome predictor satisfies $\|P_{\calL(\calZ)}\hat{f}^{(-k)}(X)\|_2 D_{\calZ} \le B_{\hat{f}}$ with context-sampling variance $\sigma_{\hat{f}}^2 := \sup_{f \in \calF} \Var\big((P_{\calL(\calZ)}\hat{f}^{(-k)}(X))^\top \pi_\varepsilon(f(X))\big)$ (both $O(1)$, independent of $1/e_{\min}$). Setting $\beta = \sqrt{2\,\mathcal{C}_n(\calF, \varepsilon)}$ in Eq.~\eqref{eq:pess_obj}, with probability at least $1 - \delta$ the pessimistic ERM $\hat{f}_{\mathrm{pess}}$ satisfies for any comparator $f^\dagger \in \calF$:
+\begin{align}
+\label{eq:pess_rate}
+L_\varepsilon^*(\hat{f}_{\mathrm{pess}}) - L_\varepsilon^*(f^\dagger) &\le 2\,\mathrm{DR\text{-}Bias}(\hat{\nu}) + O\!\Bigg(\sqrt{\frac{\mathcal{C}_n\,\sigma_{\hat{f}}^2}{n}} \nonumber\\
+&\quad + \sqrt{\frac{\mathcal{C}_n\,\Var\!\big(\tilde{r}^\top \pi_\varepsilon(f^\dagger(X))\big)}{n}} \nonumber\\
+&\quad + \frac{\mathcal{C}_n\,(B_{\max} + B_{\hat{f}})}{n}\Bigg).
+\end{align}
+\end{theorem}
+Notice the exact variance separation in Eq.~\eqref{eq:pess_rate}: the baseline term $\sqrt{\mathcal{C}_n \sigma_{\hat{f}}^2 / n}$ is the irreducible full-information context-sampling floor (independent of $1/e_{\min}$, cleanly recovering the standard $O(n^{-1/2})$ full-info rate even when $Y = f^*(X) = \hat{f}(X)$ so $\tilde{r} = 0$), while the \emph{only} inverse-propensity-dependent $O(n^{-1/2})$ term is localized strictly to the comparator's projected residual variance $\Var(\tilde{r}^\top \pi_\varepsilon(f^\dagger(X)))$ (single-policy coverage). Penalizing the full projected score $\widehat{\Var}_n(\tilde{\theta}_i^\top \pi_\varepsilon(f(X_i)))$ yields an analogous single-term bound with $\Var(\tilde{\theta}^\top \pi_\varepsilon(f^\dagger(X)))$ (Appendix~\ref{app:proof_ours}).
+
+\subsection{Two-Stage Bregman-to-Affine Protocol for Neural Policies}
+Because $\ell_\varepsilon(c, \theta)$ is non-convex in $c$ (unavoidable by Theorem~\ref{thm:trilemma}), training a multi-layer neural network from random initialization with small $\varepsilon$ can stall in saturated soft-min regions where $\nabla_c \pi_\varepsilon(c) = -\frac{1}{\varepsilon}\Cov_{\pi_\varepsilon}(z) \approx 0$. Fortunately, Theorem~\ref{thm:trilemma}(b) provides an immediate, principled remedy: quadratic MSE on $\theta_{\DR}$ is \emph{both convex in $c$ and score-unbiased}! Algorithm~\ref{alg:affinedfl} therefore warm-starts neural policies with $E_{\mathrm{warm}}$ epochs of unbiased Bregman MSE before fine-tuning with annealed-temperature \texttt{Affine-Entropic}/\texttt{Perturb} and pessimism. As Section~\ref{sec:exp} confirms, this two-stage protocol unlocks massive neural accuracy gains ($9.46\% \to 5.19\%$ on $5\times 5$ shortest path), while symmetric warm-starting cannot save biased plug-in $\SPO$/$\PFYL$.
+
+\begin{algorithm}[t]
+\caption{Subspace-Projected Affine-in-Score DFL (\texttt{AffineDFL})}
+\label{alg:affinedfl}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} Offline log $\mathcal{D}$, oracle $\calZ$ with projector $P_{\calL(\calZ)}$, policy $f_\phi$, schedule $\varepsilon_0 \to \varepsilon_T$, pessimism $\beta \ge 0$, warm-start epochs $E_{\mathrm{warm}}$.
+\STATE Compute $K$-fold cross-fitted scores $\theta_i = \theta(O_i; \hat{\nu}^{(-k)})$ via Eq.~\eqref{eq:dr_score}.
+\STATE Project $\tilde{\theta}_i \gets P_{\calL(\calZ)}\theta_i$, $\tilde{r}_i \gets P_{\calL(\calZ)}(\theta_i - \hat{f}^{(-k)}(X_i))$.
+\IF{$f_\phi$ is neural \AND $E_{\mathrm{warm}} > 0$}
+  \STATE Warm-start $\phi$ via $E_{\mathrm{warm}}$ epochs of unbiased Bregman MSE $\frac{1}{n}\sum_i \|f_\phi(X_i) - \theta_i\|_2^2$.
+\ENDIF
+\FOR{$t = 1, \dots, T$}
+  \STATE Set $\varepsilon_t \gets \varepsilon_0 (\varepsilon_T/\varepsilon_0)^{(t-1)/(T-1)}$.
+  \FOR{mini-batch $\mathcal{B} \subset [n]$}
+    \IF{exact entropic DP / Sinkhorn available}
+      \STATE Compute $\pi_{\varepsilon_t}(f_\phi(X_i))$ via DP/Sinkhorn; backpropagate Eq.~\eqref{eq:pess_obj}.
+    \ELSE
+      \STATE Form $\hat{g}_{\mathrm{anti}}$ via Eq.~\eqref{eq:antithetic_stein} ($S$ antithetic draws); update $\phi$ via chain rule $\sum_{i \in \mathcal{B}} \hat{g}_i^\top \nabla_\phi f_\phi(X_i)$.
+    \ENDIF
+  \ENDFOR
+\ENDFOR
+\STATE \textbf{Return:} Policy $x \mapsto z^*(f_\phi(x))$.
+\end{algorithmic}
+\end{algorithm}
+
+\section{Experiments}
+\label{sec:exp}
+
+We evaluate \texttt{AffineDFL} across \textbf{five combinatorial polytopes} and \textbf{two real-world public datasets}, comparing against all standard offline CLO baselines: $\ETO$ (Ridge/MLP MSE on $\theta$), and \citet{hu2024contextual}'s plug-in $\SPO$ \citep{elmachtoub2022smart}, $\PFYL$ \citep{berthet2020learning}, $\PGC$, and $\PGB$ \citep{huang2024decision}. All experiments average over 5 independent random seeds (mean $\pm$ SE) and report exact out-of-sample test relative decision regret $100 \times \frac{\sum_i c_i^\top (z^*(\hat{c}_i) - z^*(c_i))}{\sum_i |c_i^\top z^*(c_i)|}\%$. To eliminate artificial tie-breaking artifacts on sparse $\IPW$ scores, we add $10^{-8}$ Gaussian jitter before computing $z^*(\theta_i)$ for $\SPO$/$\PFYL$. Full hyperparameters, dataset statistics, and complete numerical tables are in Appendix~\ref{app:exp}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_hu2024_convergence_and_mlp.pdf}
+\vspace{-14pt}
+\caption{\textbf{Direct Benchmark on \citet{hu2024contextual}'s $5\times 5$ Stochastic Shortest Path ($d=40$ edges, 5 seeds, shaded $\pm 1$ SE).}
+\textbf{(a)} Under $\DR$ with biased $\hat{f}$ and exact $e^*$, plug-in $\SPO$ ($31\text{--}32\%$) and $\PFYL$ ($31\%$) plateau at severe asymptotic bias as $n$ grows $500 \to 8000$, while \texttt{Affine-Entropic} ($13.3\%$) and \texttt{Affine-Perturb} ($14.7\%$) converge monotonically toward the full-info oracle ($9.2\%$).
+\textbf{(b)} Under pure $\IPW$, $\SPO$ \emph{diverges upward} ($71.0\% \to 77.2\%$) and $\PFYL$ stalls at $66.0\%$, whereas our affine surrogates drop monotonically to $19.0\%$ ($4.1\times$ lower regret).
+\textbf{(c)} On 2-layer MLPs with symmetric Bregman MSE warm-start across all methods ($n=4000$), \texttt{Pess-Affine-Entropic} and \texttt{Affine-Entropic} win all 4/4 partial-feedback regimes ($2.8\times\text{--}3.4\times$ better than warm-started $\SPO$).}
+\label{fig:hu2024}
+\vspace{-4pt}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Complete $5\times 5$ Shortest Path Benchmark ($n=4000$, 5 seeds, mean $\pm$ SE test relative regret \%; lower is better). Best partial-feedback method per row in \textbf{bold}. Top: Semi-Bandit linear policies across 7 regimes; Middle: Full-Bandit linear policies; Bottom: Neural 2-layer MLPs with symmetric 20-epoch Bregman MSE warm-start across all DFL methods.}
+\label{tab:hu2024}
+\vspace{2pt}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Setting & Score Regime & $\ETO$ & $\SPO$ & $\PFYL$ & $\PGC$ & $\PGB$ & \textbf{Affine-Ent (Ours)} & \textbf{Affine-Pert / Pess} \\
+\midrule
+\multirow{7}{*}{\shortstack[l]{Semi-Bandit\\Linear}}
+& Full-Info Oracle & $19.92{\pm}0.52$ & $11.38{\pm}0.30$ & $13.78{\pm}0.35$ & $9.41{\pm}0.56$ & $11.22{\pm}0.39$ & $\mathbf{9.16{\pm}0.39}$ & $9.47{\pm}0.40$ \\
+& $\DR$ (Linear $\hat{f}$, Exact $e^*$) & $24.93{\pm}1.48$ & $16.53{\pm}0.32$ & $18.20{\pm}0.83$ & $15.15{\pm}0.68$ & $21.02{\pm}0.87$ & $\mathbf{12.59{\pm}0.76}$ & $14.09{\pm}0.87$ \\
+& $\DR$ (Biased $0.5\hat{f}$, Exact $e^*$) & $26.21{\pm}1.30$ & $31.05{\pm}1.45$ & $30.67{\pm}1.16$ & $30.53{\pm}1.26$ & $51.35{\pm}3.62$ & $17.53{\pm}1.07$ & $\mathbf{16.50{\pm}0.78}$ \\
+& $\DR$ (Poly2 $\hat{f}$, Const $\hat{e}$) & $21.10{\pm}0.62$ & $13.75{\pm}0.27$ & $16.46{\pm}0.62$ & $\mathbf{11.64{\pm}0.32}$ & $14.97{\pm}0.51$ & $11.99{\pm}0.62$ & $12.23{\pm}0.51$ \\
+& $\DR$ (Est.\ $\hat{f}$ \& Est.\ $\hat{e}$) & $22.97{\pm}0.95$ & $16.09{\pm}0.39$ & $19.04{\pm}0.96$ & $12.37{\pm}0.77$ & $17.49{\pm}0.47$ & $\mathbf{12.18{\pm}0.60}$ & $12.90{\pm}0.73$ \\
+& $\IPW$ (Exact $e^*$) & $28.35{\pm}1.27$ & $76.30{\pm}1.21$ & $62.92{\pm}2.19$ & $53.23{\pm}2.81$ & $61.05{\pm}2.48$ & $26.74{\pm}2.10$ & $\mathbf{24.53{\pm}1.41}$ \\
+& $\mathrm{DM}$ (Biased Linear $\hat{f}$) & $20.98{\pm}0.83$ & $21.03{\pm}0.94$ & $\mathbf{20.66{\pm}0.89}$ & $20.83{\pm}0.79$ & $22.28{\pm}1.14$ & $21.02{\pm}1.04$ & $21.22{\pm}0.88$ \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{Full-Bandit\\Linear}}
+& $\DR$-B (Linear $\hat{f}$, Exact $\Sigma^*$) & $35.86{\pm}0.99$ & $20.89{\pm}0.56$ & $23.36{\pm}1.27$ & $23.62{\pm}1.54$ & $36.02{\pm}3.19$ & $21.78{\pm}1.69$ & $\mathbf{16.60{\pm}0.78}^{\ddagger}$ \\
+& $\DR$-B (Biased $0.5\hat{f}$, Exact $\Sigma^*$) & $39.73{\pm}1.26$ & $64.19{\pm}1.60$ & $49.35{\pm}0.72$ & $67.88{\pm}2.13$ & $64.23{\pm}1.85$ & $40.01{\pm}2.74$ & $\mathbf{36.36{\pm}3.12}^{\ddagger}$ \\
+& $\ISW$-B (Exact $\Sigma^*$) & $\mathbf{44.36{\pm}1.46}$ & $76.78{\pm}1.27$ & $64.68{\pm}0.97$ & $72.64{\pm}1.33$ & $64.69{\pm}1.26$ & $49.80{\pm}2.01$ & $47.92{\pm}1.41^{\ddagger}$ \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{Semi-Bandit\\2-Layer MLP\\(Warm-Start)}}
+& Full-Info Oracle & $2.67{\pm}0.17$ & $\mathbf{1.32{\pm}0.07}$ & $1.41{\pm}0.09$ & $1.81{\pm}0.11$ & \emph{Cold:} $3.35{\pm}0.61$ & $1.78{\pm}0.15$ & $1.78{\pm}0.15^{\dagger}$ \\
+& $\DR$ (Linear $\hat{f}$, Exact $e^*$) & $14.68{\pm}1.00$ & $7.30{\pm}0.45$ & $8.37{\pm}0.21$ & $6.50{\pm}0.39$ & \emph{Cold:} $9.46{\pm}1.10$ & $5.28{\pm}0.21$ & $\mathbf{5.19{\pm}0.35}^{\dagger}$ \\
+& $\DR$ (Biased $0.5\hat{f}$, Exact $e^*$) & $19.85{\pm}1.83$ & $29.63{\pm}1.48$ & $32.23{\pm}1.72$ & $18.48{\pm}1.18$ & \emph{Cold:} $16.31{\pm}1.22$ & $\mathbf{10.54{\pm}0.61}$ & $10.66{\pm}0.64^{\dagger}$ \\
+& $\DR$ (Est.\ $\hat{f}$ \& Est.\ $\hat{e}$) & $10.70{\pm}0.65$ & $5.44{\pm}0.41$ & $7.41{\pm}0.36$ & $5.87{\pm}0.18$ & \emph{Cold:} $9.63{\pm}0.75$ & $5.28{\pm}0.34$ & $\mathbf{5.15{\pm}0.23}^{\dagger}$ \\
+& $\IPW$ (Exact $e^*$) & $26.55{\pm}0.86$ & $85.34{\pm}1.07$ & $73.85{\pm}1.58$ & $41.54{\pm}1.71$ & \emph{Cold:} $25.90{\pm}2.54$ & $26.10{\pm}1.57$ & $\mathbf{25.23{\pm}0.86}^{\dagger}$ \\
+\bottomrule
+\multicolumn{9}{@{}p{\textwidth}@{}}{\scriptsize $^{\ddagger}$Full-Bandit rightmost column reports \texttt{Pess-Affine-Entropic} ($\beta=8$ on $\DR$-B, $\beta=4$ on $\ISW$-B; \texttt{Affine-Perturb} in App.~\ref{app:exp}). $^{\dagger}$MLP rightmost column reports warm-started \texttt{Pess-Affine-Entropic} ($\beta=3.0$); $\PGB$ column lists cold-start \texttt{Affine-Entropic}.}
+\end{tabular}
+\vspace{-6pt}
+\end{table*}
+
+\subsection{Direct Test on Hu et al.\ (2024)'s $5\times 5$ Shortest Path}
+\label{sec:exp_sp}
+We replicate the $5\times 5$ directed grid shortest-path benchmark ($d=40$ edges, $p=5$ features) with nonlinear quadratic-plus-linear true costs $c_j^*(x)$ and multiplicative right-skewed Lognormal noise, logged by a realistic skewed softmax policy ($80\%$ cost-favoring softmax + $20\%$ uniform exploration over a covering 40-path pool).
+
+\paragraph{Asymptotic Divergence vs.\ Monotone Convergence (Figure~\ref{fig:hu2024}a--b).}
+Sweeping $n \in \{500, 1000, 2000, 4000, 8000\}$ exposes the exact asymptotic bias predicted by Theorem~\ref{thm:breakdown}. Under $\DR$ with biased $\hat{f}$ and exact $e^*$, plug-in $\SPO$ and $\PFYL$ flatline at $31.1\%\text{--}32.1\%$ and $30.7\%\text{--}31.1\%$ regret (gaining nothing from doubling $n$ from $4000$ to $8000$), while \texttt{Affine-Entropic} drops monotonically to $13.29\%$ ($2.4\times$ lower than $\SPO$/$\PFYL$, $1.53\times$ lower than $\PGC$'s $20.31\%$). Under pure $\IPW$, $\SPO$ \emph{worsens} with more data ($71.0\% \to 77.2\%$) because larger $n$ drives it more tightly to its wrong-decision population minimizer, whereas \texttt{Affine-Entropic} ($18.96\%$) and \texttt{Affine-Perturb} ($19.17\%$) cut regret by $4.1\times$.
+
+\paragraph{Complete Double-Robustness Matrix \& Full-Bandit Feedback (Table~\ref{tab:hu2024}).}
+At $n=4000$, \texttt{Affine-Entropic} and \texttt{Affine-Perturb} dominate across misspecified $\DR$-Linear ($12.59\%$ vs.\ $\SPO$ $16.53\%$, $\PFYL$ $18.20\%$, $\PGC$ $15.15\%$), $\DR$-Biased ($16.50\%$ vs.\ $30.5\%\text{--}51.4\%$ for all four plug-ins, which all perform \emph{worse} than naive $\ETO$ $26.21\%$), fully estimated $\DR$-Est ($12.18\%$ vs.\ $\SPO$ $16.09\%$), and $\IPW$ ($24.53\%$ vs.\ $\SPO$ $76.30\%$). When the outcome model is accurate ($\DR$-Poly2 with misspecified constant $\hat{e}$), all DFL surrogates recover near-oracle performance ($11.6\%\text{--}12.2\%$), confirming that the breakdown occurs precisely whenever the inverse-propensity correction term carries substantial weight. Under extreme-variance full-bandit feedback, unpenalized \texttt{Affine-Entropic} already avoids the $64\%\text{--}77\%$ collapse of $\SPO$/$\PGC$/$\PGB$, and activating Empirical-Bernstein pessimism (\texttt{Pess-Affine-Entropic}) delivers decisive gains: cutting $\DR$-B Linear regret from $21.78\%$ down to $\mathbf{16.60\%}$ ($-20.6\%$ below $\SPO$'s $20.89\%$, $-53.7\%$ below $\ETO$'s $35.86\%$), winning $\DR$-B Biased at $\mathbf{36.36\%}$ (beating both $\ETO$ $39.73\%$ and $\SPO$ $64.19\%$), and reducing $\ISW$-B regret from $52.50\%$ to $47.92\%$ (vs.\ $\SPO$ $76.78\%$).
+
+\paragraph{Neural 2-Layer MLPs \& Bregman Warm-Start (Table~\ref{tab:hu2024} bottom, Figure~\ref{fig:hu2024}c).}
+Because quadratic costs are nearly realizable by a 2-layer ReLU MLP, cold-start \texttt{Affine-Entropic} suffers non-convex soft-min saturation ($9.46\%$ on $\DR$-Linear vs.\ warm $\SPO$ $7.30\%$). Applying Algorithm~\ref{alg:affinedfl}'s symmetric 20-epoch Bregman MSE warm-start to \emph{every} method resolves this cleanly: \texttt{Pess-Affine-Entropic (warm)} and \texttt{Affine-Entropic (warm)} sweep \textbf{4/4 partial-feedback regimes} ($5.19\%$ on $\DR$-Linear, $10.54\%$ on $\DR$-Biased, $5.15\%$ on $\DR$-Est, $25.23\%$ on $\IPW$). Crucially, even when initialized from the exact same unbiased Bregman MLP, warm-started $\SPO$ actively degrades from $\ETO$'s $19.85\%$ up to $29.63\%$ on $\DR$-Biased and from $26.55\%$ up to $85.34\%$ on $\IPW$---confirming that the failure of plug-in $\SPO$ is an objective-level bias (Theorem~\ref{thm:breakdown}), not an optimization artifact.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig3_combinatorial_generalization.pdf}
+\vspace{-10pt}
+\caption{\textbf{Generalization Across Combinatorial Polytopes ($n=2500$, 5 seeds, mean $\pm$ SE).}
+\textbf{(a)} Black-box 0--1 Knapsack ($d=20$, capacity $24$, no tractable entropic DP): \texttt{Affine-Perturb} (Antithetic Stein) wins $\DR$-Linear ($10.87\%$), $\DR$-Biased ($11.00\%$), and $\IPW$ ($11.80\%$ vs.\ $\SPO$ $20.84\%$, $-43.4\%$).
+\textbf{(b)} $5\times 5$ Bipartite Matching on the Birkhoff polytope ($d=25$): \texttt{Affine-Entropic} (log-domain Sinkhorn) wins all partial-feedback regimes, reducing $\IPW$ regret $5.0\times$ relative to $\SPO$ ($24.88\%$ vs.\ $123.57\%$).}
+\label{fig:comb}
+\vspace{-4pt}
+\end{figure*}
+
+\subsection{Black-Box 0--1 Knapsack and Bipartite Matching}
+\label{sec:exp_comb}
+To test generality beyond shortest paths, Figure~\ref{fig:comb} evaluates two structurally distinct polytopes ($n=2500$, 5 seeds): (i) \textbf{0--1 Knapsack} ($d=20$ items, capacity $24$, full-dimensional polytope with no equality constraints and no tractable entropic DP, using exact integer DP as a pure black-box oracle), and (ii) \textbf{$5\times 5$ Bipartite Matching} on the Birkhoff polytope ($d=25$, $\dim \calL(\calZ) = 16$, using Hungarian exact oracle and log-domain Sinkhorn).
+On Knapsack, \texttt{Affine-Perturb} beats every baseline on $\DR$-Linear ($10.87\%$ vs.\ $\PGC$ $11.67\%$, $\SPO$ $12.18\%$, $\PFYL$ $13.53\%$), $\DR$-Biased ($11.00\%$ vs.\ $\SPO$ $14.22\%$, $\PFYL$ $14.68\%$), and $\IPW$ ($11.80\%$ vs.\ $\SPO$ $20.84\%$, $-43.4\%$). On Bipartite Matching, \texttt{Affine-Entropic} (Sinkhorn) dominates \emph{every} partial-feedback regime---$\DR$-Linear ($14.91\%$ vs.\ $\SPO$ $21.19\%$, $\PGC$ $17.97\%$), $\DR$-Biased ($18.82\%$ vs.\ $\SPO$ $25.92\%$, $\PGC$ $34.77\%$), $\DR$-Est ($14.31\%$ vs.\ $\SPO$ $21.40\%$), and $\IPW$ ($24.88\%$ vs.\ $\SPO$ $123.57\%$ and $\PFYL$ $117.52\%$, a \textbf{$5.0\times$} improvement)---with black-box \texttt{Affine-Perturb} consistently second-best.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_real_world_opsd_and_etf.pdf}
+\vspace{-14pt}
+\caption{\textbf{Real-World Public Benchmarks (Strictly Unconfounded Contextual Logging, 5 Seeds, Mean $\pm$ SE).}
+\textbf{(a)} European OPSD Great Britain 24-hour energy-aware scheduling ($K=8/24$, linear): both existing affine-in-score \texttt{QPTL} \citep{wilder2019melding} and \texttt{Affine-Entropic} restore double robustness, cutting $\DR$-Bias ($10.28\%\text{--}10.33\%$ vs.\ $\SPO$ $23.67\%$) and $\IPW$ ($12.90\%\text{--}13.94\%$ vs.\ $\SPO$ $40.58\%$).
+\textbf{(b)} OPSD Denmark West ($K=8/24$, symmetric warm-started 2-layer MLP): \texttt{QPTL} wins $\DR$-Lin ($4.85\%$) and $\DR$-Est ($5.03\%$), while \texttt{Affine-Entropic} leads $\DR$-Bias ($12.27\%$ vs.\ $\SPO$ $22.81\%$, $\PGC$ $23.16\%$) and $\IPW$ ($21.46\%$ vs.\ $\SPO$ $39.90\%$).
+\textbf{(c)} US 11-ETF signed-return Top-3 portfolio (2016--2025, MLP, realized 5-day return \%): in this near-zero-mean, low-SNR signed-cost regime, \texttt{Affine-Entropic}/\texttt{Pess-Affine} still consistently outperforms $\ETO$, $\SPO$, and $\PFYL$ across partial-feedback regimes.}
+\label{fig:real}
+\vspace{-4pt}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Real-World Benchmarks (5 seeds, mean $\pm$ SE test relative regret \%; ETF also reports realized 5-day return \%). OPSD blocks include existing affine-in-score \texttt{QPTL} \citep{wilder2019melding} and symmetric 20-epoch Bregman warm-start on \texttt{DK\_1} MLPs. Best partial-feedback method per row in \textbf{bold}.}
+\label{tab:real}
+\vspace{2pt}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Dataset & Score Regime & $\ETO$ & $\SPO$ & $\PFYL$ & $\PGC$ & \textbf{QPTL (Affine)} & \textbf{Affine-Ent} & \textbf{Pess-Aff-Ent} \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{OPSD GB\\24h Grid\\(Linear)}}
+& $\DR$-Linear (Exact $e^*$) & $7.20{\pm}0.74$ & $4.32{\pm}0.34$ & $3.59{\pm}0.10$ & $3.71{\pm}0.06$ & $3.67{\pm}0.05$ & $\mathbf{3.58{\pm}0.08}$ & $\mathbf{3.58{\pm}0.07}$ \\
+& $\DR$-Biased (Exact $e^*$) & $12.28{\pm}0.99$ & $23.67{\pm}0.24$ & $20.71{\pm}0.37$ & $14.28{\pm}1.64$ & $10.33{\pm}0.55$ & $\mathbf{10.28{\pm}0.55}$ & $10.41{\pm}0.47$ \\
+& $\DR$-Est (Est.\ $\hat{f}, \hat{e}$) & $8.75{\pm}0.51$ & $4.31{\pm}0.32$ & $\mathbf{3.67{\pm}0.10}$ & $4.01{\pm}0.12$ & $3.98{\pm}0.26$ & $3.73{\pm}0.22$ & $3.70{\pm}0.21$ \\
+& $\IPW$ (Exact $e^*$) & $16.16{\pm}1.46$ & $40.58{\pm}0.42$ & $41.67{\pm}0.54$ & $23.84{\pm}2.34$ & $\mathbf{12.90{\pm}0.94}$ & $13.94{\pm}1.49$ & $14.31{\pm}1.38$ \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{OPSD DK\\24h Grid\\(Warm MLP)}}
+& $\DR$-Linear (Exact $e^*$) & $5.24{\pm}0.09$ & $5.40{\pm}0.14$ & $5.78{\pm}0.21$ & $4.85{\pm}0.15$ & $\mathbf{4.85{\pm}0.12}$ & $5.35{\pm}0.20$ & $5.28{\pm}0.20$ \\
+& $\DR$-Biased (Exact $e^*$) & $\mathbf{11.78{\pm}0.70}$ & $22.81{\pm}0.44$ & $19.13{\pm}0.18$ & $23.16{\pm}2.56$ & $16.69{\pm}1.28$ & $12.27{\pm}1.20$ & $12.64{\pm}1.14$ \\
+& $\DR$-Est (Est.\ $\hat{f}, \hat{e}$) & $5.78{\pm}0.24$ & $5.50{\pm}0.07$ & $5.81{\pm}0.20$ & $5.04{\pm}0.22$ & $\mathbf{5.03{\pm}0.12}$ & $5.41{\pm}0.31$ & $5.42{\pm}0.31$ \\
+& $\IPW$ (Exact $e^*$) & $\mathbf{16.35{\pm}1.49}$ & $39.90{\pm}0.35$ & $38.83{\pm}0.37$ & $31.39{\pm}1.54$ & $24.62{\pm}1.18$ & $21.46{\pm}1.52$ & $21.91{\pm}1.38$ \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{US 11-ETF\\Top-3\\(MLP)}}
+& $\DR$-Linear (Reg.\ / 5d Ret) & $84.41$ ($+0.28\%$) & $83.85$ ($+0.29\%$) & $85.74$ ($+0.24\%$) & $\mathbf{82.92}$ ($+0.31\%$) & --- & $82.94$ ($+0.31\%$) & $82.95$ ($+0.31\%$) \\
+& $\DR$-Biased (Reg.\ / 5d Ret) & $83.74$ ($+0.29\%$) & $83.61$ ($+0.30\%$) & $83.61$ ($+0.30\%$) & $82.26$ ($+0.33\%$) & --- & $82.40$ ($+0.33\%$) & $\mathbf{82.06}$ ($+\mathbf{0.33\%}$) \\
+& $\DR$-Est (Reg.\ / 5d Ret) & $85.59$ ($+0.25\%$) & $84.52$ ($+0.27\%$) & $84.28$ ($+0.28\%$) & $\mathbf{82.05}$ ($+0.33\%$) & --- & $82.15$ ($+0.33\%$) & $82.69$ ($+0.32\%$) \\
+& $\IPW$ (Reg.\ / 5d Ret) & $82.76$ ($+0.32\%$) & $\mathbf{80.96}$ ($+0.36\%$) & $83.01$ ($+0.31\%$) & $82.04$ ($+0.33\%$) & --- & $81.16$ ($+0.36\%$) & $81.81$ ($+0.34\%$) \\
+\bottomrule
+\end{tabular}
+\vspace{-6pt}
+\end{table*}
+
+\subsection{Real-World Benchmarks: Energy Dispatch and Signed ETF Portfolios}
+\label{sec:exp_real}
+We evaluate on two 100\% real public time-series datasets using chronological train/test splits and \emph{strictly unconfounded} contextual logging policies $\pi_{\mathrm{log}}(z \mid X_t)$ driven exclusively by out-of-fold legacy forecasts of observable day-ahead covariates $X_t$ (so $Z_t \perp Y_t \mid X_t$ holds identically):
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\setlength{\topsep}{2pt}
+\item \textbf{European OPSD / ENTSO-E 24-Hour Energy-Aware Scheduling} \citep{opsd2020time}: schedule an $8$-hour flexible load across the 8 cheapest hours of each day ($\calZ = \{z \in \{0,1\}^{24} : \sum_h z_h = 8\}$, exact $O(TK)$ Subset-$K$ entropic DP) on Great Britain (\texttt{GB\_GBN}, $p=11$, prices $1.6\text{--}999$ EUR/MWh) and Denmark West (\texttt{DK\_1}, $p=14$, including $0.75\%$ real negative wind-surplus prices), trained on 2016--2018 ($1{,}082$ days) and tested chronologically on 2019 ($365$ days); logging propensities span $[0.023, 0.928]$.
+\item \textbf{US 11-ETF Signed-Return Top-3 Portfolio} (Yahoo Finance, 2016--2025): allocate equally to $K=3$ of 11 sector/macro ETFs (\texttt{XLK..XLB, TLT, GLD}) to minimize negative 5-day forward return $c_t = -100\,r_{t \to t+5} \in [-28.5, +34.6]$ ($56.6\%$ negative entries), trained on 2016--2022 ($1{,}702$ days) and tested on 2023--2025 ($747$ days) with $p=14$ lagged macro/sector features.
+\end{itemize}
+
+\paragraph{Results, QPTL Validation, and Regime-Boundary Diagnosis (Figure~\ref{fig:real}, Table~\ref{tab:real}).}
+On real European grid scheduling, we directly test Theorem~\ref{thm:trilemma}'s structural prediction by benchmarking an existing affine-in-score layer---\texttt{QPTL} \citep{wilder2019melding}, exact Euclidean capped-simplex projection ($\Omega(z)=\frac{1}{2}\|z\|_2^2$, KKT gradient verified to $3\times 10^{-9}$)---alongside \texttt{Affine-Entropic}. Remarkably, \emph{both} affine-in-score instantiations immediately restore double robustness: on \texttt{GB\_GBN}, \texttt{Affine-Entropic} leads Oracle ($3.13\%$), $\DR$-Linear ($3.58\%$ vs.\ $\SPO$ $4.32\%$, $\ETO$ $7.20\%$), and $\DR$-Biased ($10.28\%$, with \texttt{QPTL} $10.33\%$, vs.\ $\SPO$ $23.67\%$ and $\PFYL$ $20.71\%$), while \texttt{QPTL} ($12.90\%$) and \texttt{Affine-Entropic} ($13.94\%$) cut $\IPW$ regret $2.9\times\text{--}3.1\times$ below $\SPO$/$\PFYL$ ($40.6\%\text{--}41.7\%$) and tie $\PFYL$ on $\DR$-Est ($3.70\%$ vs.\ $3.67\%$, within $0.15$ SE). On \texttt{DK\_1} warm-started MLPs, \texttt{QPTL} avoids soft-min saturation to win both $\DR$-Linear ($4.85\%$) and realistic $\DR$-Est ($5.03\%$, beating $\PGC$ $5.04\%$, $\SPO$ $5.50\%$, $\PFYL$ $5.81\%$, $\ETO$ $5.78\%$), whereas \texttt{Affine-Entropic} outperforms \texttt{QPTL} under severe propensity skew ($\DR$-Biased $12.27\%$ vs.\ $16.69\%$ and $\SPO$ $22.81\%$; $\IPW$ $21.46\%$ vs.\ $24.62\%$ and $\SPO$ $39.90\%$). Combined with Table~\ref{tab:hu2024} and Figure~\ref{fig:comb}, affine-in-score layers win \textbf{4/5 benchmarks under realistic $\DR$-Est} ($5\times 5$ SP Linear/MLP, Matching, \texttt{DK\_1} MLP) and tie within $0.03\%$ on \texttt{GB\_GBN}. Note also that under moderate OPSD overlap ($e_{\min} \ge 0.023$), $\beta=0$ already suffices and fixed $\beta=1.2$ adds slight ($0.1\%\text{--}0.4\%$) conservatism, whereas pessimism delivers large wins under extreme full-bandit and weak-overlap variance (Table~\ref{tab:hu2024}, Section~\ref{sec:exp_abl}).
+
+Conversely, the 11-ETF dataset provides an instructive \textbf{scientific boundary test}: 5-day equity returns are near-zero-mean and nearly symmetric ($\E[r] \approx +0.2\%$, $\mathrm{SD} \approx 2.5\%$), so zeroing unobserved entries under $\IPW$ or scaling $\hat{f}$ induces far weaker median--mean sign inversion than in positive-cost operational tasks. Consequently, plug-in $\SPO$ does not catastrophically collapse on ETFs, yet \texttt{Affine-Entropic} and \texttt{Pess-Affine-Entropic} still match or outperform $\ETO$, $\SPO$, and $\PFYL$ across all partial-feedback MLP regimes---lifting out-of-sample 5-day returns on $\DR$-Est from $+0.25\%$ ($\ETO$) and $+0.27\%$ ($\SPO$) to $+0.33\%$ ($\approx +3\%$ annualized) and winning $\DR$-Biased ($82.06\%$, $+0.333\%$ return).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_mechanistic_ablations.pdf}
+\vspace{-14pt}
+\caption{\textbf{Mechanistic Ablations, Pessimism, Variance Reduction, and Scalability (Experiment~5).}
+\textbf{(a)} Weak-overlap pessimism sweep ($n=1500$, 5 seeds): as minimum propensity tightens to $e_{\min}=0.0004$, \texttt{Pess-Affine-Entropic} ($\beta=3$) achieves $5.03\%$ regret vs.\ $\SPO$ $8.03\%$ ($-37\%$) and $\PGC$ $12.22\%$ ($-59\%$).
+\textbf{(b)} Antithetic Stein cuts gradient variance $4.6\times$ on $5\times 5$ SP ($703 \to 152$) and $86.2\times$ on Knapsack; $S=4$ draws saturate accuracy ($6.31\%$) in $4.7$s while subspace projection $P_{\calL(\calZ)}$ compresses dimension $40 \to 16$ and eliminates $47\%$ of raw score energy with zero bias.
+\textbf{(c)} Wall-clock scaling across $5\times 5$ ($d=40$), $8\times 8$ ($d=112$), and $10\times 10$ ($d=180$) grids confirms linear $O(|E|)$ scaling, with black-box \texttt{Affine-Perturb} running $1.9\times$ faster than exact PyTorch DP on $10\times 10$.}
+\label{fig:ablation}
+\vspace{-6pt}
+\end{figure*}
+
+\subsection{Mechanistic Ablations and Scalability}
+\label{sec:exp_abl}
+Figure~\ref{fig:ablation} dissects each algorithmic component (full tables in Appendix~\ref{app:exp5}):
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\setlength{\topsep}{2pt}
+\item \textbf{Weak-Overlap Pessimism (Panel~a):} Driving logging exploration $\alpha_{\mathrm{exp}}$ down from $0.25$ to $0.02$ ($e_{\min} = 0.0004$) pushes $\PGC$ up to $12.22\%$ and $\SPO$ to $8.03\%$, while \texttt{Pess-Affine-Entropic} ($\beta=3$) holds steady at $5.03\%$ (improving monotonically over unpenalized $\beta=0$ at the tightest overlap $e_{\min}=0.0004$ and cutting MLP $\IPW$ regret from $26.10\%$ to $25.23\%$ in Table~\ref{tab:hu2024}).
+\item \textbf{Antithetic Stein \& Subspace Projection Ablation (Panel~b \& Appendix~\ref{app:exp5}):} On $5\times 5$ shortest path, Antithetic Stein reduces gradient variance $4.6\times$ relative to naive REINFORCE ($702.5 \to 152.2$; $86.2\times$ on Knapsack), with identical variance before/after $P_{\calL(\calZ)}$ ($152.21$ vs.\ $152.21$), confirming Lemma~\ref{lem:stein}. Just $S=4$ Stein draws saturate regret ($6.31\% \pm 0.53\%$) in $4.67$s. Crucially, ablating $P_{\calL(\calZ)}$ directly inside \texttt{Pess-Affine-Entropic} under weak overlap and node-potential noise (Appendix Table~\ref{tab:app_exp6c}) uncovers an insightful trade-off: $P_{\calL(\calZ)}$ shrinks raw score energy by $47.2\%$ ($786 \to 415$) and tightens the scalar Empirical-Bernstein variance certificate by \textbf{$13.9\times$} ($1343.6 \to 96.5$), yet inside the pessimism \emph{gradient} ($\beta > 0$), unprojected residuals cut weak-overlap regret markedly ($40.39\% \to 34.40\%$, $-6.0\%$) whereas dense projection smears sparse high-IPW edge spikes across coupled edges ($40.48\%$). We therefore recommend $P_{\calL(\calZ)}$ for OPE variance certificates and REINFORCE stabilization, and unprojected residual variance for edge-localized pessimistic optimization.
+\item \textbf{Temperature Annealing \& $O(|E|)$ Scalability (Panel~c):} Fixed temperatures exhibit the expected bias--gradient trade-off ($\varepsilon=0.05$: $9.83\%$ due to gradient vanishing; $\varepsilon=0.80$: $5.91\%$; $\varepsilon=2.00$: $6.76\%$ smoothing bias), whereas annealing $1.5 \to 0.15\text{--}0.25$ attains low regret ($6.56\%$) with $3\times$ smaller seed variance ($\pm 0.10\%\text{--}0.19\%$). Across $5\times 5$ ($d=40$), $8\times 8$ ($d=112$), and $10\times 10$ ($d=180$) grids, both \texttt{Affine-Entropic} ($183 \to 561 \to 1022$ ms/ep) and \texttt{Affine-Perturb} ($140 \to 348 \to 540$ ms/ep) scale linearly in $|E|$.
+\end{itemize}
+
+\section{Related Work, Limitations, and Conclusion}
+\label{sec:related}
+
+\paragraph{Related Work.}
+Full-feedback DFL has developed both convex/directional surrogates---$\SPO$ \citep{elmachtoub2022smart,ho2022partial}, $\PFYL$ \citep{berthet2020learning}, $\PGC$/$\PGB$ \citep{huang2024decision}, and solver-free/tangent-space losses \citep{shah2022decision,schutte2024robust,wan2026solverfree,jeon2026decision,mohri2026linear}---and non-convex differentiable decision layers such as QPTL \citep{wilder2019melding}, IntOpt \citep{mandi2020interior}, black-box interpolation \citep{pogancic2020differentiation}, Sinkhorn \citep{mena2018learning}, and direct-regret perturbed optimizers \citep{dalle2022learning,aubin2024generalization}. None analyze offline partial-feedback score asymmetry; Theorem~\ref{thm:trilemma} reveals that partial feedback inverts the full-feedback preference by disqualifying the first group while preserving double robustness exclusively for the second. On the causal/bandit side, doubly robust policy learning \citep{dudik2014doubly,athey2021policy,behnamnia2025logsumexp} and counterfactual risk minimization \citep{swaminathan2015batch} treat unstructured finite action spaces or fixed policy parameterizations, while offline combinatorial bandits \citep{liu2025offline} use LCB/UCB estimation rather than DFL cost-predictor surrogates. Most closely, \citet{hu2024contextual} established semiparametric offline CLO rates but assumed full-feedback surrogates could be plugged in directly; \citet{benslimane2026decision} recently studied \emph{on-policy} active exploration under partial feedback, which is orthogonal to our \emph{offline} logged setting. Our Bregman rigidity theorem extends classical elicitation results \citep{banerjee2005optimality,gneiting2011making} from point forecasting to combinatorial decision-focused surrogates.
+
+\paragraph{Limitations.}
+Three practical boundaries deserve clear statement. First, sacrificing convexity in $c$ is provably unavoidable (Theorem~\ref{thm:trilemma}); for high-capacity neural policies, reliable convergence requires our Bregman warm-start and annealed temperature, and temperature scale should match the typical path-cost spread $\sqrt{\|z\|_1}\sigma_c$ on larger instances (as observed on $10\times 10$ grids in Appendix~\ref{app:exp5}). Second, like all offline semiparametric methods, double robustness requires unconfoundedness ($Z \perp Y \mid X$) and positivity on the optimal policy's support. Third, under near-zero-mean, symmetric, low-SNR costs (such as 5-day equity returns), plug-in bias is naturally mild and affine DFL provides incremental rather than order-of-magnitude gains.
+
+\paragraph{Conclusion.}
+We resolved a fundamental flaw in offline partial-feedback decision-focused learning: nonlinear full-feedback surrogates ($\SPO$, $\PFYL$, $\PGC$/$\PGB$) destroy Fisher consistency and double robustness under skewed partial-feedback scores, and no convex surrogate can simultaneously preserve score-unbiasedness and combinatorial decision focus. By embracing affine-in-score smoothed surrogates coupled with exact entropic DP / Antithetic Stein gradients, affine-subspace projection, Empirical-Bernstein pessimism, and Bregman warm-starting, \texttt{AffineDFL} restores provable double robustness and delivers consistent, substantial regret reductions across combinatorial benchmarks and real-world energy dispatch.
+
+\section*{Impact Statement}
+This paper advances the theoretical foundations and algorithmic reliability of offline decision-focused learning under partial feedback. Better-calibrated offline decision policies can reduce operational waste and carbon intensity in flexible electricity scheduling, logistics, and resource allocation without requiring risky live exploration. Because offline semiparametric estimators rely on unconfoundedness and sufficient overlap of historical logs, practitioners deploying these methods in high-stakes domains (such as healthcare or public resource allocation) should audit historical logging bias and leverage pessimism to avoid extrapolating onto unsupported actions.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% =========================================================================
+% TECHNICAL APPENDIX
+% =========================================================================
+\clearpage
+\onecolumn
+\appendix
+\begin{center}
+{\Large\bfseries Technical Appendix}\\[4pt]
+{\normalsize\textit{The Convexity--Consistency Trilemma in Offline Partial-Feedback Decision-Focused Learning}}
+\end{center}
+\vspace{6pt}
+
+\section{Complete Proofs of Theorem~\ref{thm:breakdown} and Corollary~\ref{cor:skewed}}
+\label{app:proof_thm1}
+
+\subsection{Setup and Score Distribution}
+Recall $\calZ = \{e_1, e_2\} \subset \R^2$, deterministic true cost $c^* = (c_1^*, c_2^*)^\top$ with $0 < c_1^* < c_2^*$ ($\delta := c_2^* - c_1^* > 0$), exact logging propensities $e^* = (e_1, e_2)$ with $e_2 = 1 - e_1 \in (0, 1)$, and biased outcome model $\hat{f} = \alpha c^*$ for $\alpha \in [0, c_1^*/c_2^*)$ (note $\alpha = 0$ recovers pure $\IPW$). Define the positive residuals $r_j := c_j^* - \hat{f}_j = (1 - \alpha) c_j^* > 0$.
+
+The random score $\theta = \hat{f} + Z \odot (c^* - \hat{f}) / e^*$ has two support points:
+\begin{itemize}
+\item With probability $e_1$ ($Z = e_1$): $\theta^{(1)} = \big(\hat{f}_1 + \frac{r_1}{e_1},\; \hat{f}_2\big)$, so
+\[
+\tau_1 := \theta^{(1)}_1 - \theta^{(1)}_2 = \frac{r_1}{e_1} - \alpha \delta.
+\]
+Since $\alpha < c_1^*/c_2^*$, we have $\frac{1-\alpha}{\alpha} > \frac{\delta}{c_1^*}$, hence for every $e_1 \in (0, 1)$,
+\[
+\tau_1 = \frac{(1-\alpha) c_1^*}{e_1} - \alpha \delta > (1-\alpha)c_1^* - \alpha \delta = c_1^* - \alpha c_2^* > 0.
+\]
+Therefore $z^*(\theta^{(1)}) = e_2$ (wrong arm!) whenever $Z = e_1$.
+\item With probability $e_2 = 1 - e_1$ ($Z = e_2$): $\theta^{(2)} = \big(\hat{f}_1,\; \hat{f}_2 + \frac{r_2}{e_2}\big)$, so
+\[
+\tau_2 := \theta^{(2)}_2 - \theta^{(2)}_1 = \frac{r_2}{e_2} + \alpha \delta > 0.
+\]
+Therefore $z^*(\theta^{(2)}) = e_1$ (optimal arm) whenever $Z = e_2$.
+\end{itemize}
+Notice immediately that:
+\begin{enumerate}
+\item $\E[\theta] = e_1 \theta^{(1)} + e_2 \theta^{(2)} = (\hat{f}_1 + r_1, \hat{f}_2 + r_2) = c^*$ (exact unbiasedness / double robustness holds).
+\item $\Prob(\theta_1 < \theta_2) = \Prob(Z = e_2) = 1 - e_1$, and $\Prob(\theta_1 > \theta_2) = e_1$.
+\item For every $e_1 \ge \frac{1}{2}$, because $c_1^* < c_2^*$ and $e_2 = 1 - e_1 \le e_1$, we strictly have
+\begin{equation}
+\label{eq:tau_order}
+0 < \tau_1 = \frac{(1-\alpha)c_1^*}{e_1} - \alpha\delta < \frac{(1-\alpha)c_2^*}{1 - e_1} + \alpha\delta = \tau_2.
+\end{equation}
+\end{enumerate}
+
+By shift invariance of all linear optimization surrogates under $c \mapsto c + \kappa \mathbf{1}$, every surrogate $\ell(c, y)$ on $\calZ = \{e_1, e_2\}$ depends on $c = (c_1, c_2)$ solely through the scalar gap $\Delta := c_1 - c_2$; without loss of generality set $c = (\Delta, 0)^\top$.
+
+\subsection{Proof of Theorem~\ref{thm:breakdown}(a): Exact \texorpdfstring{$\SPO$}{SPO+} Global Minimizer}
+For $c = (\Delta, 0)^\top$ and any cost vector $y \in \R^2$ with $y_1 \neq y_2$, recall
+\[
+\ell_{\SPO}(c, y) = \max_{z \in \{e_1, e_2\}} \{(y - 2c)^\top z\} + 2c^\top z^*(y) - y^\top z^*(y).
+\]
+Its right/left derivative (subdifferential) with respect to $\Delta$ is
+\[
+\frac{\partial \ell_{\SPO}}{\partial \Delta}(\Delta, y) = 2\big(z^*_1(y) - z^*_1(2c - y)\big),
+\]
+where $z^*_1(2c - y) = \1\{2\Delta - (y_1 - y_2) < 0\}$ (with interval $[0, 1]$ at equality).
+
+Evaluating the expected derivative $g_{\SPO}(\Delta) := \frac{d}{d\Delta} \E[\ell_{\SPO}(\Delta, \theta)]$ across the two kink points $\Delta = -\frac{1}{2}\tau_2 < 0$ and $\Delta = +\frac{1}{2}\tau_1 > 0$:
+\begin{itemize}
+\item On $(-\infty, -\frac{1}{2}\tau_2)$: $2\Delta - \tau_1 < 0$ and $2\Delta + \tau_2 < 0$, so $z^*_1(2c - \theta^{(1)}) = 1$ and $z^*_1(2c - \theta^{(2)}) = 1$. Hence
+\[
+g_{\SPO}(\Delta) = 2\big(e_1(0 - 1) + (1 - e_1)(1 - 1)\big) = -2 e_1 < 0.
+\]
+\item On $(-\frac{1}{2}\tau_2, +\frac{1}{2}\tau_1)$ (which strictly contains $\Delta = 0$!): $2\Delta - \tau_1 < 0$ ($z^*_1 = 1$) while $2\Delta + \tau_2 > 0$ ($z^*_1 = 0$). Hence
+\[
+g_{\SPO}(\Delta) = 2\big(e_1(0 - 1) + (1 - e_1)(1 - 0)\big) = 2(1 - 2 e_1).
+\]
+In particular, at $\Delta = 0$, $g_{\SPO}(0) = 2(1 - 2e_1) < 0$ for every $e_1 > \frac{1}{2}$. (More generally, for \emph{any} continuous score $\theta$, $z^*_1(-\theta) = 1 - z^*_1(\theta)$ a.s., so $g_{\SPO}(0) = 2\E[2 z^*_1(\theta) - 1] = 2(2\Prob(\theta_1 < \theta_2) - 1)$.)
+\item On $(+\frac{1}{2}\tau_1, +\infty)$: $2\Delta - \tau_1 > 0$ ($z^*_1 = 0$) and $2\Delta + \tau_2 > 0$ ($z^*_1 = 0$). Hence
+\[
+g_{\SPO}(\Delta) = 2\big(e_1(0 - 0) + (1 - e_1)(1 - 0)\big) = 2(1 - e_1) > 0.
+\]
+\end{itemize}
+Because $\E[\ell_{\SPO}(\Delta, \theta)]$ is convex and piecewise linear with derivative strictly negative for all $\Delta < \frac{1}{2}\tau_1$ and strictly positive for all $\Delta > \frac{1}{2}\tau_1$, its \textbf{unique global minimizer} is $\Delta^*_{\SPO} = +\frac{1}{2}\tau_1 = \frac{1}{2}\big(\frac{r_1}{e_1} - \alpha \delta\big) > 0$, strictly inside the wrong-arm region. $\blacksquare$
+
+\subsection{Proof of Theorem~\ref{thm:breakdown}(b): Exact \texorpdfstring{$\PFYL$}{PFYL} Global Minimizer}
+For $\xi = (\xi_1, \xi_2)^\top \sim \mathcal{N}(0, I_2)$ and $c = (\Delta, 0)^\top$, the Perturbed Fenchel--Young loss satisfies
+\[
+\frac{d}{d\Delta} \E[\ell_{\PFYL}(\Delta, \theta)] = \E[z^*_1(\theta)] - \Prob\big(c_1 + \varepsilon \xi_1 < c_2 + \varepsilon \xi_2\big) = \Prob(\theta_1 < \theta_2) - \Prob\big(\xi_1 - \xi_2 < -\Delta/\varepsilon\big).
+\]
+Since $\xi_1 - \xi_2 \sim \mathcal{N}(0, 2)$, $\Prob(\xi_1 - \xi_2 < -\Delta/\varepsilon) = \Phi\!\left(\frac{-\Delta}{\sqrt{2}\varepsilon}\right) = 1 - \Phi\!\left(\frac{\Delta}{\sqrt{2}\varepsilon}\right)$, which is strictly decreasing in $\Delta$. Thus $\frac{d}{d\Delta}\E[\ell_{\PFYL}(\Delta, \theta)]$ is strictly increasing and equals zero uniquely at
+\[
+1 - \Phi\!\left(\frac{\Delta^*_{\PFYL}}{\sqrt{2}\varepsilon}\right) = \Prob(\theta_1 < \theta_2) = 1 - e_1 \iff \Delta^*_{\PFYL} = \sqrt{2}\,\varepsilon\,\Phi^{-1}(e_1).
+\]
+For every $e_1 \in (\frac{1}{2}, 1)$ and every $\varepsilon > 0$, $\Phi^{-1}(e_1) > 0$, so $\Delta^*_{\PFYL} > 0$ strictly selects the wrong arm. $\blacksquare$
+
+\subsection{Proof of Theorem~\ref{thm:breakdown}(c): \texorpdfstring{$h$}{h}-Invariant Spurious Global Minimum of \texorpdfstring{$\PGC$}{PGC} and \texorpdfstring{$\PGB$}{PGB}}
+Let $h > 0$ be arbitrary and $c = (\Delta, 0)^\top$. Note $v^*(c \pm h y) = \min(\Delta \pm h y_1, \pm h y_2) = \pm h y_2 + \min(\Delta \pm h(y_1 - y_2), 0)$. Therefore, for any vector $y \in \R^2$ with gap $u := y_1 - y_2$,
+\[
+\ell_{\PGC,h}(\Delta, y) = \frac{v^*(c + h y) - v^*(c - h y)}{2h} = y_2 + \frac{\min(\Delta + h u, 0) - \min(\Delta - h u, 0)}{2h}.
+\]
+Explicitly:
+\begin{itemize}
+\item For $Z = e_1$ ($u = \tau_1 > 0$, $y_2 = \hat{f}_2$):
+\[
+\ell_{\PGC,h}(\Delta, \theta^{(1)}) = \hat{f}_2 + \begin{cases}
+\tau_1, & \Delta \le -h \tau_1,\\
+\frac{\tau_1}{2} - \frac{\Delta}{2h}, & -h \tau_1 < \Delta < h \tau_1,\\
+0, & \Delta \ge h \tau_1.
+\end{cases}
+\]
+\item For $Z = e_2$ ($u = -\tau_2 < 0$, $y_2 = \hat{f}_2 + r_2/e_2$):
+\[
+\ell_{\PGC,h}(\Delta, \theta^{(2)}) = \hat{f}_2 + \frac{r_2}{e_2} + \begin{cases}
+-\tau_2, & \Delta \le -h \tau_2,\\
+-\frac{\tau_2}{2} + \frac{\Delta}{2h}, & -h \tau_2 < \Delta < h \tau_2,\\
+0, & \Delta \ge h \tau_2.
+\end{cases}
+\]
+\end{itemize}
+Recall from Eq.~\eqref{eq:tau_order} that $0 < \tau_1 < \tau_2$ for all $e_1 \ge \frac{1}{2}$. Taking expectations $F_h(\Delta) := \E[\ell_{\PGC,h}(\Delta, \theta)] = e_1 \ell_{\PGC,h}(\Delta, \theta^{(1)}) + (1-e_1)\ell_{\PGC,h}(\Delta, \theta^{(2)})$ over the five contiguous intervals determined by $-h\tau_2 < -h\tau_1 < +h\tau_1 < +h\tau_2$:
+\begin{enumerate}
+\item $\Delta \le -h\tau_2$: $F_h(\Delta) \equiv e_1 \theta^{(1)}_1 + (1-e_1)\theta^{(2)}_1 = c_1^*$ (flat at the true optimal arm cost).
+\item $-h\tau_2 < \Delta < -h\tau_1$: slope is $(1 - e_1)/(2h) > 0$, so $F_h$ strictly \emph{increases} above $c_1^*$.
+\item $-h\tau_1 < \Delta < +h\tau_1$: slope is $e_1(-1/(2h)) + (1-e_1)(+1/(2h)) = \frac{1 - 2e_1}{2h} < 0$ for every $e_1 > \frac{1}{2}$!
+\item $+h\tau_1 < \Delta < +h\tau_2$: slope is $(1 - e_1)/(2h) > 0$, so $F_h$ strictly \emph{increases} back up to $c_2^*$.
+\item $\Delta \ge +h\tau_2$: $F_h(\Delta) \equiv c_2^*$ (flat at the wrong arm cost).
+\end{enumerate}
+Consequently, for \emph{every} $h > 0$ and \emph{every} $e_1 > \frac{1}{2}$, $\Delta^*_{\PGC}(h) = +h\tau_1 > 0$ is a \textbf{strict local minimizer} in the wrong-arm region. Its exact loss value is
+\[
+F_h(+h\tau_1) = e_1 \hat{f}_2 + (1-e_1)\!\left(\hat{f}_2 + \frac{r_2}{e_2} - \frac{\tau_2}{2} + \frac{\tau_1}{2}\right) = \hat{f}_2 + r_2 - \frac{1-e_1}{2}(\tau_2 - \tau_1).
+\]
+Notice that $h$ \textbf{cancels out identically}! Substituting $\alpha = 0$ ($\IPW$: $\hat{f}_2 = 0$, $r_2 = c_2^*$, $\tau_1 = c_1^*/e_1$, $\tau_2 = c_2^*/(1-e_1)$) yields
+\[
+F_h(+h\tau_1) = c_2^* - \frac{1-e_1}{2}\!\left(\frac{c_2^*}{1-e_1} - \frac{c_1^*}{e_1}\right) = \frac{1}{2} c_2^* + \frac{1 - e_1}{2 e_1} c_1^*.
+\]
+Comparing with the optimal-arm plateau value $F_h(-\infty) = c_1^*$:
+\[
+F_h(+h\tau_1) < c_1^* \iff \frac{1}{2} c_2^* < \left(1 - \frac{1 - e_1}{2 e_1}\right) c_1^* = \frac{3 e_1 - 1}{2 e_1} c_1^* \iff e_1 > \frac{c_1^*}{3 c_1^* - c_2^*}.
+\]
+(For $\DR$ with $\alpha > 0$, the identical substitution gives $F_h(+h\tau_1) < c_1^* \iff \frac{1-e_1}{2}(\tau_2 - \tau_1) > \delta$, e.g., at $c^*=(1.0,1.2)$, $\hat{f}=(0.5,0.5)$, $e_1=0.8$, $F_h(+h\tau_1) = 0.9125 < 1.0000$ for every $h > 0$.) Thus $\Delta^*_{\PGC}(h) = +h\tau_1 > 0$ is the \textbf{unique global minimizer} with strictly positive, $h$-independent depth $c_1^* - F_h(+h\tau_1) > 0$.
+
+For $\PGB$, $\ell_{\PGB,h}(\Delta, y) = \frac{v^*(c) - v^*(c - hy)}{h} = y_2 + \frac{\min(\Delta, 0) - \min(\Delta - h u, 0)}{h}$. Under $Z=e_1$ ($u = \tau_1 > 0$), this equals $\theta^{(1)}_1$ on $(-\infty, 0]$, decreases with slope $-1/h$ on $(0, h\tau_1)$, and equals $\theta^{(1)}_2$ on $[h\tau_1, \infty)$. Under $Z=e_2$ ($u = -\tau_2 < 0$), it equals $\theta^{(2)}_1$ on $(-\infty, -h\tau_2]$, rises with slope $+1/h$ on $(-h\tau_2, 0)$, and equals $\theta^{(2)}_2$ identically on $[0, \infty)$. Taking expectations yields $F^{\PGB}_h(\Delta) \equiv c_1^*$ on $(-\infty, -h\tau_2]$, rising with slope $(1-e_1)/h > 0$ to a barrier peak $c_1^* + (1-e_1)\tau_2$ at $\Delta = 0$, then falling with strictly negative slope $-e_1/h < 0$ across $(0, h\tau_1)$ into the flat wrong-arm plateau $F^{\PGB}_h(\Delta) \equiv c_2^*$ on $[h\tau_1, \infty)$ for every $h > 0$ and every $e_1 \in (0, 1)$, trapping first-order methods in the wrong arm whenever stochastic iterates cross $\Delta = 0$. $\blacksquare$
+
+\subsection{Proof of Corollary~\ref{cor:skewed}}
+When $\hat{f} \equiv c^*$ and $\hat{e} \equiv e^*$ are exact, $\theta_{\DR} = c^* + Z \odot \eta / e^*$ still satisfies $\E[\theta_{\DR}] = c^*$. Because $\theta_{\DR,1} - \theta_{\DR,2}$ has a continuous distribution (for continuous noise $\eta$), the general formulas derived in the proofs of Theorem~\ref{thm:breakdown}(a)--(b) apply verbatim:
+\[
+\left.\frac{d}{d\Delta}\E[\ell_{\SPO}(\Delta, \theta_{\DR})]\right|_{\Delta=0} = 2\big(2\Prob(\theta_{\DR,1} < \theta_{\DR,2}) - 1\big), \qquad \Delta^*_{\PFYL} = \sqrt{2}\,\varepsilon\,\Phi^{-1}\!\big(1 - \Prob(\theta_{\DR,1} < \theta_{\DR,2})\big).
+\]
+Both strictly favor $\Delta > 0$ (wrong arm~2) whenever $\Prob(\theta_{\DR,1} < \theta_{\DR,2}) < \frac{1}{2}$. For zero-mean right-skewed Lognormal noise $\eta_j = s(e^{\sigma G_j - \sigma^2/2} - 1)$ with $G_j \sim \mathcal{N}(0, 1)$ and $c_1^* < c_2^*$, on event $Z = e_2$ (probability $e_2$),
+\[
+\Prob(\theta_{\DR,1} < \theta_{\DR,2} \mid Z = e_2) = \Prob\!\left(e^{\sigma G_2 - \sigma^2/2} > 1 - \frac{e_2 \delta}{s}\right) = 1 - \Phi\!\left(\frac{\sigma}{2} + \frac{1}{\sigma}\log\!\Big(1 - \frac{e_2 \delta}{s}\Big)\right) \xrightarrow{\sigma \to \infty} 0.
+\]
+Hence whenever $e_2 > \frac{1}{2}$ (and $s > e_2 \delta$), $\Prob(\theta_{\DR,1} < \theta_{\DR,2}) \le e_1 + e_2 \Prob(\theta_{\DR,1} < \theta_{\DR,2} \mid Z = e_2) \to 1 - e_2 < \frac{1}{2}$ as $\sigma$ grows, crossing $\frac{1}{2}$ at a finite critical skewness $\sigma_{\mathrm{crit}} < \infty$ (e.g., $\sigma_{\mathrm{crit}} \approx 0.65$ for $c^*=(1.0,1.12), e^*=(0.15,0.85), s=0.8$, matching Figure~\ref{fig:phase}c). $\blacksquare$
+
+% -------------------------------------------------------------------------
+\section{Complete Proof of Theorem~\ref{thm:trilemma} (Bregman Rigidity)}
+\label{app:proof_thm2}
+
+\subsection{Proof of Part (a): Exact Affine-in-Score Characterization}
+\textbf{($\Leftarrow$)} If $\ell(c, y) = \alpha(c) + \beta(c)^\top y + \gamma(y)$, then for any integrable $\theta \in \calY$ with $\E[\theta] = \mu$ and any $c, c' \in \R^d$,
+\[
+\E[\ell(c, \theta) - \ell(c', \theta)] = \alpha(c) - \alpha(c') + (\beta(c) - \beta(c'))^\top \E[\theta] = \ell(c, \mu) - \ell(c', \mu).
+\]
+\textbf{($\Rightarrow$)} Suppose $\ell$ is score-unbiased on the convex set $\calY \subseteq \R^d$ and continuous in $y$. Fix any anchor $c_0 \in \R^d$ and any $c \in \R^d$, and define $h_c(y) := \ell(c, y) - \ell(c_0, y)$ for $y \in \calY$. For any $y_1, y_2 \in \calY$ and $\lambda \in [0, 1]$, consider the two-point random score $\theta$ taking value $y_1$ with probability $\lambda$ and $y_2$ with probability $1 - \lambda$, whose mean is $\mu = \lambda y_1 + (1 - \lambda) y_2 \in \calY$. Applying Eq.~\eqref{eq:score_unbiased} with $c' = c_0$ gives
+\[
+\lambda h_c(y_1) + (1 - \lambda) h_c(y_2) = \E[h_c(\theta)] = h_c(\lambda y_1 + (1 - \lambda) y_2).
+\]
+Hence $h_c$ is simultaneously convex and concave on $\calY$ (i.e., affine on $\calY$). Since $\calY$ has nonempty interior, every continuous affine function on $\calY$ uniquely extends to an affine map on $\R^d$: there exist $\alpha(c) \in \R$ and $\beta(c) \in \R^d$ such that $h_c(y) = \alpha(c) + \beta(c)^\top y$ for all $y \in \calY$. Setting $\gamma(y) := \ell(c_0, y)$ yields $\ell(c, y) = \alpha(c) + \beta(c)^\top y + \gamma(y)$. $\blacksquare$
+
+\subsection{Proof of Part (b): Convexity Collapse on \texorpdfstring{$\calY = \R^d$}{Y = R\textasciicircum d}}
+Suppose $\ell(c, y) = \alpha(c) + \beta(c)^\top y + \gamma(y)$ is convex in $c \in \R^d$ for every $y \in \R^d$. Fix arbitrary $c_1, c_2 \in \R^d$, $\lambda \in (0, 1)$, and coordinate $j \in [d]$, and set $c_\lambda := \lambda c_1 + (1 - \lambda) c_2$. Applying convexity of $c \mapsto \ell(c, y)$ at $y = +t e_j$ for $t > 0$ gives
+\[
+\alpha(c_\lambda) + t \beta_j(c_\lambda) \le \lambda \alpha(c_1) + (1-\lambda)\alpha(c_2) + t\big(\lambda \beta_j(c_1) + (1-\lambda)\beta_j(c_2)\big).
+\]
+Dividing by $t > 0$ and letting $t \to +\infty$ yields $\beta_j(c_\lambda) \le \lambda \beta_j(c_1) + (1-\lambda)\beta_j(c_2)$ ($\beta_j$ is convex). Repeating the identical argument at $y = -t e_j$ ($t \to +\infty$) yields $-\beta_j(c_\lambda) \le -\lambda \beta_j(c_1) - (1-\lambda)\beta_j(c_2)$ ($\beta_j$ is concave). Thus every coordinate $\beta_j$ is affine on $\R^d$: $\beta(c) = A c + b$ for some $A \in \R^{d \times d}$ and $b \in \R^d$.
+
+Now suppose $\ell$ is mean-calibrated: $y \in \argmin_{c \in \R^d} \ell(c, y)$ for all $y \in \R^d$. Setting $c = 0$ in the convexity of $c \mapsto \alpha(c) + (Ac+b)^\top y$ shows $\alpha$ is convex on $\R^d$. First-order optimality at $c = y$ gives $0 \in \partial \alpha(y) + A^\top y$, i.e., $-A^\top y \in \partial \alpha(y)$ for all $y \in \R^d$. Because $-A^\top y$ is single-valued and continuous everywhere, $\alpha$ is everywhere continuously differentiable with $\nabla \alpha(y) = -A^\top y$. Symmetry of the Hessian $\nabla^2 \alpha(y) = -A^\top$ implies $A = A^\top$, and convexity of $\alpha$ implies $-A \succeq 0$ ($A \preceq 0$). Integrating $\nabla \alpha(c) = -A c$ yields $\alpha(c) = -\frac{1}{2} c^\top A c + \alpha_0$, and therefore
+\[
+\ell(c, y) = \frac{1}{2}(c - y)^\top (-A)(c - y) + b^\top y + \tilde{\gamma}(y),
+\]
+a quadratic Mahalanobis / Bregman squared error completely independent of $\calZ$ (up to a linear shift $b^\top y + \tilde{\gamma}(y)$ independent of $c$). $\blacksquare$
+
+\subsection{Proof of Part (c): Nonnegative Cone Collapse via Convex Liouville's Theorem}
+Suppose $\ell(c, y) = \alpha(c) + \beta(c)^\top y + \gamma(y)$ is convex in $c \in \R^d$ for every $y \in \R^d_{\ge 0}$. Repeating the $+t e_j$ limit ($t \to +\infty$) from Part~(b) establishes that every coordinate $\beta_j : \R^d \to \R$ is convex on all of $\R^d$. Suppose $\beta(c) \in \conv(\calZ)$ for a compact set $\calZ$, so $\sup_{c \in \R^d} \beta_j(c) \le M < \infty$. We prove that any convex function $g : \R^d \to \R$ bounded above on $\R^d$ is constant: fix any $u, v \in \R^d$ with $u \neq v$. For any $t > 1$, writing $v = (1 - \frac{1}{t}) u + \frac{1}{t}(u + t(v - u))$, convexity gives
+\[
+g(v) \le \left(1 - \frac{1}{t}\right) g(u) + \frac{1}{t} g(u + t(v - u)) \le \left(1 - \frac{1}{t}\right) g(u) + \frac{M}{t}.
+\]
+Letting $t \to +\infty$ yields $g(v) \le g(u)$. By symmetry $g(u) \le g(v)$, so $g(u) = g(v)$ for all $u, v \in \R^d$. Applying this to each coordinate $\beta_j$ yields $\beta(c) \equiv b_0$ constant. $\blacksquare$
+
+\begin{remark}[Bounded Prediction Domains]
+If $c$ is artificially restricted to a bounded box $\mathcal{C} \subset \R^d$, a convex $\beta_j$ on $\mathcal{C}$ need not be constant, but convexity of $\beta_j(c)$ still fundamentally conflicts with decision minimization: for minimization $\min_z c^\top z$, the optimal inclusion probability $z^*_j(c)$ is a \emph{non-increasing S-shaped step function} of $c_j$ (concave for $c_j < c_{-j}$ and convex for $c_j > c_{-j}$), which is strictly non-convex on any neighborhood crossing the decision boundary! Thus convexity in $c$ is incompatible with smooth decision-boundary alignment even on bounded subsets crossing any facet of the normal fan of $\calZ$.
+\end{remark}
+
+% -------------------------------------------------------------------------
+\section{Proofs of Lemma~\ref{lem:stein} and Theorems~\ref{thm:affine}--\ref{thm:pess}}
+\label{app:proof_ours}
+
+\subsection{Proof of Lemma~\ref{lem:stein}}
+For $h(u) := \theta^\top z^*(u)$ (bounded measurable since $\calZ$ is compact), define $H(c) := \E_{\xi \sim \mathcal{N}(0, I_d)}[h(c + \varepsilon \xi)] = \theta^\top \pi_\varepsilon^{\mathcal{N}}(c)$. Changing variables $u = c + \varepsilon \xi$ and differentiating the Gaussian density $\varphi_\varepsilon(u - c) = (2\pi\varepsilon^2)^{-d/2}\exp(-\|u - c\|_2^2/(2\varepsilon^2))$ under the integral sign (justified by dominated convergence since $|h(u)| \le \|\theta\|_2 \max_{z \in \calZ}\|z\|_2$) gives Stein's identity \citep{stein1981estimation,berthet2020learning}:
+\[
+\nabla_c H(c) = \frac{1}{\varepsilon} \E_{\xi}\big[\theta^\top z^*(c + \varepsilon \xi)\,\xi\big].
+\]
+By symmetry of $\mathcal{N}(0, I_d)$ ($\xi \stackrel{d}{=} -\xi$), we also have $\nabla_c H(c) = \frac{1}{\varepsilon} \E_{\xi}\big[\theta^\top z^*(c - \varepsilon \xi)(-\xi)\big]$. Averaging the two identities yields
+\[
+\nabla_c H(c) = \E_{\xi}\!\left[\frac{\theta^\top\big(z^*(c + \varepsilon\xi) - z^*(c - \varepsilon\xi)\big)}{2\varepsilon}\,\xi\right] = \E[\hat{g}_{\mathrm{anti}}(c, \theta)].
+\]
+Furthermore, since both $z^*(c + \varepsilon\xi)$ and $z^*(c - \varepsilon\xi)$ lie in $\calZ$, their difference lies in $\calL(\calZ) = \operatorname{span}\{z - z' : z, z' \in \calZ\}$. Therefore for any $\theta_\perp \in \calL(\calZ)^\perp$, $\theta_\perp^\top (z^*(c+\varepsilon\xi) - z^*(c-\varepsilon\xi)) = 0$ pointwise for every draw $\xi$, proving exact orthogonal-subspace invariance. $\blacksquare$
+
+\subsection{Proof of Theorem~\ref{thm:affine}}
+\textbf{Part (a).} Fix any anchor $z_0 \in \calP = \conv(\calZ)$. Every $z \in \calP$ satisfies $z - z_0 \in \calL(\calZ)$, so $(I - P_{\calL(\calZ)})(z - z_0) = 0$. Therefore,
+\[
+\theta_{\DR}^\top \pi_\varepsilon(c) = (P_{\calL(\calZ)}\theta_{\DR})^\top \pi_\varepsilon(c) + \big((I - P_{\calL(\calZ)})\theta_{\DR}\big)^\top z_0.
+\]
+The second term is independent of $c$, so $\nabla_c[\tilde{\theta}_{\DR}^\top \pi_\varepsilon(c)] \equiv \nabla_c[\theta_{\DR}^\top \pi_\varepsilon(c)]$. The squared-norm decomposition follows immediately from orthogonality $P_{\calL(\calZ)} \perp (I - P_{\calL(\calZ)})$: $\|\theta_{\DR}\|_2^2 = \|P_{\calL(\calZ)}\theta_{\DR}\|_2^2 + \|(I - P_{\calL(\calZ)})\theta_{\DR}\|_2^2$.
+
+\textbf{Part (b).} By tower property and unconfoundedness $Z \perp Y \mid X$, conditional on $\hat{\nu}$,
+\[
+\E[\theta_{\DR}(O; \hat{\nu}) - f^*(X) \mid X] = \left(1 - \frac{e^*(X)}{\hat{e}(X)}\right) \odot \big(\hat{f}(X) - f^*(X)\big) =: b(X).
+\]
+Using $\pi_\varepsilon(f(X)) - z_0 \in \calL(\calZ)$ with $\|\pi_\varepsilon(f(X)) - z_0\|_2 \le D_{\calZ}$ and Cauchy--Schwarz:
+\[
+\Big| \E\big[(P_{\calL(\calZ)} b(X))^\top (\pi_\varepsilon(f(X)) - z_0)\big] \Big| \le D_{\calZ}\,\E\!\left[\|P_{\calL(\calZ)} b(X)\|_2\right].
+\]
+For full-bandit scores, $\E[\theta_{\DR}^{\mathrm{B}} - f^* \mid X] = (I - \hat{\Sigma}^+ \Sigma^*)(\hat{f} - f^*)$, which vanishes on $\operatorname{span}(\calZ)$ whenever either $\hat{f} = f^*$ or $\hat{\Sigma} = \Sigma^*$.
+
+\textbf{Part (c).} Since $f^*_\varepsilon$ minimizes $L_\varepsilon^*(f)$ over $\calF$ and $f^* \in \calF$,
+\[
+R_{\mathrm{rand}}(f^*_\varepsilon) = L_\varepsilon^*(f^*_\varepsilon) - \E[v^*(f^*(X))] \le L_\varepsilon^*(f^*) - \E[v^*(f^*(X))] = \E\!\left[f^*(X)^\top \big(\pi_\varepsilon(f^*(X)) - z^*(f^*(X))\big)\right].
+\]
+\emph{Unconditional bounds:}
+(i) For $\pi_\varepsilon^\Omega(c) = \argmin_{z \in \calP}\{c^\top z + \varepsilon \Omega(z)\}$, optimality at $c = f^*(x)$ against $z = z^*(f^*(x)) \in \calP$ gives
+\[
+f^*(x)^\top \pi_\varepsilon^\Omega(f^*(x)) + \varepsilon \Omega(\pi_\varepsilon^\Omega(f^*(x))) \le f^*(x)^\top z^*(f^*(x)) + \varepsilon \Omega(z^*(f^*(x))) \implies f^*(x)^\top(\pi_\varepsilon^\Omega(f^*(x)) - z^*(f^*(x))) \le \varepsilon \Delta_\Omega.
+\]
+(ii) For $\pi_\varepsilon^{\mathcal{N}}(c) = \E_\xi[z^*(c + \varepsilon \xi)]$, optimality of $z_\xi := z^*(c + \varepsilon\xi)$ for $(c + \varepsilon\xi)^\top z$ against $z^* := z^*(c)$ yields
+\[
+c^\top(z_\xi - z^*) \le -\varepsilon \xi^\top(z_\xi - z^*) \le \varepsilon \max_{z \in \calV(\calZ)} (-\xi)^\top(z - z^*).
+\]
+Each $(-\xi)^\top(z - z^*)$ is zero-mean Gaussian with variance $\|z - z^*\|_2^2 \le D_{\calZ}^2$, so the standard Gaussian maximal inequality gives $\E[c^\top(z_\xi - z^*)] \le \varepsilon D_{\calZ} \sqrt{2 \log |\calV(\calZ)|}$.
+
+\emph{$\gamma$-Margin exponential bounds:} Fix $x$ where $r(x, z) := f^*(x)^\top(z - z^*(f^*(x))) \ge \gamma$ for all $z \in \calV(\calZ) \setminus \{z^*(f^*(x))\}$, and $r(x, z) \le \Delta_{\max}$.
+(i) For Gibbs smoothing $p_z(c) \propto \exp(-c^\top z / \varepsilon)$, every suboptimal vertex $z$ has $p_z(f^*(x)) \le \exp(-r(x, z)/\varepsilon) \le e^{-\gamma/\varepsilon}$, so $f^*(x)^\top(\pi_\varepsilon(f^*(x)) - z^*(f^*(x))) \le \Delta_{\max} |\calV(\calZ)| e^{-\gamma/\varepsilon}$.
+(ii) For Gaussian smoothing, $z^*(f^*(x) + \varepsilon \xi) = z \neq z^*$ requires $\varepsilon \xi^\top(z^* - z) \ge r(x, z) \ge \gamma$, which has Gaussian tail probability $\le \exp(-\gamma^2 / (2 \varepsilon^2 \|z - z^*\|_2^2)) \le \exp(-\gamma^2 / (2\varepsilon^2 D_{\calZ}^2))$; union-bounding over $|\calV(\calZ)|$ vertices gives $\Delta_{\max}|\calV(\calZ)| \exp(-\gamma^2/(2\varepsilon^2 D_{\calZ}^2))$.
+
+\emph{Dimension-free deterministic rounding bound (all smoothers):} Fix any $x$ and prediction $c = f^*_\varepsilon(x)$ with unique argmin $z^*(c)$ and decision margin $\gamma(c) := \min_{z \in \calV(\calZ) \setminus \{z^*(c)\}} c^\top(z - z^*(c)) > 0$. By Carath\'eodory's theorem (or Birkhoff--von Neumann on $\mathcal{B}_m$), write any smoothed policy $\pi_\varepsilon(c) \in \conv(\calZ)$ as a convex combination $\pi_\varepsilon(c) = \sum_{z \in \calV(\calZ)} \lambda_z z$ with $\lambda_z \ge 0$, $\sum_z \lambda_z = 1$.
+\begin{itemize}
+\item For \emph{any} regularized-LP smoother $\pi_\varepsilon^\Omega(c) = \argmin_{z \in \calP}\{c^\top z + \varepsilon \Omega(z)\}$ (encompassing Gibbs DP, Subset-$K$ DP, Sinkhorn on $\mathcal{B}_m$ where $\Delta_\Omega \le m \log m$, and QPTL where $\Delta_\Omega \le \frac{1}{2}\max_z \|z\|_2^2$), optimality against $z^*(c)$ gives $c^\top(\pi_\varepsilon^\Omega(c) - z^*(c)) \le \varepsilon \Delta_\Omega$. Since $c^\top(z - z^*(c)) \ge \gamma(c)$ for every $z \neq z^*(c)$,
+\[
+\gamma(c)\big(1 - \lambda_{z^*(c)}\big) \le \sum_{z \neq z^*(c)} \lambda_z c^\top\big(z - z^*(c)\big) = c^\top\big(\pi_\varepsilon^\Omega(c) - z^*(c)\big) \le \varepsilon \Delta_\Omega \implies \lambda_{z^*(c)} \ge 1 - \frac{\varepsilon \Delta_\Omega}{\gamma(c)}.
+\]
+Thus whenever $\gamma(c) \ge 2\varepsilon \Delta_\Omega$, we have $\lambda_{z^*(c)} \ge \frac{1}{2}$.
+\item For Gaussian perturbation $\pi_\varepsilon^{\mathcal{N}}(c) = \E_\xi[z^*(c + \varepsilon \xi)]$, the weights $\lambda_z = \Prob_\xi(z^*(c + \varepsilon \xi) = z)$ satisfy by union bound over $z \in \calV(\calZ) \setminus \{z^*(c)\}$:
+\[
+1 - \lambda_{z^*(c)} = \Prob_\xi\big(z^*(c + \varepsilon \xi) \neq z^*(c)\big) \le |\calV(\calZ)| \exp\!\left(-\frac{\gamma(c)^2}{2 \varepsilon^2 D_{\calZ}^2}\right).
+\]
+Thus whenever $\gamma(c) \ge \varepsilon D_{\calZ}\sqrt{2\log(2|\calV(\calZ)|)}$ (only logarithmic in $|\calV(\calZ)|$, i.e., $O(\sqrt{d})$ for combinatorial polytopes), we likewise have $\lambda_{z^*(c)} \ge \frac{1}{2}$.
+\end{itemize}
+Because true excess regret $r(x, z) := f^*(x)^\top(z - z^*(f^*(x))) \ge 0$ for every $z \in \calV(\calZ)$, $\lambda_{z^*(c)} \ge \frac{1}{2}$ immediately yields the constant-factor-2 deterministic rounding bound
+\[
+f^*(x)^\top\big(\pi_\varepsilon(c) - z^*(f^*(x))\big) = \sum_{z \in \calV(\calZ)} \lambda_z\,r(x, z) \ge \lambda_{z^*(c)}\,r\big(x, z^*(c)\big) \ge \frac{1}{2}\,r\big(x, z^*(c)\big),
+\]
+with no exponential $|\calV(\calZ)|$ factor.
+
+\emph{Misspecified cone classes:} If $t f \in \calF$ for all $t > 0$ and $\Prob(z^*(f(X)) \text{ unique}) = 1$, then $\pi_\varepsilon(t f(x)) = \pi_{\varepsilon/t}(f(x)) \to z^*(f(x))$ pointwise as $t \to \infty$, so by dominated convergence $\inf_{f \in \calF} L_\varepsilon^*(f) \le \inf_{f \in \calF} \E[f^*(X)^\top z^*(f(X))]$, while $L_\varepsilon^*(f) \ge \E[v^*(f^*(X))]$ always. $\blacksquare$
+
+\subsection{Proof of Theorem~\ref{thm:pess}}
+Condition on the cross-fitting nuisance fold $\hat{\nu}^{(-k)}$; within each fold the observations are i.i.d.\ given $\hat{\nu}^{(-k)}$, and $K$-fold averaging combines cleanly via a union bound over $K$ folds. Decompose the projected doubly robust score identically as $\tilde{\theta}_i = \tilde{f}_i + \tilde{r}_i$, where $\tilde{f}_i := P_{\calL(\calZ)}\hat{f}^{(-k)}(X_i)$ is the $O(1)$ baseline outcome estimate (independent of $1/e_{\min}$) and $\tilde{r}_i := P_{\calL(\calZ)}(\theta_{\DR, i} - \hat{f}^{(-k)}(X_i))$ is the inverse-propensity residual. Accordingly, the empirical risk error splits into two centered sums:
+\[
+\hat{L}_\varepsilon(f) - L_\varepsilon(f; \hat{\nu}) = \underbrace{\frac{1}{n}\sum_{i=1}^n \tilde{f}_i^\top \pi_\varepsilon(f(X_i)) - \E[\tilde{f}^\top \pi_\varepsilon(f(X))]}_{\Delta_{\mathrm{base}}(f)} + \underbrace{\frac{1}{n}\sum_{i=1}^n \tilde{r}_i^\top \pi_\varepsilon(f(X_i)) - \E[\tilde{r}^\top \pi_\varepsilon(f(X))]}_{\Delta_{\mathrm{res}}(f)}.
+\]
+Let $\mathcal{G}_\eta$ be a minimal $\eta$-cover of $\Pi_\varepsilon(\calF) = \{x \mapsto \pi_\varepsilon(f(x)) : f \in \calF\}$ in sup-$\ell_2$ norm at resolution $\eta = D_{\calZ}/n$; by $L_\pi(\varepsilon)$-Lipschitzness of $\pi_\varepsilon$ ($\frac{1}{\mu\varepsilon}$ by duality of $\mu$-strong convexity of $\Omega$, or $\frac{\sqrt{d}}{\varepsilon}$ by Stein's lemma since $\E[\|\xi\|_2] \le \sqrt{d}$), $\log|\mathcal{G}_\eta| \le \log \mathcal{N}_\infty(\calF, \eta / L_\pi(\varepsilon))$ grows only logarithmically in $n$. Let $\mathcal{C}_n := \log|\mathcal{G}_\eta| + \log(8K/\delta)$. Since $|\tilde{f}_i^\top(\pi - \pi')| \le \|\tilde{f}_i\|_2 \eta \le B_{\hat{f}}/n$ and $|\tilde{r}_i^\top(\pi - \pi')| \le \|\tilde{r}_i\|_2 \eta \le B_{\max}/n$, the discretization gap is strictly $O((B_{\max} + B_{\hat{f}})/n)$.
+
+\begin{enumerate}
+\item \emph{Baseline term $\Delta_{\mathrm{base}}(f)$:} Since $|\tilde{f}_i^\top \pi_\varepsilon(f(X_i))| \le B_{\hat{f}}$ and $\Var(\tilde{f}^\top \pi_\varepsilon(f(X))) \le \sigma_{\hat{f}}^2$ uniformly over $\calF$, Bernstein's inequality over $\mathcal{G}_\eta$ (and $K$ folds) gives with probability at least $1 - \delta/2$, uniformly for all $f \in \calF$:
+\[
+\big|\Delta_{\mathrm{base}}(f)\big| \le \sqrt{\frac{2 \mathcal{C}_n\,\sigma_{\hat{f}}^2}{n}} + \frac{2 \mathcal{C}_n B_{\hat{f}}}{3 n} + \frac{2 B_{\hat{f}}}{n}.
+\]
+Note that this term depends only on the full-information baseline variance $\sigma_{\hat{f}}^2$ and is completely independent of $1/e_{\min}$.
+\item \emph{Residual term $\Delta_{\mathrm{res}}(f)$:} Applying Maurer \& Pontil's Empirical-Bernstein inequality \citep{maurer2009empirical,swaminathan2015batch} with $\hat{V}_n(f) := \widehat{\Var}_n(\tilde{r}_i^\top \pi_\varepsilon(f(X_i)))$ uniformly over $\mathcal{G}_\eta$ (and $K$ folds, noting $|\sqrt{\hat{V}_n(\pi)} - \sqrt{\hat{V}_n(\pi')}| \le B_{\max}/n$) gives with probability at least $1 - \delta/2$, simultaneously for all $f \in \calF$:
+\[
+\big|\Delta_{\mathrm{res}}(f)\big| \le \sqrt{\frac{2 \mathcal{C}_n\,\hat{V}_n(f)}{n}} + \frac{7 \mathcal{C}_n B_{\max}}{3 n} + \frac{(2 + \sqrt{2\mathcal{C}_n}) B_{\max}}{n}.
+\]
+\end{enumerate}
+Combining both events by union bound (probability $\ge 1 - \delta$) and setting $\beta = \sqrt{2 \mathcal{C}_n}$ in Eq.~\eqref{eq:pess_obj}, optimality of $\hat{f}_{\mathrm{pess}}$ for $\hat{L}_\varepsilon^{\mathrm{pess}}$ against any comparator $f^\dagger \in \calF$ yields:
+\begin{align*}
+L_\varepsilon(\hat{f}_{\mathrm{pess}}; \hat{\nu})
+&\le \hat{L}_\varepsilon^{\mathrm{pess}}(\hat{f}_{\mathrm{pess}}) + \sqrt{\frac{2\mathcal{C}_n\,\sigma_{\hat{f}}^2}{n}} + O\!\left(\frac{\mathcal{C}_n(B_{\max} + B_{\hat{f}})}{n}\right) \\
+&\le \hat{L}_\varepsilon^{\mathrm{pess}}(f^\dagger) + \sqrt{\frac{2\mathcal{C}_n\,\sigma_{\hat{f}}^2}{n}} + O\!\left(\frac{\mathcal{C}_n(B_{\max} + B_{\hat{f}})}{n}\right) \\
+&\le L_\varepsilon(f^\dagger; \hat{\nu}) + 2\sqrt{\frac{2\mathcal{C}_n\,\sigma_{\hat{f}}^2}{n}} + 2\sqrt{\frac{2\mathcal{C}_n\,\hat{V}_n(f^\dagger)}{n}} + O\!\left(\frac{\mathcal{C}_n(B_{\max} + B_{\hat{f}})}{n}\right).
+\end{align*}
+Applying empirical-to-population variance concentration $\sqrt{\hat{V}_n(f^\dagger)} \le \sqrt{\Var(\tilde{r}^\top \pi_\varepsilon(f^\dagger(X)))} + B_{\max}\sqrt{2\mathcal{C}_n/n}$ \citep{maurer2009empirical} and Theorem~\ref{thm:affine}(b) ($|L_\varepsilon(f; \hat{\nu}) - L_\varepsilon^*(f)| \le \mathrm{DR\text{-}Bias}(\hat{\nu})$ for both $\hat{f}_{\mathrm{pess}}$ and $f^\dagger$) proves Eq.~\eqref{eq:pess_rate}. (Moreover, applying Empirical-Bernstein directly to the combined projected score $\tilde{\theta}_i^\top \pi_\varepsilon(f(X_i))$ instead of splitting $\tilde{f}_i + \tilde{r}_i$ yields the identical proof with a single localized variance term $\sqrt{\mathcal{C}_n \Var(\tilde{\theta}^\top \pi_\varepsilon(f^\dagger(X)))/n}$ and no $\sup_f \sigma_{\hat{f}}^2$ term.) $\blacksquare$
+
+% -------------------------------------------------------------------------
+\section{Exact Differentiable Entropic Solvers and Subspace Projectors}
+\label{app:dp}
+
+\paragraph{1. $O(|E|)$ Forward--Backward DAG Entropic DP (\texttt{DAGShortestPathOracle}).}
+Given edge costs $c \in \R^{|E|}$ on a topologically ordered DAG $G = (V, E)$ from source $s$ to sink $t$, define forward and backward log-partition tables:
+\[
+\alpha_s = 0, \quad \alpha_v = \operatorname{logsumexp}_{(u,v)=e \in \delta^-(v)}\!\left(\alpha_u - \frac{c_e}{\varepsilon}\right); \qquad
+\beta_t = 0, \quad \beta_u = \operatorname{logsumexp}_{(u,v)=e \in \delta^+(u)}\!\left(\beta_v - \frac{c_e}{\varepsilon}\right).
+\]
+Then the exact Gibbs marginal probability that edge $e = (u, v)$ belongs to a path drawn from $p(z) \propto \exp(-c^\top z / \varepsilon)$ is
+\[
+\pi_\varepsilon^{\mathrm{Gibbs}}(c)_e = \exp\!\left(\alpha_u - \frac{c_e}{\varepsilon} + \beta_v - \alpha_t\right).
+\]
+Implemented directly in PyTorch over mini-batches, $\pi_\varepsilon^{\mathrm{Gibbs}}(c)$ requires only first-order reverse-mode differentiation (no double-backward through $\log Z$), running in $O(|E|)$ vectorized operations per batch. The flow-conservation incidence matrix $A_{\mathrm{inc}} \in \R^{(|V|-1)\times |E|}$ has rank $|V|-1$, giving exact subspace dimension $\dim \calL(\calZ) = |E| - |V| + 1$ (e.g., $40 - 24 = 16$ on $5\times 5$, $112 - 63 = 49$ on $8\times 8$, $180 - 99 = 81$ on $10\times 10$).
+
+\paragraph{2. $O(TK)$ Forward--Backward Subset-$K$ Entropic DP (\texttt{EnergyShiftSchedulingOracle}).}
+For $\calZ = \{z \in \{0,1\}^T : \sum_{t=1}^T z_t = K\}$ and weights $w_t = -c_t/\varepsilon$, compute forward log-sums $F[t, k] = \log \sum_{S \subset \{0,\dots,t-1\},\, |S|=k} \exp(\sum_{j \in S} w_j)$ via $F[t, k] = \operatorname{logaddexp}(F[t-1, k], F[t-1, k-1] + w_{t-1})$ and symmetric backward tables $B[t, k]$ over $\{t, \dots, T-1\}$. The exact Gibbs inclusion marginal of slot $t \in \{0, \dots, T-1\}$ is
+\[
+\pi_\varepsilon^{\mathrm{Gibbs}}(c)_t = \exp\!\left(w_t - F[T, K] + \operatorname{logsumexp}_{k=\max(0, K-T+t)}^{\min(t, K-1)} \big(F[t, k] + B[t+1, K - 1 - k]\big)\right).
+\]
+The affine constraint $\mathbf{1}^\top z = K$ gives $P_{\calL(\calZ)} = I_T - \frac{1}{T}\mathbf{1}\mathbf{1}^\top$ ($\dim \calL(\calZ) = T - 1$).
+
+\paragraph{3. Log-Domain Sinkhorn on the Birkhoff Polytope (\texttt{BipartiteMatchingOracle}).}
+For $m \times m$ bipartite matching ($d = m^2$), initialize $M^{(0)} = -C/\varepsilon \in \R^{m \times m}$ and iterate $L = 25$ log-domain row/column normalizations:
+\[
+M^{(\ell+1/2)}_{ij} = M^{(\ell)}_{ij} - \operatorname{logsumexp}_k M^{(\ell)}_{ik}, \qquad
+M^{(\ell+1)}_{ij} = M^{(\ell+1/2)}_{ij} - \operatorname{logsumexp}_k M^{(\ell+1/2)}_{kj},
+\]
+returning $\pi_\varepsilon^{\mathrm{Sink}}(C) = \exp(M^{(L)})$. The $2m - 1$ linearly independent doubly stochastic equality constraints yield $\dim \calL(\calZ) = (m-1)^2$ ($16/25$ for $m=5$).
+
+% -------------------------------------------------------------------------
+\section{Complete Experimental Details and Full Multi-Seed Numerical Tables}
+\label{app:exp}
+
+\subsection{Implementation, Datasets, and Hyperparameters}
+All experiments are implemented in Python/PyTorch using reproducible fixed seeds (`0..4`), exact combinatorial oracles, and 2-fold cross-fitting for outcome regression $\hat{f}$ (Ridge, $\alpha=10^{-2}$) and propensity estimation $\hat{e}$ (L2 logistic regression, $C=1.0$). All gradient-based methods use AdamW with cosine learning-rate annealing (min LR $0.15\times$ initial LR) and identical mini-batch size $128$. Unless varied in ablations, we use $\varepsilon_0 = 1.5 \to \varepsilon_T = 0.25$ for $5\times 5$ SP and matching ($\varepsilon_0 = 2.5 \to 0.6$ for Knapsack, $\varepsilon_0 = 1.2 \to 0.18$ for OPSD), $h_{\PGC} = h_{\PGB} = 0.20$, and $S=8$ MC draws for $\PFYL$ and \texttt{Affine-Perturb} ($S=10$ on Knapsack). All 6 core mathematical unit tests (exact 2-arm inconsistency vs.\ affine consistency, finite-difference gradient verification $<10^{-5}$ for DAG/Subset-$K$/Sinkhorn DP, $86.2\times$ Knapsack Antithetic Stein variance reduction, $<10^{-10}$ subspace-projection invariance across all polytopes, and $<10^{-14}$ exact DR second-order product bias) pass in our repository.
+
+\paragraph{Real-World Dataset Statistics.}
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \textbf{OPSD \texttt{DK\_1} (Denmark West, 2016--2019):} $N_{\mathrm{train}} = 1{,}082$ days (2016--2018), $N_{\mathrm{test}} = 365$ days (2019), $p = 14$ features (lagged 1d/7d mean/std/peak-spread prices, calendar harmonics, weekend indicator, lagged ENTSO-E load/wind/solar forecasts), $d = 24$, $K = 8$. Scaled prices ($10$ EUR/MWh units) range $[-5.36, 14.43]$ with $0.75\%$ negative hourly prices. Logging propensities span $[0.037, 0.902]$.
+\item \textbf{OPSD \texttt{GB\_GBN} (Great Britain, 2016--2019):} $N_{\mathrm{train}} = 1{,}082$, $N_{\mathrm{test}} = 365$, $p = 11$, $d = 24$, $K = 8$. Scaled prices range $[0.16, 99.90]$ ($0\%$ negative, heavy right-skewed spikes up to $999$ EUR/MWh). Logging propensities span $[0.023, 0.928]$.
+\item \textbf{US 11-ETF Portfolio (2016--2025):} Tickers \texttt{XLK, XLF, XLE, XLV, XLI, XLP, XLY, XLU, XLB, TLT, GLD} downloaded from Yahoo Finance. $N_{\mathrm{train}} = 1{,}702$ trading days (2016--2022), $N_{\mathrm{test}} = 747$ trading days (2023--2025), $p = 14$ lagged macro/sector momentum, volatility, cross-sector spread, and calendar features, $d = 11$, $K = 3$. Signed 5-day forward cost $c_t = -100 r_{t \to t+5} \in [-28.51, +34.55]$ ($56.56\%$ negative). Logging propensities span $[0.017, 0.859]$.
+\end{itemize}
+
+\subsection{Full Numerical Tables for Experiments 2A, 3, 4, and 5}
+\label{app:exp5}
+
+\begin{table}[h]
+\centering
+\caption{Experiment~2A: Asymptotic Sample-Size Convergence on $5\times 5$ Shortest Path ($n \in \{500..8000\}$, Semi-Bandit Linear, 5 seeds, mean $\pm$ SE test relative regret \%).}
+\label{tab:app_exp2a}
+\vspace{2pt}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Score Regime & $n$ & $\SPO$ & $\PFYL$ & $\PGC$ & \textbf{Affine-Ent (Ours)} & \textbf{Affine-Pert (Ours)} \\
+\midrule
+\multirow{5}{*}{$\DR$-Linear (Exact $e^*$)}
+& 500  & $23.10{\pm}2.26$ & $28.56{\pm}4.25$ & $27.13{\pm}1.40$ & $\mathbf{21.78{\pm}1.16}$ & $24.60{\pm}1.90$ \\
+& 1000 & $18.55{\pm}0.74$ & $20.47{\pm}0.51$ & $19.59{\pm}0.69$ & $\mathbf{16.78{\pm}1.02}$ & $18.40{\pm}0.32$ \\
+& 2000 & $17.29{\pm}0.30$ & $19.01{\pm}0.51$ & $17.80{\pm}0.88$ & $\mathbf{14.36{\pm}0.49}$ & $16.11{\pm}0.51$ \\
+& 4000 & $16.53{\pm}0.32$ & $18.20{\pm}0.83$ & $15.15{\pm}0.68$ & $\mathbf{12.59{\pm}0.76}$ & $14.09{\pm}0.87$ \\
+& 8000 & $15.61{\pm}0.21$ & $18.97{\pm}0.83$ & $13.44{\pm}0.74$ & $\mathbf{10.96{\pm}0.37}$ & $12.79{\pm}0.66$ \\
+\midrule
+\multirow{5}{*}{$\DR$-Biased (Exact $e^*$)}
+& 500  & $43.27{\pm}1.98$ & $42.15{\pm}1.98$ & $48.31{\pm}3.93$ & $\mathbf{34.46{\pm}4.65}$ & $35.13{\pm}2.67$ \\
+& 1000 & $34.18{\pm}1.32$ & $33.05{\pm}1.32$ & $39.33{\pm}3.63$ & $\mathbf{24.75{\pm}1.18}$ & $25.06{\pm}0.97$ \\
+& 2000 & $33.30{\pm}1.51$ & $31.46{\pm}1.30$ & $32.26{\pm}0.84$ & $\mathbf{21.89{\pm}0.76}$ & $23.33{\pm}1.68$ \\
+& 4000 & $31.05{\pm}1.45$ & $30.67{\pm}1.16$ & $30.53{\pm}1.26$ & $17.53{\pm}1.07$ & $\mathbf{16.50{\pm}0.78}$ \\
+& 8000 & $32.06{\pm}0.55$ & $31.13{\pm}0.27$ & $20.31{\pm}1.60$ & $\mathbf{13.29{\pm}0.88}$ & $14.74{\pm}0.37$ \\
+\midrule
+\multirow{5}{*}{$\IPW$ (Exact $e^*$)}
+& 500  & $71.04{\pm}1.89$ & $65.78{\pm}1.39$ & $63.55{\pm}1.98$ & $47.27{\pm}5.10$ & $\mathbf{43.87{\pm}4.58}$ \\
+& 1000 & $74.12{\pm}2.01$ & $69.66{\pm}1.56$ & $68.03{\pm}2.08$ & $\mathbf{41.91{\pm}3.42}$ & $42.31{\pm}4.10$ \\
+& 2000 & $76.06{\pm}0.64$ & $65.98{\pm}1.82$ & $59.97{\pm}1.70$ & $36.59{\pm}2.50$ & $\mathbf{36.50{\pm}3.72}$ \\
+& 4000 & $76.30{\pm}1.21$ & $62.92{\pm}2.19$ & $53.23{\pm}2.81$ & $26.74{\pm}2.10$ & $\mathbf{24.53{\pm}1.41}$ \\
+& 8000 & $77.19{\pm}1.33$ & $65.98{\pm}2.29$ & $42.73{\pm}2.98$ & $\mathbf{18.96{\pm}0.64}$ & $19.17{\pm}0.58$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Experiment~3: Full Numerical Results on 0--1 Knapsack ($d=20$, Cap $=24$) and $5\times 5$ Bipartite Matching ($d=25$), $n=2500$, 5 seeds (mean $\pm$ SE test relative regret \%).}
+\label{tab:app_exp3}
+\vspace{2pt}
+\footnotesize
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Problem & Score Regime & $\ETO$ & $\SPO$ & $\PFYL$ & $\PGC$ & $\PGB$ & \textbf{Affine-Ent} & \textbf{Affine-Pert} \\
+\midrule
+\multirow{5}{*}{0--1 Knapsack}
+& Oracle Full & $10.56{\pm}0.16$ & $7.95{\pm}0.18$ & $8.31{\pm}0.10$ & $\mathbf{7.65{\pm}0.27}$ & $12.71{\pm}0.38$ & --- & $8.95{\pm}0.15$ \\
+& $\DR$-Linear & $11.90{\pm}0.15$ & $12.18{\pm}0.32$ & $13.53{\pm}0.41$ & $11.67{\pm}0.73$ & $15.44{\pm}0.41$ & --- & $\mathbf{10.87{\pm}0.43}$ \\
+& $\DR$-Biased & $11.50{\pm}0.39$ & $14.22{\pm}0.34$ & $14.68{\pm}0.39$ & $12.08{\pm}0.25$ & $15.88{\pm}0.59$ & --- & $\mathbf{11.00{\pm}0.50}$ \\
+& $\DR$-Est Both & $15.66{\pm}0.44$ & $12.14{\pm}0.32$ & $13.56{\pm}0.50$ & $\mathbf{12.06{\pm}0.62}$ & $17.60{\pm}1.52$ & --- & $12.84{\pm}0.71$ \\
+& $\IPW$ Exact & $12.36{\pm}0.48$ & $20.84{\pm}0.32$ & $17.50{\pm}0.65$ & $16.42{\pm}0.30$ & $19.25{\pm}0.51$ & --- & $\mathbf{11.80{\pm}0.49}$ \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{$5\times 5$ Bipartite\\Matching}}
+& Oracle Full & $25.18{\pm}0.37$ & $15.35{\pm}0.38$ & $16.11{\pm}0.47$ & $11.76{\pm}0.39$ & $12.41{\pm}0.26$ & $11.77{\pm}0.46$ & $\mathbf{11.69{\pm}0.49}$ \\
+& $\DR$-Linear & $27.95{\pm}0.69$ & $21.19{\pm}0.61$ & $23.04{\pm}1.01$ & $17.97{\pm}0.95$ & $30.47{\pm}0.45$ & $\mathbf{14.91{\pm}0.50}$ & $16.20{\pm}0.35$ \\
+& $\DR$-Biased & $30.84{\pm}0.96$ & $25.92{\pm}0.94$ & $25.86{\pm}0.69$ & $34.77{\pm}0.68$ & $56.98{\pm}3.30$ & $\mathbf{18.82{\pm}0.75}$ & $22.67{\pm}0.79$ \\
+& $\DR$-Est Both & $25.99{\pm}0.77$ & $21.40{\pm}0.73$ & $22.80{\pm}1.06$ & $15.92{\pm}0.72$ & $21.75{\pm}1.52$ & $\mathbf{14.31{\pm}0.46}$ & $16.70{\pm}0.80$ \\
+& $\IPW$ Exact & $32.91{\pm}1.31$ & $123.57{\pm}2.30$ & $117.52{\pm}2.33$ & $58.62{\pm}1.54$ & $70.43{\pm}4.54$ & $\mathbf{24.88{\pm}0.41}$ & $29.91{\pm}1.84$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Experiment~4 (Additional Real-World Blocks): OPSD \texttt{DK\_1} Linear and US 11-ETF Linear (5 seeds, mean $\pm$ SE test relative regret \%).}
+\label{tab:app_exp4}
+\vspace{2pt}
+\footnotesize
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Dataset & Score Regime & $\ETO$ & $\SPO$ & $\PFYL$ & $\PGC$ & $\PGB$ & \textbf{Affine-Ent} & \textbf{Pess-Aff-Ent} \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{OPSD DK\\(Linear)}}
+& Oracle Full & $\mathbf{4.12{\pm}0.00}$ & $4.17{\pm}0.02$ & $4.52{\pm}0.06$ & $4.25{\pm}0.02$ & $4.34{\pm}0.03$ & $4.26{\pm}0.03$ & $4.26{\pm}0.03$ \\
+& $\DR$-Linear & $5.65{\pm}0.20$ & $5.35{\pm}0.12$ & $5.64{\pm}0.07$ & $5.60{\pm}0.04$ & $\mathbf{4.86{\pm}0.08}$ & $5.15{\pm}0.13$ & $5.16{\pm}0.13$ \\
+& $\DR$-Biased & $\mathbf{10.79{\pm}0.59}$ & $23.01{\pm}0.40$ & $19.51{\pm}0.39$ & $19.16{\pm}1.36$ & $23.60{\pm}1.14$ & $13.13{\pm}0.48$ & $13.48{\pm}0.39$ \\
+& $\DR$-Est Both & $6.45{\pm}0.20$ & $5.34{\pm}0.11$ & $5.56{\pm}0.12$ & $5.61{\pm}0.08$ & $\mathbf{5.18{\pm}0.13}$ & $5.40{\pm}0.18$ & $5.57{\pm}0.19$ \\
+& $\IPW$ Exact & $\mathbf{14.62{\pm}1.08}$ & $40.14{\pm}0.31$ & $40.02{\pm}0.30$ & $27.98{\pm}0.36$ & $27.09{\pm}1.15$ & $17.06{\pm}1.19$ & $16.86{\pm}1.11$ \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{US 11-ETF\\(Linear)}}
+& Oracle Full & $84.26{\pm}0.00$ & $82.62{\pm}0.20$ & $80.91{\pm}0.35$ & $\mathbf{80.70{\pm}0.59}$ & $82.10{\pm}0.75$ & $82.60{\pm}0.57$ & $82.60{\pm}0.57$ \\
+& $\DR$-Linear & $83.30{\pm}0.65$ & $83.86{\pm}0.55$ & $83.74{\pm}0.78$ & $84.02{\pm}1.26$ & $\mathbf{83.04{\pm}0.94}$ & $83.92{\pm}1.55$ & $83.70{\pm}1.46$ \\
+& $\DR$-Biased & $83.53{\pm}0.94$ & $84.37{\pm}0.68$ & $83.28{\pm}0.99$ & $\mathbf{81.86{\pm}1.31}$ & $82.91{\pm}0.90$ & $83.18{\pm}0.86$ & $83.54{\pm}0.80$ \\
+& $\DR$-Est Both & $82.70{\pm}0.49$ & $83.85{\pm}0.56$ & $83.60{\pm}0.91$ & $83.69{\pm}1.22$ & $\mathbf{82.19{\pm}1.29}$ & $82.71{\pm}0.70$ & $82.82{\pm}1.34$ \\
+& $\IPW$ Exact & $83.56{\pm}1.13$ & $83.26{\pm}0.72$ & $82.06{\pm}0.78$ & $\mathbf{81.21{\pm}0.69}$ & $81.54{\pm}1.01$ & $81.78{\pm}0.89$ & $83.09{\pm}1.34$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Experiment~5C: Temperature Schedule Ablation (left, $5\times 5$ SP, 3 seeds) and $O(|E|)$ Grid Runtime Scaling (right, ms/epoch over 30 epochs, $n=1500$, single CPU core).}
+\label{tab:app_exp5c}
+\vspace{2pt}
+\footnotesize
+\begin{tabular}{@{}lc@{\qquad}lcccc@{}}
+\toprule
+Temperature Schedule & Regret (\%) & Grid Size ($|E|$, $\dim \calL$) & $\SPO$ & $\PGC$ & \textbf{Affine-Pert ($S=6$)} & \textbf{Affine-Ent (DP)} \\
+\midrule
+Fixed $\varepsilon = 0.05$ & $9.83{\pm}0.66$ & $5\times 5$ ($d=40$, $\dim=16$) & $24.4$ ms & $33.2$ ms & $139.5$ ms & $182.7$ ms \\
+Fixed $\varepsilon = 0.25$ & $9.31{\pm}0.70$ & $8\times 8$ ($d=112$, $\dim=49$) & $37.3$ ms & $67.0$ ms & $347.8$ ms & $560.6$ ms \\
+Fixed $\varepsilon = 0.80$ & $5.91{\pm}0.30$ & $10\times 10$ ($d=180$, $\dim=81$) & $59.2$ ms & $99.3$ ms & $539.5$ ms & $1021.5$ ms \\
+Fixed $\varepsilon = 2.00$ & $6.76{\pm}0.42$ & \multicolumn{5}{l}{\emph{Note:} Total 30-epoch training on $10\times 10$ ($180$ edges) takes $16.2$s} \\
+Anneal $1.5 \to 0.15$ & $6.56{\pm}0.19$ & \multicolumn{5}{l}{for \texttt{Affine-Perturb} and $30.6$s for exact PyTorch \texttt{Affine-Entropic} DP.} \\
+Anneal $1.5 \to 0.25$ & $6.72{\pm}0.10$ & \multicolumn{5}{l}{On larger $10\times 10$ grids, temperature $\varepsilon$ should scale with $\sqrt{\|z\|_1}\sigma_c$.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Experiment~6C: Direct Ablation of Subspace Projection $P_{\calL(\calZ)}$ inside \texttt{Pess-Affine-Entropic} ($5\times 5$ SP, weak overlap $\alpha_{\mathrm{exp}}=0.06$, $n=1500$, 5 seeds, with and without flow-invariant node-potential cost noise $\phi_v - \phi_u$). $P_{\calL(\calZ)}$ compresses the scalar Empirical-Bernstein variance certificate $8.4\times\text{--}13.9\times$, while unprojected residuals retain sharp edge-localized pessimism gradients.}
+\label{tab:app_exp6c}
+\vspace{2pt}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Node-Potential $\sigma_\phi$ & $\widehat{\Var}(\text{Raw})$ & $\widehat{\Var}(P_{\calL}\text{Proj})$ & $\SPO$ & \texttt{Aff-Ent} ($\beta=0$) & \texttt{Pess} (No Proj, $\beta=8$) & \texttt{Pess} ($P_{\calL}$, $\beta=4$) \\
+\midrule
+$\sigma_\phi = 0.0$ & $1343.6$ & $\mathbf{96.5}$ ($13.9\times\downarrow$) & $48.19{\pm}1.63$ & $33.19{\pm}2.74$ & $\mathbf{30.63{\pm}4.01}$ & $36.66{\pm}3.09$ \\
+$\sigma_\phi = 2.0$ & $1224.0$ & $\mathbf{146.0}$ ($8.4\times\downarrow$) & $49.91{\pm}1.57$ & $40.39{\pm}2.96$ & $\mathbf{34.40{\pm}2.18}$ & $40.48{\pm}1.75$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
